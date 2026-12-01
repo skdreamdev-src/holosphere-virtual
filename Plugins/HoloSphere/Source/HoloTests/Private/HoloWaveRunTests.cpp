@@ -113,6 +113,16 @@ bool FHoloCghRunTest::RunTest(const FString&)
 	FHoloRunRequest Bad = Req;
 	Bad.CghTarget = TEXT("unicorn");
 	TestTrue(TEXT("unknown target rejected"), FHoloExperimentRunner::Preflight(P, Bad).HasCode("cgh.target"));
+	// Picture targets (original artwork): the default is the dinosaur wild world; each rebuilds as a hologram.
+	TestEqual(TEXT("default picture is the wild world"), FHoloRunRequest().CghTarget, FString(TEXT("wild_world")));
+	for (const TCHAR* Picture : { TEXT("t_rex"), TEXT("savanna") })
+	{
+		FHoloRunRequest Pic = Req;
+		Pic.CghTarget = Picture;
+		const TSharedRef<FHoloRunResult> RP = FHoloExperimentRunner::Execute(P, Pic);
+		const FHoloMetricRecord* PC = Metric(*RP, TEXT("pearson_correlation"));
+		TestTrue(*FString::Printf(TEXT("%s hologram rebuilds the picture"), Picture), RP->Record.Status == TEXT("completed") && PC && PC->bDefined && PC->Value > 0.8);
+	}
 	return true;
 }
 

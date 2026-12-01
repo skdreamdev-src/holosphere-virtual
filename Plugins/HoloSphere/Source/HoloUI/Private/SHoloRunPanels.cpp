@@ -291,7 +291,9 @@ void SHoloStudioPanel::Construct(const FArguments& InArgs, FHoloUIContextRef InC
 		SNew(SScrollBox)
 		+ SScrollBox::Slot()[HoloUI::Label(T(TEXT("Hologram Studio - computer-generated holography")), false, 12, true)]
 		+ SScrollBox::Slot()[HoloUI::Label(T(TEXT("Wavelength and SLM pitch/size are taken from the project's source and phase-only SLM components when present; otherwise from the simulation grid.")), true, 9)]
-		+ SScrollBox::Slot().Padding(0, 4)[ChoiceRow(TEXT("Target"), { { TEXT("holo_letters"), TEXT("'HOLO' letters") }, { TEXT("point_grid"), TEXT("Point grid") }, { TEXT("ring"), TEXT("Ring") }, { TEXT("checker"), TEXT("Checkerboard") } },
+		+ SScrollBox::Slot().Padding(0, 4, 0, 0)[ChoiceRow(TEXT("Picture"), { { TEXT("wild_world"), TEXT("Wild world (dinosaurs)") }, { TEXT("t_rex"), TEXT("T. rex") }, { TEXT("savanna"), TEXT("Wild animals (savanna)") } },
+			[C]() { return C->Experiments->GetRequest().CghTarget; }, [C](const FString& V) { C->Experiments->EditRequest().CghTarget = V; })]
+		+ SScrollBox::Slot().Padding(0, 0, 0, 4)[ChoiceRow(TEXT("Pattern"), { { TEXT("holo_letters"), TEXT("'HOLO' letters") }, { TEXT("point_grid"), TEXT("Point grid") }, { TEXT("ring"), TEXT("Ring") }, { TEXT("checker"), TEXT("Checkerboard") } },
 			[C]() { return C->Experiments->GetRequest().CghTarget; }, [C](const FString& V) { C->Experiments->EditRequest().CghTarget = V; })]
 		+ SScrollBox::Slot()[ChoiceRow(TEXT("Geometry"), { { TEXT("fourier"), TEXT("Fourier (lens focal plane)") }, { TEXT("fresnel"), TEXT("Fresnel (distance z)") } },
 			[C]() { return C->Experiments->GetRequest().CghGeometry; }, [C](const FString& V) { C->Experiments->EditRequest().CghGeometry = V; })]

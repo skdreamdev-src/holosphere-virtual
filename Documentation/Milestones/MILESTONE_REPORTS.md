@@ -198,3 +198,24 @@ In-app model import (added 2026-12-01): the inspector's "Custom 3D model" sectio
 - No human listening pass of the voice, and no language selection.
 - Imported models ignore materials and animation.
 - On a PC without an OpenXR runtime, the loader prints "failed to find active runtime" at start-up (harmless).
+
+---
+## Picture holograms: wild world with dinosaurs (2026-12-01, owner request)
+**Objective:** "as hologram, display wild space including wild animals such as dinosaurs".
+
+**Delivered:**
+- Three original picture targets for the hologram studio, drawn by `HoloCGH/Science/HoloCghScenes` from vector primitives (ellipses, tapered curved tubes, polygons) at any resolution with anti-aliasing.
+  - **Wild world (dinosaurs), the new default target:** sauropod, T. rex, triceratops, two pterosaurs, a smoking volcano, palms, ferns, moon and stars.
+  - **T. rex.**
+  - **Wild animals (savanna):** elephant, giraffe, acacia, birds and sun.
+- Brightness encodes depth; each animal has a single outline so overlapping animals stay distinct.
+- A Picture row in Hologram Studio. The central chamber's glass sphere shows the latest hologram; its cinematic view stacks it in depth (illustrative).
+
+**Tests / evidence:**
+- `Science.Cgh.SceneTargetsRenderConsistently`: deterministic, resolution-consistent, sensible fill.
+- `Science.Cgh.DinosaurHologramReconstructs`: Gerchberg-Saxton, Pearson correlation > 0.7 at 128²; measured 0.98 at 512² for all three pictures.
+- `Experiments.Cgh` runs the T. rex and savanna pictures through the experiment service.
+- Screenshots 02, 06a, 06b and 08 now show the dinosaur hologram, and the video guide was re-recorded with it.
+
+**Known issues:** single-plane holograms of flat pictures; the depth effect in the chamber is cinematic only.
+

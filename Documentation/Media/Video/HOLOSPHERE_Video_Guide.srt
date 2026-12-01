@@ -99,82 +99,82 @@ Part three. Holograms, and saving your work.
 Click the Hologram Studio tab.
 
 26
-00:01:38,353 --> 00:01:41,290
-Choose a picture, for example the HOLO letters.
+00:01:38,353 --> 00:01:42,136
+Choose a picture, for example the wild world with dinosaurs.
 
 27
-00:01:41,390 --> 00:01:43,833
+00:01:42,236 --> 00:01:44,648
 Then click Generate hologram.
 
 28
-00:01:43,933 --> 00:01:47,565
+00:01:44,748 --> 00:01:48,397
 On the left is the hologram itself. It looks like noise.
 
 29
-00:01:47,665 --> 00:01:50,521
-On the right is the picture the computer rebuilds from it.
+00:01:48,497 --> 00:01:53,149
+On the right is the picture the computer rebuilds from it: a wild world with dinosaurs.
 
 30
-00:01:50,621 --> 00:01:53,087
+00:01:53,249 --> 00:01:55,726
 To keep your work, click Save As…
 
 31
-00:01:53,187 --> 00:01:59,175
+00:01:55,826 --> 00:02:01,756
 Type a name and press Enter. Projects go to Documents › HOLOSPHERE VIRTUAL › Projects.
 
 32
-00:01:59,275 --> 00:02:04,008
+00:02:01,856 --> 00:02:06,602
 Another template, Thin-Lens Focusing, shows rays passing a lens and meeting at a sensor.
 
 33
-00:02:04,108 --> 00:02:07,838
+00:02:06,702 --> 00:02:10,492
 In the layout you can drag a part with the mouse, then run again.
 
 34
-00:02:07,938 --> 00:02:12,559
+00:02:10,592 --> 00:02:15,154
 The Settings tab at the bottom has text size, sound, and the narration voice.
 
 35
-00:02:12,659 --> 00:02:17,660
+00:02:15,254 --> 00:02:20,431
 For example, make the text bigger with UI scale, or turn the narration voice on or off.
 
 36
-00:02:17,760 --> 00:02:20,650
+00:02:20,531 --> 00:02:23,431
 Part four. The 3D laboratory.
 
 37
-00:02:20,750 --> 00:02:23,879
+00:02:23,531 --> 00:02:26,710
 Click Enter Laboratory, or press F2.
 
 38
-00:02:23,979 --> 00:02:31,506
+00:02:26,810 --> 00:02:34,260
 The same project now stands in a 3D research lab. Walk with W A S D and look around with the mouse.
 
 39
-00:02:31,606 --> 00:02:35,791
+00:02:34,360 --> 00:02:38,628
 Press E to use what you look at, and Space to jump to a spot on the floor.
 
 40
-00:02:35,891 --> 00:02:39,894
+00:02:38,728 --> 00:02:42,836
 This is the optical bench. Your parts stand here at their real size.
 
 41
-00:02:39,994 --> 00:02:44,177
-In the central chamber, your latest result floats inside a glass sphere.
+00:02:42,936 --> 00:02:48,003
+In the central chamber, your hologram of the dinosaur world floats inside a glass sphere.
 
 42
-00:02:44,277 --> 00:02:49,547
+00:02:48,103 --> 00:02:53,347
 Press C for the cinematic view. Its effects are only decoration. The data stay the same.
 
 43
-00:02:49,647 --> 00:02:55,789
+00:02:53,447 --> 00:02:59,556
 The easiest way to learn the lab is the guided tour. Press P, and a voice takes you to every station.
 
 44
-00:02:55,889 --> 00:03:01,209
+00:02:59,656 --> 00:03:04,971
 Captions are always shown. Press P again to stop, and F2 to return to the desktop.
 
 45
-00:03:01,309 --> 00:03:09,773
+00:03:05,071 --> 00:03:13,687
 Templates… to begin, Run (F5) to calculate, F2 for the lab, Ctrl+Z to undo. Enjoy exploring!
 

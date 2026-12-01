@@ -1,6 +1,7 @@
 // CGH runs (Milestone 07) and the light-field / multi-plane research demonstrations (Milestone 09).
 #include "HoloComponentCatalog.h"
 #include "HoloRunKinds.h"
+#include "Science/HoloCghScenes.h"
 #include "Science/HoloCgh.h"
 #include "Science/HoloLightField.h"
 #include "Science/HoloMultiPlaneCgh.h"
@@ -62,6 +63,7 @@ namespace HoloRunCghDetail
 			for (int32 Y = 0; Y < N; ++Y) { for (int32 X = 0; X < N; ++X) { const double R = std::hypot(X - N / 2.0, Y - N / 2.0); if (std::fabs(R - R0) <= W) { Set(X, Y); } } }
 			return true;
 		}
+		if (holo::cgh::RenderSceneTarget(TCHAR_TO_UTF8(*Name), N, Out)) { return true; } // pictures (HoloCghScenes)
 		if (Name == TEXT("checker"))
 		{
 			const int32 Sq = FMath::Max(2, N / 16);
@@ -122,7 +124,7 @@ namespace HoloRunCghDetail
 		S.ReconstructionMethod = wave::EPropagationMethod::BandLimitedAngularSpectrum;
 		if (!MakeTarget(Req.CghTarget, S.Nx, T.Intensity))
 		{
-			R.Error("cgh.target", holo::Format("Unknown target '%s' (holo_letters, point_grid, ring, checker).", TCHAR_TO_UTF8(*Req.CghTarget)));
+			R.Error("cgh.target", holo::Format("Unknown target '%s' (wild_world, t_rex, savanna, holo_letters, point_grid, ring, checker).", TCHAR_TO_UTF8(*Req.CghTarget)));
 			return false;
 		}
 		return true;

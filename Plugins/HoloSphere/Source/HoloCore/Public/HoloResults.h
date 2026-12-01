@@ -85,7 +85,7 @@ struct HOLOCORE_API FHoloRunRequest
 	int32 MaxTotalRays = 200000;
 
 	// CGH (studio)
-	FString CghTarget = TEXT("holo_letters"); // holo_letters | point_grid | ring | checker
+	FString CghTarget = TEXT("wild_world");   // pictures: wild_world | t_rex | savanna; patterns: holo_letters | point_grid | ring | checker
 	FString CghGeometry = TEXT("fourier");    // fourier | fresnel
 	FString CghAlgorithm = TEXT("gerchberg_saxton"); // direct | gerchberg_saxton
 	int32 CghIterations = 30;

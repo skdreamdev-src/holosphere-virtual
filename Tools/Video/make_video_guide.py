@@ -32,13 +32,13 @@ RESULT_IMG, VALIDATION = (394, 176, 1276, 536), (390, 90, 664, 112)
 DIALOG_ROW, CREATE_SLIT = (640, 415, 1290, 492), (690, 475)
 INSPECTOR, SEP_FIELD, SEP_CLICK = (1399, 48, 1916, 640), (1628, 394, 1914, 422), (1700, 408)
 HISTORY = (4, 850, 1916, 905)
-HOLO_CONTROLS, HOLO_TARGET, GENERATE = (390, 80, 1100, 305), (500, 123), (469, 291)
-PHASE_IMG, RECON_IMG = (395, 544, 910, 778), (919, 544, 1382, 778)
+HOLO_CONTROLS, HOLO_TARGET, GENERATE = (390, 80, 1100, 330), (530, 122), (469, 314)
+PHASE_IMG, RECON_IMG = (394, 556, 920, 776), (928, 556, 1380, 776)
 SAVE_FIELD = (648, 518, 1270, 545)
 LENS_AREA, LENS = (528, 384, 1248, 492), (893, 427)
 SETTINGS_LIST = (4, 820, 700, 1075)
 CAM_RESULT, CAM_INSPECTOR, CAM_DIALOG = (285, 47, 1385, 666), (1020, 77, 1920, 583), (410, 231, 1510, 850)
-CAM_LENS, CAM_SETTINGS, CAM_HOLO = (388, 157, 1388, 719), (0, 697, 680, 1080), (288, 262, 1488, 937)
+CAM_LENS, CAM_SETTINGS, CAM_HOLO = (388, 157, 1388, 719), (0, 697, 680, 1080), (287, 329, 1487, 1004)
 
 # Each beat: one spoken line (say), its caption (cap, defaults to say), and what the picture does.
 #   img: capture to show (crossfade when it changes) | card: title card | cur: pointer target | click | drag
@@ -73,10 +73,10 @@ BEATS = [
          cap="Both runs are kept in the history. Press A on one and B on the other to compare them."),
     dict(card=("Part 3", "Holograms and saving"), say="Part three. Holograms, and saving your work."),
     dict(img="g07_results_changed", cur=TAB_HOLO, click=True, say="Click the Hologram Studio tab."),
-    dict(img="g08_holo_before", hl=HOLO_CONTROLS, cur=HOLO_TARGET, click=True, say="Choose a picture, for example the HOLO letters."),
+    dict(img="g08_holo_before", hl=HOLO_CONTROLS, cur=HOLO_TARGET, click=True, say="Choose a picture, for example the wild world with dinosaurs."),
     dict(cur=GENERATE, click=True, say="Then click Generate hologram."),
     dict(img="g09_holo_after", cam=CAM_HOLO, hl=PHASE_IMG, say="On the left is the hologram itself. It looks like noise."),
-    dict(cam=CAM_HOLO, hl=RECON_IMG, say="On the right is the picture the computer rebuilds from it."),
+    dict(cam=CAM_HOLO, hl=RECON_IMG, say="On the right is the picture the computer rebuilds from it: a wild world with dinosaurs."),
     dict(cur=SAVE_AS, click=True, say="To keep your work, click Save As.", cap="To keep your work, click Save As…"),
     dict(img="g10_saveas", hl=SAVE_FIELD, say="Type a name and press Enter. Projects are saved in your Documents folder, under Holosphere Virtual.",
          cap="Type a name and press Enter. Projects go to Documents › HOLOSPHERE VIRTUAL › Projects."),
@@ -91,7 +91,7 @@ BEATS = [
          cap="The same project now stands in a 3D research lab. Walk with W A S D and look around with the mouse."),
     dict(cam=("push", 0.86), keys=[("E", "use / select"), ("Space", "jump to a spot")], say="Press E to use what you look at, and Space to jump to a spot on the floor."),
     dict(img="g14_lab_bench", cam=("push", 0.9), say="This is the optical bench. Your parts stand here at their real size."),
-    dict(img="g15_lab_chamber", cam=("push", 0.9), say="In the central chamber, your latest result floats inside a glass sphere."),
+    dict(img="g15_lab_chamber", cam=("push", 0.9), say="In the central chamber, your hologram of the dinosaur world floats inside a glass sphere."),
     dict(img="g16_lab_cinematic", cam=("push", 0.92), keys=[("C", "cinematic view")], say="Press C for the cinematic view. Its effects are only decoration. The data stay the same."),
     dict(img="g17_tour_step1", keys=[("P", "guided tour")], say="The easiest way to learn the lab is the guided tour. Press P, and a voice takes you to every station."),
     dict(img="g18_tour_step2", keys=[("P", "stop the tour"), ("F2", "back to the desktop")], say="Captions are always shown. Press P again to stop, and F 2 to return to the desktop.",

@@ -36,6 +36,7 @@ Implements SCIENCE/LIMITATIONS_AND_ASSUMPTIONS.md. The same information is shown
 - Narration: the captions are the reference content.
   - The bundled voice is synthetic (Piper, CC0-trained voice model) and English only; there is no language selection yet.
   - It has been checked by automatic transcription (1.4 % word error rate) but not by a human listening pass.
+- Hologram picture targets (wild world with dinosaurs, T. rex, savanna animals) are flat 2D illustrations used as target intensities. Brightness encodes depth for legibility only; the hologram reconstructs one plane, and the cinematic depth stacking in the chamber is decoration.
 - Laboratory surface textures are procedural and illustrative (no measured materials); they never affect results.
 - VR mode (OpenXR) has been tested without a headset only: rig switching, pointer logic, captions, refusal and input mappings are automated, but rendering, comfort and controller input in a real headset are not verified.
   - Station panels with full controls are available on the desktop only.
