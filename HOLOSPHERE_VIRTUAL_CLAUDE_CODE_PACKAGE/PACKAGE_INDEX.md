@@ -65,3 +65,8 @@ Total files: 63
 - `SCRIPTS/setup_workspace.ps1`
 - `SCRIPTS/validate_package.py`
 - `START_HERE_CLAUDE_CODE.md`
+
+
+## Session-generated visual asset added to this edition
+- `DESIGN/concept_images/HOLOSPHERE_GENERATED_MASTER_CONCEPT_BOARD.png` — generated master concept board from this ChatGPT session.
+- `DESIGN/GENERATED_IMAGE_REFERENCE_GUIDE.md` — instructions and cautions for Claude Code when interpreting the generated image.

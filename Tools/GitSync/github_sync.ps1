@@ -88,8 +88,9 @@ try {
 
       foreach ($r in $redactions) {
         # Word-ish boundaries, where a JSON escape such as \n, \t or \r before the term also counts
-        # as a boundary (transcripts are JSON, so "...\nname" must still match).
-        $pattern = '(?:(?<=\\[ntr])|(?<![A-Za-z0-9_-]))' + [regex]::Escape($r) + '(?![A-Za-z0-9_-])'
+        # as a boundary (transcripts are JSON, so "...\nname" must still match). A hyphen is not a word
+        # character here, so a term inside a hyphenated name (such as <term>-public) is masked as well.
+        $pattern = '(?:(?<=\\[ntr])|(?<![A-Za-z0-9_]))' + [regex]::Escape($r) + '(?![A-Za-z0-9_])'
         $text = [regex]::Replace($text, $pattern, '[REDACTED]', 'IgnoreCase')
       }
 

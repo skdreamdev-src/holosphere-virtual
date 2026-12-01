@@ -37,3 +37,7 @@ The application must clearly distinguish validated calculations from approximati
 3. Read `START_HERE_CLAUDE_CODE.md`.
 4. Ask Claude Code to perform Milestone 00 only first. Do not let it generate a huge unreviewed code dump.
 5. Confirm the engine version and build environment before creating modules.
+
+
+## Session-generated image
+This edition also includes the generated visual concept board at `DESIGN/concept_images/HOLOSPHERE_GENERATED_MASTER_CONCEPT_BOARD.png`. Read `DESIGN/GENERATED_IMAGE_REFERENCE_GUIDE.md` before using its visual labels as implementation requirements; the image is illustrative, not an engineering specification.

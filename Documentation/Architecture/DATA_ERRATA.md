@@ -38,3 +38,20 @@ Not well-formed XML (unescaped `&` in "Lenses & Mirrors"), so browsers do not re
 
 ## Units (audit §6.7)
 SI internally; UE centimetres only at the visualisation boundary; Blender metres with an explicit FBX unit scale. ADR-003.
+
+## Complete edition (2026-12-01): generated concept board
+The owner supplied `HOLOSPHERE_VIRTUAL_COMPLETE_CLAUDE_CODE_PACKAGE.zip` (kept in `111/`). It is identical to the first package except for `DESIGN/concept_images/HOLOSPHERE_GENERATED_MASTER_CONCEPT_BOARD.png`, `DESIGN/GENERATED_IMAGE_REFERENCE_GUIDE.md` and the two index files that point to them. The package folder was updated to this edition; nothing else in it changed.
+
+The guide makes the board a mood reference only: written specifications take priority, and its numbers are not requirements. Where the board conflicts with the written specification, the written rule is kept:
+
+| Board content | Decision | Governing rule |
+|---|---|---|
+| §4 physical dimensions, §5 hardware components (GPU model, laser projector, 2000 W supply, cooling), §7 manufacturing and assembly | Not implemented | PROJECT_RULES #1: virtual only, no hardware construction |
+| §3 "Resolution 8K per eye, FOV 360°, 120 Hz, 2000 nits"; "True 3D holographic display" | Not claimed. The chamber shows numerical reconstructions labelled as simulation; cinematic slices are labelled illustrative | No unsupported scientific claims; SCIENCE/LIMITATIONS_AND_ASSUMPTIONS |
+| "Hybrid environment (real + virtual)", VR/AR widgets | Desktop first-person laboratory; VR deferred | ADR-012 (Q2) |
+| "AI systems (NPC + assistant)", "AI-powered content", "multi-user support" | Not implemented | Not in MASTER_PRODUCT_SPEC scope |
+| §6 "Lumen, Nanite" | SM5 baseline without Nanite or Lumen on the reference machine | ADR-012 (Q1) |
+| Unreal Engine logo, "RTX 4090" product name | Not reproduced in the product | GENERATED_IMAGE_REFERENCE_GUIDE: no rights to third-party brands |
+| Visual direction: dark blue laboratory with cyan accents, transparent sphere on a lit base with a projection ring, globe-like hologram, spatial audio | Usable as art direction. Spatial audio is implemented. The palette and sphere chamber are proposals awaiting the owner's go-ahead | Guide: "recreate the concept as a coherent virtual laboratory" |
+
+Provenance: the board was generated in the owner's ChatGPT session (stated in the guide). It is a design reference inside the specification folder. It is not a product asset, is not packaged, and is not in the asset registry.
