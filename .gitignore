@@ -26,3 +26,6 @@ desktop.ini
 
 # Personal Claude Code overrides (shared project hooks live in .claude/settings.json)
 .claude/settings.local.json
+
+# Editor-generated file access order (changes on every editor run)
+Build/Windows/FileOpenOrder/
