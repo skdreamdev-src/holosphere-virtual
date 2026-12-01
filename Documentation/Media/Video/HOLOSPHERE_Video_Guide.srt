@@ -1,0 +1,180 @@
+1
+00:00:00,000 --> 00:00:05,847
+Welcome to HOLOSPHERE VIRTUAL. This video shows you, step by step, how to use the program.
+
+2
+00:00:05,947 --> 00:00:08,349
+Part one. The main screen.
+
+3
+00:00:08,449 --> 00:00:14,152
+At the top is the toolbar. Here you start, open and save projects, and run calculations.
+
+4
+00:00:14,252 --> 00:00:17,032
+On the left is the list of parts in your experiment.
+
+5
+00:00:17,132 --> 00:00:20,816
+Below it is the library. Click a plus button to add a part.
+
+6
+00:00:20,916 --> 00:00:26,510
+In the middle is the workspace, with tabs for the layout, the results, the hologram studio and research.
+
+7
+00:00:26,610 --> 00:00:30,537
+On the right, the Inspector shows the settings of the part you select.
+
+8
+00:00:30,637 --> 00:00:34,265
+At the bottom you find the history of every calculation, and the settings.
+
+9
+00:00:34,365 --> 00:00:36,978
+Part two. Your first experiment.
+
+10
+00:00:37,078 --> 00:00:39,265
+Click Templates… in the toolbar.
+
+11
+00:00:39,365 --> 00:00:44,711
+A list of ready-made experiments opens. Under Double-Slit Interference, click Create.
+
+12
+00:00:44,811 --> 00:00:48,850
+Three parts appear: a green light source, a double slit, and a screen.
+
+13
+00:00:48,950 --> 00:00:52,851
+Now click Run (F5), or press F5, to calculate.
+
+14
+00:00:52,951 --> 00:00:55,347
+The result appears in the Results tab.
+
+15
+00:00:55,447 --> 00:01:02,279
+The bright and dark stripes are an interference pattern. Light from the two slits adds up in some places, and cancels in others.
+
+16
+00:01:02,379 --> 00:01:05,986
+This green line means the result agrees with the textbook formula.
+
+17
+00:01:06,086 --> 00:01:10,239
+Now let's change the experiment. Click Double slit in the list.
+
+18
+00:01:10,339 --> 00:01:12,891
+Its settings appear in the Inspector on the right.
+
+19
+00:01:12,991 --> 00:01:17,798
+Click slit_separation_m. Right now it is 250 µm.
+
+20
+00:01:17,898 --> 00:01:21,434
+Type 0.5 mm and press Enter.
+
+21
+00:01:21,534 --> 00:01:23,257
+Click Run again.
+
+22
+00:01:23,357 --> 00:01:27,278
+The stripes are now closer together, because the slits are farther apart.
+
+23
+00:01:27,378 --> 00:01:32,171
+Both runs are kept in the history. Press A on one and B on the other to compare them.
+
+24
+00:01:32,271 --> 00:01:35,677
+Part three. Holograms, and saving your work.
+
+25
+00:01:35,777 --> 00:01:38,253
+Click the Hologram Studio tab.
+
+26
+00:01:38,353 --> 00:01:41,290
+Choose a picture, for example the HOLO letters.
+
+27
+00:01:41,390 --> 00:01:43,833
+Then click Generate hologram.
+
+28
+00:01:43,933 --> 00:01:47,565
+On the left is the hologram itself. It looks like noise.
+
+29
+00:01:47,665 --> 00:01:50,521
+On the right is the picture the computer rebuilds from it.
+
+30
+00:01:50,621 --> 00:01:53,087
+To keep your work, click Save As…
+
+31
+00:01:53,187 --> 00:01:59,175
+Type a name and press Enter. Projects go to Documents › HOLOSPHERE VIRTUAL › Projects.
+
+32
+00:01:59,275 --> 00:02:04,008
+Another template, Thin-Lens Focusing, shows rays passing a lens and meeting at a sensor.
+
+33
+00:02:04,108 --> 00:02:07,838
+In the layout you can drag a part with the mouse, then run again.
+
+34
+00:02:07,938 --> 00:02:12,559
+The Settings tab at the bottom has text size, sound, and the narration voice.
+
+35
+00:02:12,659 --> 00:02:17,660
+For example, make the text bigger with UI scale, or turn the narration voice on or off.
+
+36
+00:02:17,760 --> 00:02:20,650
+Part four. The 3D laboratory.
+
+37
+00:02:20,750 --> 00:02:23,879
+Click Enter Laboratory, or press F2.
+
+38
+00:02:23,979 --> 00:02:31,506
+The same project now stands in a 3D research lab. Walk with W A S D and look around with the mouse.
+
+39
+00:02:31,606 --> 00:02:35,791
+Press E to use what you look at, and Space to jump to a spot on the floor.
+
+40
+00:02:35,891 --> 00:02:39,894
+This is the optical bench. Your parts stand here at their real size.
+
+41
+00:02:39,994 --> 00:02:44,177
+In the central chamber, your latest result floats inside a glass sphere.
+
+42
+00:02:44,277 --> 00:02:49,547
+Press C for the cinematic view. Its effects are only decoration. The data stay the same.
+
+43
+00:02:49,647 --> 00:02:55,789
+The easiest way to learn the lab is the guided tour. Press P, and a voice takes you to every station.
+
+44
+00:02:55,889 --> 00:03:01,209
+Captions are always shown. Press P again to stop, and F2 to return to the desktop.
+
+45
+00:03:01,309 --> 00:03:09,773
+Templates… to begin, Run (F5) to calculate, F2 for the lab, Ctrl+Z to undo. Enjoy exploring!
+

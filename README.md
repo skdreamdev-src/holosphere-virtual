@@ -16,6 +16,7 @@ presented through a professional desktop interface and an immersive first-person
 Milestones M00–M11 are implemented: see [`Documentation/Milestones/MILESTONE_REPORTS.md`](Documentation/Milestones/MILESTONE_REPORTS.md) and the [QA checklist status](Documentation/Milestones/QA_STATUS.md). Final verification: 88 standalone science tests, 119 Unreal automation tests (headless) plus the GPU-vs-CPU, lab-parity and VR-rig tests on a real GPU, Shipping package built with prerequisites, dependency audit passed, packaged tour run from a separate folder. Known limitations: [`LIMITATIONS_REGISTER.md`](Documentation/Science/LIMITATIONS_REGISTER.md). Also included: model import in the application (OBJ, glTF 2.0, binary FBX), a bundled synthetic narration voice, procedural world-aligned surface textures and an OpenXR VR mode (not yet verified on a headset).
 
 ## Using it
+- [Video guide](Documentation/Media/Video/HOLOSPHERE_Video_Guide.mp4) (3 min, narrated, captions; [subtitles](Documentation/Media/Video/HOLOSPHERE_Video_Guide.srt); regenerate with `Tools/Video/make_video_guide.py`)
 - [User guide](Documentation/User/USER_GUIDE.md) · [Troubleshooting](Documentation/User/TROUBLESHOOTING.md)
 
 ## Building

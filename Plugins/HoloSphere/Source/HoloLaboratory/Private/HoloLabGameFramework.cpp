@@ -189,6 +189,13 @@ void AHoloLabPlayerController::BeginPlay()
 		ShotDir = FPaths::ConvertRelativePathToFull(FPaths::Combine(FPaths::ProjectSavedDir(), TEXT("HoloSphere"), TEXT("Screenshots")));
 		IFileManager::Get().MakeDirectory(*ShotDir, true);
 	}
+	else if (FParse::Param(FCommandLine::Get(), TEXT("HoloGuideCapture")))
+	{
+		ShotStep = 0;
+		bGuideCapture = true;
+		ShotDir = FPaths::ConvertRelativePathToFull(FPaths::Combine(FPaths::ProjectSavedDir(), TEXT("HoloSphere"), TEXT("GuideFrames")));
+		IFileManager::Get().MakeDirectory(*ShotDir, true);
+	}
 }
 
 void AHoloLabPlayerController::EndPlay(const EEndPlayReason::Type Reason)
@@ -520,8 +527,54 @@ void AHoloLabPlayerController::TickScreenshotTour(float DeltaTime)
 		Ctx->Log->AddReport(Rep, TEXT("Screenshot tour"));
 	};
 	struct FStep { float At; TFunction<void()> Do; };
-	static TArray<FStep> Steps;
-	if (Steps.Num() == 0)
+	static TArray<FStep> GuideSteps;
+	if (bGuideCapture && GuideSteps.Num() == 0)
+	{
+		// The beginner video guide: each step of Documentation/User (first experiment, hologram, lens, settings, lab, tour).
+		auto WaveRun = [this, Run]() { FHoloRunRequest& Q = Ctx->Experiments->EditRequest(); Q.WaveMethod = TEXT("fresnel_single_fft"); Q.GridN = 1024; Q.PitchM = 5e-6; Run(EHoloRunKind::WavePropagation); };
+		auto SlitId = [this]() { const TArray<FHoloComponent>& C = Ctx->Project->GetProject().Components; return C.Num() > 1 ? C[1].Id : FGuid(); };
+		GuideSteps = {
+			{ 2.0f, [Shot]() { Shot(TEXT("g01_start")); } },
+			{ 2.5f, [this]() { Shell->OpenDialog(SHoloDesktopShell::EDialog::Templates); } },
+			{ 4.0f, [Shot]() { Shot(TEXT("g02_templates")); } },
+			{ 4.5f, [this]() { holo::ValidationReport R; Ctx->Project->NewFromTemplate(TEXT("exp_double_slit"), R); Shell->OpenDialog(SHoloDesktopShell::EDialog::None); Shell->SelectCenterTab(0); } },
+			{ 6.0f, [Shot]() { Shot(TEXT("g03_slit_layout")); } },
+			{ 6.5f, [this, WaveRun]() { WaveRun(); Shell->SelectCenterTab(1); } },
+			{ 8.5f, [Shot]() { Shot(TEXT("g04_results")); } },
+			{ 9.0f, [this, SlitId]() { Ctx->Project->Select(SlitId()); Shell->SelectRightTab(0); } },
+			{ 10.5f, [Shot]() { Shot(TEXT("g05_inspector")); } },
+			{ 11.0f, [this, SlitId]() { holo::ValidationReport R; Ctx->Project->SetParameterFromText(SlitId(), TEXT("slit_separation_m"), TEXT("0.5 mm"), R); } },
+			{ 12.5f, [Shot]() { Shot(TEXT("g06_inspector_changed")); } },
+			{ 13.0f, [this, WaveRun]() { WaveRun(); Shell->SelectCenterTab(1); } },
+			{ 15.0f, [Shot]() { Shot(TEXT("g07_results_changed")); } },
+			{ 15.5f, [this]() { Shell->SelectCenterTab(2); } },
+			{ 17.0f, [Shot]() { Shot(TEXT("g08_holo_before")); } },
+			{ 17.5f, [this, Run]() { FHoloRunRequest& Q = Ctx->Experiments->EditRequest(); Q.CghIterations = 30; Q.GridN = 256; Q.PitchM = 8e-6; Run(EHoloRunKind::CghGeneration); Shell->SelectCenterTab(2); } },
+			{ 20.0f, [Shot]() { Shot(TEXT("g09_holo_after")); } },
+			{ 20.5f, [this]() { Shell->OpenDialog(SHoloDesktopShell::EDialog::SaveAs); } },
+			{ 22.0f, [Shot]() { Shot(TEXT("g10_saveas")); } },
+			{ 22.5f, [this, Run]() { Shell->OpenDialog(SHoloDesktopShell::EDialog::None); holo::ValidationReport R; Ctx->Project->NewFromTemplate(TEXT("exp_lens_focus"), R); Run(EHoloRunKind::RayTrace); Shell->SelectCenterTab(0); } },
+			{ 25.0f, [Shot]() { Shot(TEXT("g11_lens_layout")); } },
+			{ 25.5f, [this]() { Shell->SelectBottomTab(3); } },
+			{ 27.0f, [Shot]() { Shot(TEXT("g12_settings")); } },
+			{ 27.5f, [this]() { Shell->SelectBottomTab(0); SetLabMode(true); MoveViewTo(EHoloStation::Vestibule, 0.0f); } },
+			{ 31.5f, [Shot]() { Shot(TEXT("g13_lab_vestibule")); } },
+			{ 32.0f, [this]() { MoveViewTo(EHoloStation::Bench, 0.0f); } },
+			{ 36.0f, [Shot]() { Shot(TEXT("g14_lab_bench")); } },
+			{ 36.5f, [this]() { Ctx->Presentation->Set(EHoloPresentation::Scientific); MoveViewTo(EHoloStation::Chamber, 0.0f); } },
+			{ 40.5f, [Shot]() { Shot(TEXT("g15_lab_chamber")); } },
+			{ 41.0f, [this]() { Ctx->Presentation->Set(EHoloPresentation::Cinematic); } },
+			{ 45.0f, [Shot]() { Shot(TEXT("g16_lab_cinematic")); } },
+			{ 45.5f, [this]() { Ctx->Presentation->Set(EHoloPresentation::Scientific); StartGuidedDemonstration(); } },
+			{ 49.5f, [Shot]() { Shot(TEXT("g17_tour_step1")); } },
+			{ 56.0f, [Shot]() { Shot(TEXT("g18_tour_step2")); } },
+			{ 57.0f, [this]() { StopGuidedDemonstration(); SetLabMode(false); Shell->SelectCenterTab(0); } },
+			{ 59.0f, [Shot]() { Shot(TEXT("g19_back_desktop")); } },
+			{ 60.0f, []() { FPlatformMisc::RequestExit(false, TEXT("HoloGuideCapture finished")); } } };
+	}
+	static TArray<FStep> TourSteps;
+	TArray<FStep>& Steps = bGuideCapture ? GuideSteps : TourSteps;
+	if (!bGuideCapture && Steps.Num() == 0)
 	{
 		Steps = {
 			{ 2.0f, [this, Run]() { holo::ValidationReport R; Ctx->Project->NewFromTemplate(TEXT("exp_double_slit"), R); FHoloRunRequest& Q = Ctx->Experiments->EditRequest(); Q.WaveMethod = TEXT("fresnel_single_fft"); Q.GridN = 1024; Q.PitchM = 5e-6; Run(EHoloRunKind::WavePropagation); } },

@@ -27,6 +27,8 @@ public:
 	enum class EDialog : uint8 { None, Open, SaveAs, Templates };
 	void OpenDialog(EDialog Which);
 	void SelectCenterTab(int32 Index) { CenterTab = Index; }
+	void SelectRightTab(int32 Index) { RightTab = Index; }   // 0 Inspector, 1 Simulation, 2 Diagnostics, 3 Assumptions
+	void SelectBottomTab(int32 Index) { BottomTab = Index; } // 0 History, 1 Console, 2 Assets, 3 Settings
 
 	virtual FReply OnPreviewKeyDown(const FGeometry& MyGeometry, const FKeyEvent& InKeyEvent) override;
 	virtual bool SupportsKeyboardFocus() const override { return true; }

@@ -2,6 +2,8 @@
 
 HOLOSPHERE VIRTUAL is a virtual optics laboratory: you arrange simulated optical components, run geometric-optics and scalar wave-optics simulations, generate computer-generated holograms, and present the results in a 3D research lab. Everything is simulated; nothing here describes physical hardware.
 
+New to the program? Watch the 3-minute video guide first: `Documentation/Media/Video/HOLOSPHERE_Video_Guide.mp4` (narrated, with captions).
+
 ## 1. Starting
 Run `HoloSphereVirtual.exe`. The application opens on the **desktop** view. Press **F2** (or the *Enter Laboratory* button) to walk through the **laboratory**; press **F2** or **Tab** there to return. Both views show the same project and the same results.
 
