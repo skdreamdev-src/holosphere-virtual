@@ -1,0 +1,374 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "HV_UI_001",
+  "asset_name": "Research Workstation",
+  "asset_type": "3d_model",
+  "source_type": "original",
+  "source_url": "",
+  "creator": "HOLOSPHERE VIRTUAL project (procedural Blender script)",
+  "license_id": "Project-Original",
+  "license_url": "",
+  "attribution_required": false,
+  "attribution_text": "",
+  "commercial_use_allowed": true,
+  "modifications": "None. Generated entirely by the generator script below; no external geometry, textures or fonts.",
+  "date_verified_utc": "2026-12-01T10:27:15Z",
+  "date_acquired_utc": "2026-12-01T10:26:43Z",
+  "local_source_file": "Art/Models/HV_UI_001/HV_UI_001.blend",
+  "ue_asset_path": "/Game/Environments/ResearchLaboratory/Workstation/SM_HV_Station_ResearchWorkstation_01",
+  "verification_notes": "Validation PASSED (20/20 gates; see validation.json). Original HOLOSPHERE design; no brand marks or text logos; markings are procedural geometry. UE import test pending (Blender re-import verified).",
+  "description": "Optical research console: ceramic desktop with concave ergonomic front edge, sculpted graphite panel legs with cyan strips, spine panel, posts and rail carrying a 0.90 m centre display and two 0.52 m side displays angled 28 degrees inward; desk touch surface. All screens are M_HV_Screen faces with UV0 0-1.",
+  "category": "prop",
+  "interactive": false,
+  "dimensions_m": {
+    "x": 1.94539,
+    "y": 0.8,
+    "z": 1.3833
+  },
+  "bounds_m": {
+    "min": [
+      -0.97269,
+      -0.4,
+      0.0
+    ],
+    "max": [
+      0.97269,
+      0.4,
+      1.3833
+    ]
+  },
+  "optical_axis": null,
+  "optical_axis_height_m": null,
+  "optical_notes": {
+    "screens": "4 M_HV_Screen face groups (centre, left, right, desk touch surface); see parts.*.screen_uv_groups.",
+    "desk_height_m": 0.74
+  },
+  "parts": {
+    "SM_HV_Station_ResearchWorkstation_01": {
+      "ue_asset_path": "/Game/Environments/ResearchLaboratory/Workstation/SM_HV_Station_ResearchWorkstation_01",
+      "pivot_assembly_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pivot": "Floor centre of the desk footprint; operator side is -Y, displays face -Y.",
+      "bounds_assembly_m": {
+        "min": [
+          -0.97269,
+          -0.4,
+          0.0
+        ],
+        "max": [
+          0.97269,
+          0.4,
+          1.3833
+        ]
+      },
+      "dimensions_m": {
+        "x": 1.94539,
+        "y": 0.8,
+        "z": 1.3833
+      },
+      "triangles": {
+        "LOD0": 2176,
+        "LOD1": 1236,
+        "LOD2": 536,
+        "budget_LOD0": 20000
+      },
+      "material_slots": [
+        "M_HV_CoolWhiteCeramic",
+        "M_HV_GraphiteAnodized",
+        "M_HV_Screen",
+        "M_HV_EmissiveAmber",
+        "M_HV_EmissiveCyan",
+        "M_HV_InstrumentGray",
+        "M_HV_OpticalBlack"
+      ],
+      "collision_hulls": 6,
+      "sockets": {
+        "SOCKET_ScreenCenter": {
+          "location_rel_pivot_m": [
+            0.0,
+            0.287,
+            1.12
+          ],
+          "rotation_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ]
+        },
+        "SOCKET_TouchSurface": {
+          "location_rel_pivot_m": [
+            0.0,
+            -0.17,
+            0.7405
+          ],
+          "rotation_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ]
+        },
+        "SOCKET_OperatorEye": {
+          "location_rel_pivot_m": [
+            0.0,
+            -0.65,
+            1.2
+          ],
+          "rotation_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ]
+        }
+      },
+      "files": {
+        "LOD0": "SM_HV_Station_ResearchWorkstation_01.fbx",
+        "LOD1": "SM_HV_Station_ResearchWorkstation_01_LOD1.fbx",
+        "LOD2": "SM_HV_Station_ResearchWorkstation_01_LOD2.fbx"
+      },
+      "screen_uv_groups": [
+        {
+          "material": "M_HV_Screen",
+          "faces": 1,
+          "size_m": [
+            0.52,
+            0.2925
+          ]
+        },
+        {
+          "material": "M_HV_Screen",
+          "faces": 1,
+          "size_m": [
+            0.9,
+            0.50625
+          ]
+        },
+        {
+          "material": "M_HV_Screen",
+          "faces": 1,
+          "size_m": [
+            0.52,
+            0.2925
+          ]
+        },
+        {
+          "material": "M_HV_Screen",
+          "faces": 1,
+          "size_m": [
+            0.56,
+            0.2
+          ]
+        }
+      ]
+    }
+  },
+  "triangles": {
+    "SM_HV_Station_ResearchWorkstation_01": {
+      "LOD0": 2176,
+      "LOD1": 1236,
+      "LOD2": 536,
+      "budget_LOD0": 20000
+    }
+  },
+  "material_slots": [
+    "M_HV_CoolWhiteCeramic",
+    "M_HV_EmissiveAmber",
+    "M_HV_EmissiveCyan",
+    "M_HV_GraphiteAnodized",
+    "M_HV_InstrumentGray",
+    "M_HV_OpticalBlack",
+    "M_HV_Screen"
+  ],
+  "material_definitions": {
+    "M_HV_CoolWhiteCeramic": {
+      "color": "#EAF2F5",
+      "metallic": 0.0,
+      "roughness": 0.32,
+      "coat": 0.3,
+      "coat_roughness": 0.12,
+      "note": "Technical ceramic / coated composite (palette cool white)."
+    },
+    "M_HV_EmissiveAmber": {
+      "color": "#FFB454",
+      "emission": "#FFB454",
+      "strength": 6.0,
+      "roughness": 0.35,
+      "note": "Amber status light (attention / emission active)."
+    },
+    "M_HV_EmissiveCyan": {
+      "color": "#48D8E8",
+      "emission": "#48D8E8",
+      "strength": 6.0,
+      "roughness": 0.35,
+      "note": "Cyan status light (ready/normal)."
+    },
+    "M_HV_GraphiteAnodized": {
+      "color": "#1E262F",
+      "metallic": 1.0,
+      "roughness": 0.36,
+      "note": "Dark anodised aluminium. Palette token graphite #111820; PBR base lifted to #1E262F so specular reflectance (~2%) stays plausible for anodised metal."
+    },
+    "M_HV_InstrumentGray": {
+      "color": "#66727D",
+      "metallic": 1.0,
+      "roughness": 0.42,
+      "note": "Bead-blasted anodised aluminium (palette instrument gray)."
+    },
+    "M_HV_OpticalBlack": {
+      "color": "#050608",
+      "metallic": 0.0,
+      "roughness": 0.95,
+      "note": "Light-absorbing interior finish."
+    },
+    "M_HV_Screen": {
+      "color": "#0B1724",
+      "metallic": 0.0,
+      "roughness": 0.06,
+      "note": "Display face. UV0 spans 0-1 per screen for a UI render target."
+    }
+  },
+  "collision_hull_count": 6,
+  "pivot_description": {
+    "SM_HV_Station_ResearchWorkstation_01": "Floor centre of the desk footprint; operator side is -Y, displays face -Y."
+  },
+  "lod_strategy": "Authored LODs (ADR-002, no Nanite dependence): LOD1/LOD2 rebuilt by the generator with fewer segments, fewer bevels and no fine details; separate FBX files.",
+  "units_and_axes": "Blender metres, scale 1.0, +Z up, +X forward. FBX stores centimetres (1 m = 100 UE units). UE mapping: (X, -Y, Z) * 100.",
+  "simplifications": [
+    "No chair or input devices; cable-free presentation by design.",
+    "Display arms are fixed geometry."
+  ],
+  "files": [
+    {
+      "path": "Art/Models/HV_UI_001/HV_UI_001.blend",
+      "bytes": 177677,
+      "sha256": "a3dae0c327b5f74718f8d9c3272e530241f0f1dee4030a01abe8edf0aac952ed"
+    },
+    {
+      "path": "Art/Models/HV_UI_001/HV_UI_001.glb",
+      "bytes": 94652,
+      "sha256": "258cb340211768dacfca6d7e5fd8f6d133097fad541d1bdb40f37d38130027fa"
+    },
+    {
+      "path": "Art/Models/HV_UI_001/previews/HV_UI_001_front.png",
+      "bytes": 286241,
+      "sha256": "946e8a45b09da002afa05637fa8886debc17583d5b84c4083e476aba9adcc275"
+    },
+    {
+      "path": "Art/Models/HV_UI_001/previews/HV_UI_001_sheet.png",
+      "bytes": 269801,
+      "sha256": "83e96a2a14923df4ca93462d8ce1fd5a7267bdfd9dfdd1c3e0006dd15097211b"
+    },
+    {
+      "path": "Art/Models/HV_UI_001/previews/HV_UI_001_side.png",
+      "bytes": 273114,
+      "sha256": "3e408a916f1065266e36667ad580b23236588530b00110d5dc4eef41de468a43"
+    },
+    {
+      "path": "Art/Models/HV_UI_001/previews/HV_UI_001_three_quarter.png",
+      "bytes": 296236,
+      "sha256": "7ec14e676b5b45f131bd621511fdd41cc54a71f22178e11abae384057340bc8f"
+    },
+    {
+      "path": "Art/Models/HV_UI_001/previews/HV_UI_001_top.png",
+      "bytes": 290716,
+      "sha256": "24c74b5ae1474c1949febcf9aae2201e6818727991ea7afa340bfa4388f34d47"
+    },
+    {
+      "path": "Art/Models/HV_UI_001/SM_HV_Station_ResearchWorkstation_01.fbx",
+      "bytes": 117084,
+      "sha256": "907d4c4cdca52436aa1b9e4bcce1af68adde3f40c2cbdde1bed5e885fb5854fa"
+    },
+    {
+      "path": "Art/Models/HV_UI_001/SM_HV_Station_ResearchWorkstation_01_LOD1.fbx",
+      "bytes": 64332,
+      "sha256": "57dcb2b9768b15a4bd22786864250f5adeece9ac9ce7e2c71c4115ea9157f771"
+    },
+    {
+      "path": "Art/Models/HV_UI_001/SM_HV_Station_ResearchWorkstation_01_LOD2.fbx",
+      "bytes": 40748,
+      "sha256": "8450bc8cb95b182006c149006b5068f9b117f7d33f09a8f14ea2a1c29e1f2fc0"
+    }
+  ],
+  "previews": {
+    "front": {
+      "file": "Art/Models/HV_UI_001/previews/HV_UI_001_front.png",
+      "seconds": 8.6
+    },
+    "side": {
+      "file": "Art/Models/HV_UI_001/previews/HV_UI_001_side.png",
+      "seconds": 5.8
+    },
+    "top": {
+      "file": "Art/Models/HV_UI_001/previews/HV_UI_001_top.png",
+      "seconds": 8.7
+    },
+    "three_quarter": {
+      "file": "Art/Models/HV_UI_001/previews/HV_UI_001_three_quarter.png",
+      "seconds": 6.6
+    },
+    "sheet": {
+      "file": "Art/Models/HV_UI_001/previews/HV_UI_001_sheet.png"
+    }
+  },
+  "generator": {
+    "script": "Tools/Blender/assets/hv_ui_001.py",
+    "library": "Tools/Blender/hv_lib.py",
+    "library_version": "1.0.0",
+    "blender_version": "5.3.0",
+    "script_sha256": "24f088a4ce83b3b68649b18f34ed2a752ca4732cfbc024bf1e9d01e15339b27d",
+    "library_sha256": "9db07a09f87f0171a6080bdcef55120ce1460e49855157c0ed13a3b6ee0b0731",
+    "build_inputs_sha256": "2db830beae87b23848aec799edd4a26abc443453b0c8d67a8f5d3d0d88d61c67"
+  },
+  "export_settings": {
+    "fbx": {
+      "use_selection": true,
+      "use_visible": false,
+      "use_active_collection": false,
+      "object_types": [
+        "EMPTY",
+        "MESH"
+      ],
+      "global_scale": 1.0,
+      "apply_unit_scale": true,
+      "apply_scale_options": "FBX_SCALE_NONE",
+      "use_space_transform": true,
+      "bake_space_transform": true,
+      "axis_forward": "-Z",
+      "axis_up": "Y",
+      "use_mesh_modifiers": true,
+      "use_mesh_modifiers_render": true,
+      "mesh_smooth_type": "FACE",
+      "colors_type": "NONE",
+      "use_subsurf": false,
+      "use_mesh_edges": false,
+      "use_tspace": false,
+      "use_triangles": true,
+      "use_custom_props": false,
+      "add_leaf_bones": false,
+      "bake_anim": false,
+      "path_mode": "AUTO",
+      "embed_textures": false,
+      "batch_mode": "OFF",
+      "use_metadata": true
+    },
+    "gltf": {
+      "export_format": "GLB",
+      "use_selection": true,
+      "export_apply": true,
+      "export_yup": true,
+      "export_materials": "EXPORT",
+      "export_cameras": false,
+      "export_lights": false,
+      "export_extras": false,
+      "export_texcoords": true,
+      "export_normals": true,
+      "export_animations": false
+    }
+  },
+  "validation": {
+    "passed": true,
+    "report": "Art/Models/HV_UI_001/validation.json"
+  }
+}

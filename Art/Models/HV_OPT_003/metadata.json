@@ -1,0 +1,328 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "HV_OPT_003",
+  "asset_name": "Adjustable Lens Mount",
+  "asset_type": "3d_model",
+  "source_type": "original",
+  "source_url": "",
+  "creator": "HOLOSPHERE VIRTUAL project (procedural Blender script)",
+  "license_id": "Project-Original",
+  "license_url": "",
+  "attribution_required": false,
+  "attribution_text": "",
+  "commercial_use_allowed": true,
+  "modifications": "None. Generated entirely by the generator script below; no external geometry, textures or fonts.",
+  "date_verified_utc": "2026-12-01T10:21:12Z",
+  "date_acquired_utc": "2026-12-01T10:20:41Z",
+  "local_source_file": "Art/Models/HV_OPT_003/HV_OPT_003.blend",
+  "ue_asset_path": "/Game/OpticalComponents/Lenses/SM_HV_Lens_AdjustableMount_01",
+  "verification_notes": "Validation PASSED (21/21 gates; see validation.json). Original HOLOSPHERE design; no brand marks or text logos; markings are procedural geometry. UE import test pending (Blender re-import verified).",
+  "description": "Precision virtual lens holder: family carriage base with two locating slots, tapered blade upright, concentric lens cell with a knurled clocking ring (engraved 10-degree scale, amber index), top locking thumb-knob and a 50.8 mm biconvex lens centred on the optical axis.",
+  "category": "bench_instrument",
+  "interactive": true,
+  "dimensions_m": {
+    "x": 0.08,
+    "y": 0.1,
+    "z": 0.1792
+  },
+  "bounds_m": {
+    "min": [
+      -0.04,
+      -0.05,
+      0.0
+    ],
+    "max": [
+      0.04,
+      0.05,
+      0.1792
+    ]
+  },
+  "optical_axis": "+X (beam travels +X), +Z up",
+  "optical_axis_height_m": 0.125,
+  "optical_notes": {
+    "component_types": [
+      "lens.thin"
+    ],
+    "optical_element": "Biconvex lens, 50.8 mm diameter, 7.5 mm centre / 2.5 mm edge thickness, centred at (0, 0, 0.125) m.",
+    "optical_center_socket": "SOCKET_OpticalCenter",
+    "scientific_note": "Lens curvature is illustrative only. The simulator's focal length is a component parameter and is not derived from this mesh."
+  },
+  "parts": {
+    "SM_HV_Lens_AdjustableMount_01": {
+      "ue_asset_path": "/Game/OpticalComponents/Lenses/SM_HV_Lens_AdjustableMount_01",
+      "pivot_assembly_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pivot": "Bottom-centre of the carriage base (sits on the bench carriage socket). Optical centre at +0.125 m Z.",
+      "bounds_assembly_m": {
+        "min": [
+          -0.04,
+          -0.05,
+          0.0
+        ],
+        "max": [
+          0.04,
+          0.05,
+          0.1792
+        ]
+      },
+      "dimensions_m": {
+        "x": 0.08,
+        "y": 0.1,
+        "z": 0.1792
+      },
+      "triangles": {
+        "LOD0": 9632,
+        "LOD1": 2292,
+        "LOD2": 592,
+        "budget_LOD0": 20000
+      },
+      "material_slots": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_MarkingWhite",
+        "M_HV_InstrumentGray",
+        "M_HV_OpticalBlack",
+        "M_HV_EmissiveCyan",
+        "M_HV_MarkingAmber",
+        "M_HV_CoatedGlass",
+        "M_HV_MattePolymer"
+      ],
+      "collision_hulls": 4,
+      "sockets": {
+        "SOCKET_OpticalCenter": {
+          "location_rel_pivot_m": [
+            0.0,
+            0.0,
+            0.125
+          ],
+          "rotation_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ]
+        }
+      },
+      "files": {
+        "LOD0": "SM_HV_Lens_AdjustableMount_01.fbx",
+        "LOD1": "SM_HV_Lens_AdjustableMount_01_LOD1.fbx",
+        "LOD2": "SM_HV_Lens_AdjustableMount_01_LOD2.fbx"
+      },
+      "screen_uv_groups": []
+    }
+  },
+  "triangles": {
+    "SM_HV_Lens_AdjustableMount_01": {
+      "LOD0": 9632,
+      "LOD1": 2292,
+      "LOD2": 592,
+      "budget_LOD0": 20000
+    }
+  },
+  "material_slots": [
+    "M_HV_CoatedGlass",
+    "M_HV_EmissiveCyan",
+    "M_HV_GraphiteAnodized",
+    "M_HV_InstrumentGray",
+    "M_HV_MarkingAmber",
+    "M_HV_MarkingWhite",
+    "M_HV_MattePolymer",
+    "M_HV_OpticalBlack"
+  ],
+  "material_definitions": {
+    "M_HV_CoatedGlass": {
+      "color": "#F4FAFC",
+      "metallic": 0.0,
+      "roughness": 0.02,
+      "ior": 1.517,
+      "transmission": 1.0,
+      "note": "Optical glass, n_d=1.517, AR-coated. Preview only; author the UE material."
+    },
+    "M_HV_EmissiveCyan": {
+      "color": "#48D8E8",
+      "emission": "#48D8E8",
+      "strength": 6.0,
+      "roughness": 0.35,
+      "note": "Cyan status light (ready/normal)."
+    },
+    "M_HV_GraphiteAnodized": {
+      "color": "#1E262F",
+      "metallic": 1.0,
+      "roughness": 0.36,
+      "note": "Dark anodised aluminium. Palette token graphite #111820; PBR base lifted to #1E262F so specular reflectance (~2%) stays plausible for anodised metal."
+    },
+    "M_HV_InstrumentGray": {
+      "color": "#66727D",
+      "metallic": 1.0,
+      "roughness": 0.42,
+      "note": "Bead-blasted anodised aluminium (palette instrument gray)."
+    },
+    "M_HV_MarkingAmber": {
+      "color": "#FFB454",
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "note": "Amber index paint (non-emissive)."
+    },
+    "M_HV_MarkingWhite": {
+      "color": "#EAF2F5",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "note": "Paint fill of engraved marks on dark parts."
+    },
+    "M_HV_MattePolymer": {
+      "color": "#1B232C",
+      "metallic": 0.0,
+      "roughness": 0.7,
+      "note": "Matte engineering polymer."
+    },
+    "M_HV_OpticalBlack": {
+      "color": "#050608",
+      "metallic": 0.0,
+      "roughness": 0.95,
+      "note": "Light-absorbing interior finish."
+    }
+  },
+  "collision_hull_count": 4,
+  "pivot_description": {
+    "SM_HV_Lens_AdjustableMount_01": "Bottom-centre of the carriage base (sits on the bench carriage socket). Optical centre at +0.125 m Z."
+  },
+  "lod_strategy": "Authored LODs (ADR-002, no Nanite dependence): LOD1/LOD2 rebuilt by the generator with fewer segments, fewer bevels and no fine details; separate FBX files.",
+  "units_and_axes": "Blender metres, scale 1.0, +Z up, +X forward. FBX stores centimetres (1 m = 100 UE units). UE mapping: (X, -Y, Z) * 100.",
+  "simplifications": [
+    "Clocking-ring scale is decorative (10-degree ticks); it is not linked to a solver parameter.",
+    "Single static mesh: the clocking ring and knob are not separate movable parts."
+  ],
+  "files": [
+    {
+      "path": "Art/Models/HV_OPT_003/HV_OPT_003.blend",
+      "bytes": 335223,
+      "sha256": "12cff326f0c7e149d4a983d825a55f9f84681cfb41432f297170d1c789bf71a2"
+    },
+    {
+      "path": "Art/Models/HV_OPT_003/HV_OPT_003.glb",
+      "bytes": 385168,
+      "sha256": "08fb863c3b71617eb6aa61f2d771e06c171c5204e1dc4e6cbf8b5101bec2f24d"
+    },
+    {
+      "path": "Art/Models/HV_OPT_003/previews/HV_OPT_003_front.png",
+      "bytes": 271167,
+      "sha256": "f9edeabe0665cf09158d1f69caef7589a0a9f1ea343a40009e72455fa62151b4"
+    },
+    {
+      "path": "Art/Models/HV_OPT_003/previews/HV_OPT_003_sheet.png",
+      "bytes": 256187,
+      "sha256": "9e9c966e8dcb19691fb66b24bca64be0d110795027aa9f6a3dada16ed78dc47d"
+    },
+    {
+      "path": "Art/Models/HV_OPT_003/previews/HV_OPT_003_side.png",
+      "bytes": 282960,
+      "sha256": "7c2e98b75f843d1b5257e7163546d7e237b653aa2b29e520d8cf823796bf85a3"
+    },
+    {
+      "path": "Art/Models/HV_OPT_003/previews/HV_OPT_003_three_quarter.png",
+      "bytes": 293367,
+      "sha256": "c8d6d87c59b8de370ac3856da16c46c8aa2b7e93c904a4a766533f196206ca8e"
+    },
+    {
+      "path": "Art/Models/HV_OPT_003/previews/HV_OPT_003_top.png",
+      "bytes": 304616,
+      "sha256": "518209259e7e397cad01ac1d6bf6138b9f1417c8fdfad8a8a67ca15583be793e"
+    },
+    {
+      "path": "Art/Models/HV_OPT_003/SM_HV_Lens_AdjustableMount_01.fbx",
+      "bytes": 332412,
+      "sha256": "b0f433bd02b2faf0dce91492f9231d8996f61b16230622259f4926d70c188d54"
+    },
+    {
+      "path": "Art/Models/HV_OPT_003/SM_HV_Lens_AdjustableMount_01_LOD1.fbx",
+      "bytes": 89084,
+      "sha256": "048d793bff964dc519c8d28fed8949b5684375f27c265e126291ad57da4b3004"
+    },
+    {
+      "path": "Art/Models/HV_OPT_003/SM_HV_Lens_AdjustableMount_01_LOD2.fbx",
+      "bytes": 38028,
+      "sha256": "cb498f04512e8fdc3c8c8f277b7d24c49daacb5f1227def79b1c0976e04c5ebd"
+    }
+  ],
+  "previews": {
+    "front": {
+      "file": "Art/Models/HV_OPT_003/previews/HV_OPT_003_front.png",
+      "seconds": 6.2
+    },
+    "side": {
+      "file": "Art/Models/HV_OPT_003/previews/HV_OPT_003_side.png",
+      "seconds": 6.3
+    },
+    "top": {
+      "file": "Art/Models/HV_OPT_003/previews/HV_OPT_003_top.png",
+      "seconds": 9.1
+    },
+    "three_quarter": {
+      "file": "Art/Models/HV_OPT_003/previews/HV_OPT_003_three_quarter.png",
+      "seconds": 6.9
+    },
+    "sheet": {
+      "file": "Art/Models/HV_OPT_003/previews/HV_OPT_003_sheet.png"
+    }
+  },
+  "generator": {
+    "script": "Tools/Blender/assets/hv_opt_003.py",
+    "library": "Tools/Blender/hv_lib.py",
+    "library_version": "1.0.0",
+    "blender_version": "5.3.0",
+    "script_sha256": "41956741b1c876802c7d333c0751d70e3aabefcf65fedcac76a1a76ae6d676cd",
+    "library_sha256": "9db07a09f87f0171a6080bdcef55120ce1460e49855157c0ed13a3b6ee0b0731",
+    "build_inputs_sha256": "cedc3537c2fc6888d8b09552be94c15ff166310117e0badafed3906535e945c1"
+  },
+  "export_settings": {
+    "fbx": {
+      "use_selection": true,
+      "use_visible": false,
+      "use_active_collection": false,
+      "object_types": [
+        "EMPTY",
+        "MESH"
+      ],
+      "global_scale": 1.0,
+      "apply_unit_scale": true,
+      "apply_scale_options": "FBX_SCALE_NONE",
+      "use_space_transform": true,
+      "bake_space_transform": true,
+      "axis_forward": "-Z",
+      "axis_up": "Y",
+      "use_mesh_modifiers": true,
+      "use_mesh_modifiers_render": true,
+      "mesh_smooth_type": "FACE",
+      "colors_type": "NONE",
+      "use_subsurf": false,
+      "use_mesh_edges": false,
+      "use_tspace": false,
+      "use_triangles": true,
+      "use_custom_props": false,
+      "add_leaf_bones": false,
+      "bake_anim": false,
+      "path_mode": "AUTO",
+      "embed_textures": false,
+      "batch_mode": "OFF",
+      "use_metadata": true
+    },
+    "gltf": {
+      "export_format": "GLB",
+      "use_selection": true,
+      "export_apply": true,
+      "export_yup": true,
+      "export_materials": "EXPORT",
+      "export_cameras": false,
+      "export_lights": false,
+      "export_extras": false,
+      "export_texcoords": true,
+      "export_normals": true,
+      "export_animations": false
+    }
+  },
+  "validation": {
+    "passed": true,
+    "report": "Art/Models/HV_OPT_003/validation.json"
+  }
+}

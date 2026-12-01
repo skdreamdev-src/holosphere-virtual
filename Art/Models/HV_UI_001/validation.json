@@ -1,0 +1,602 @@
+{
+  "asset_id": "HV_UI_001",
+  "generated_utc": "2026-12-01T10:27:15Z",
+  "passed": true,
+  "blender_version": "5.3.0",
+  "library_version": "1.0.0",
+  "gates": [
+    {
+      "id": "environment",
+      "hard": true,
+      "passed": true,
+      "details": "Blender 5.3.0"
+    },
+    {
+      "id": "names",
+      "hard": true,
+      "passed": true,
+      "details": "all names follow conventions"
+    },
+    {
+      "id": "transforms_applied",
+      "hard": true,
+      "passed": true,
+      "details": "rotation 0, scale 1, origin at declared pivot"
+    },
+    {
+      "id": "normals_outward_consistent",
+      "hard": true,
+      "passed": true,
+      "details": "all closed islands outward, windings consistent"
+    },
+    {
+      "id": "manifold_closed_parts",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "SM_HV_Station_ResearchWorkstation_01": 0,
+        "SM_HV_Station_ResearchWorkstation_01_LOD1": 0,
+        "SM_HV_Station_ResearchWorkstation_01_LOD2": 0,
+        "UCX_SM_HV_Station_ResearchWorkstation_01_00": 0,
+        "UCX_SM_HV_Station_ResearchWorkstation_01_01": 0,
+        "UCX_SM_HV_Station_ResearchWorkstation_01_02": 0,
+        "UCX_SM_HV_Station_ResearchWorkstation_01_03": 0,
+        "UCX_SM_HV_Station_ResearchWorkstation_01_04": 0,
+        "UCX_SM_HV_Station_ResearchWorkstation_01_05": 0
+      }
+    },
+    {
+      "id": "degenerate_faces",
+      "hard": false,
+      "passed": true,
+      "details": "none"
+    },
+    {
+      "id": "uvs",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "uv0": "present on all render meshes",
+        "screen_faces_0_1": {
+          "SM_HV_Station_ResearchWorkstation_01": [
+            {
+              "material": "M_HV_Screen",
+              "faces": 1,
+              "size_m": [
+                0.52,
+                0.2925
+              ]
+            },
+            {
+              "material": "M_HV_Screen",
+              "faces": 1,
+              "size_m": [
+                0.9,
+                0.50625
+              ]
+            },
+            {
+              "material": "M_HV_Screen",
+              "faces": 1,
+              "size_m": [
+                0.52,
+                0.2925
+              ]
+            },
+            {
+              "material": "M_HV_Screen",
+              "faces": 1,
+              "size_m": [
+                0.56,
+                0.2
+              ]
+            }
+          ],
+          "SM_HV_Station_ResearchWorkstation_01_LOD1": [
+            {
+              "material": "M_HV_Screen",
+              "faces": 1,
+              "size_m": [
+                0.9,
+                0.50625
+              ]
+            },
+            {
+              "material": "M_HV_Screen",
+              "faces": 1,
+              "size_m": [
+                0.52,
+                0.2925
+              ]
+            },
+            {
+              "material": "M_HV_Screen",
+              "faces": 1,
+              "size_m": [
+                0.56,
+                0.2
+              ]
+            },
+            {
+              "material": "M_HV_Screen",
+              "faces": 1,
+              "size_m": [
+                0.52,
+                0.2925
+              ]
+            }
+          ],
+          "SM_HV_Station_ResearchWorkstation_01_LOD2": [
+            {
+              "material": "M_HV_Screen",
+              "faces": 1,
+              "size_m": [
+                0.9,
+                0.50625
+              ]
+            },
+            {
+              "material": "M_HV_Screen",
+              "faces": 1,
+              "size_m": [
+                0.52,
+                0.2925
+              ]
+            },
+            {
+              "material": "M_HV_Screen",
+              "faces": 1,
+              "size_m": [
+                0.56,
+                0.2
+              ]
+            },
+            {
+              "material": "M_HV_Screen",
+              "faces": 1,
+              "size_m": [
+                0.52,
+                0.2925
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "material_slots",
+      "hard": true,
+      "passed": true,
+      "details": "every slot assigned and used"
+    },
+    {
+      "id": "triangle_budget",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "SM_HV_Station_ResearchWorkstation_01": {
+          "LOD0": 2176,
+          "LOD1": 1236,
+          "LOD2": 536,
+          "budget_LOD0": 20000
+        }
+      }
+    },
+    {
+      "id": "lod_reduction_targets",
+      "hard": false,
+      "passed": true,
+      "details": "LOD1 <= 75% LOD0 and LOD2 <= 60% LOD1"
+    },
+    {
+      "id": "dimensions",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "x": {
+          "measured": 1.94539,
+          "range": [
+            1.88,
+            1.98
+          ],
+          "ok": true
+        },
+        "y": {
+          "measured": 0.8,
+          "range": [
+            0.78,
+            0.86
+          ],
+          "ok": true
+        },
+        "z": {
+          "measured": 1.3833,
+          "range": [
+            1.36,
+            1.42
+          ],
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "pivot.min_z",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "measured": 0.0,
+        "expected": 0.0,
+        "tol": 0.0005
+      }
+    },
+    {
+      "id": "pivot.footprint_center",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "footprint_center": [
+          0.0,
+          0.0
+        ],
+        "expected": [
+          0.0,
+          0.0
+        ],
+        "tol": 0.0005,
+        "footprint_size": [
+          1.762,
+          0.712
+        ]
+      }
+    },
+    {
+      "id": "lod_bounds_match",
+      "hard": true,
+      "passed": true,
+      "details": "LOD1/LOD2 bounds within max(2 mm, 1%) of LOD0"
+    },
+    {
+      "id": "collision",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "SM_HV_Station_ResearchWorkstation_01": {
+          "count": 6,
+          "convex": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "inside_render_bounds": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "previews",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "front": {
+          "file": "Art/Models/HV_UI_001/previews/HV_UI_001_front.png",
+          "seconds": 8.6
+        },
+        "side": {
+          "file": "Art/Models/HV_UI_001/previews/HV_UI_001_side.png",
+          "seconds": 5.8
+        },
+        "top": {
+          "file": "Art/Models/HV_UI_001/previews/HV_UI_001_top.png",
+          "seconds": 8.7
+        },
+        "three_quarter": {
+          "file": "Art/Models/HV_UI_001/previews/HV_UI_001_three_quarter.png",
+          "seconds": 6.6
+        },
+        "sheet": {
+          "file": "Art/Models/HV_UI_001/previews/HV_UI_001_sheet.png"
+        }
+      }
+    },
+    {
+      "id": "exports_exist",
+      "hard": true,
+      "passed": true,
+      "details": "all FBX/GLB/.blend files written"
+    },
+    {
+      "id": "reimport_clean",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "Art/Models/HV_UI_001/SM_HV_Station_ResearchWorkstation_01.fbx": {
+          "SM_HV_Station_ResearchWorkstation_01": 0.0001,
+          "UCX_SM_HV_Station_ResearchWorkstation_01_00": 0.0001,
+          "UCX_SM_HV_Station_ResearchWorkstation_01_01": 0.0,
+          "UCX_SM_HV_Station_ResearchWorkstation_01_02": 0.0,
+          "UCX_SM_HV_Station_ResearchWorkstation_01_03": 0.0001,
+          "UCX_SM_HV_Station_ResearchWorkstation_01_04": 0.0001,
+          "UCX_SM_HV_Station_ResearchWorkstation_01_05": 0.0001
+        },
+        "Art/Models/HV_UI_001/SM_HV_Station_ResearchWorkstation_01_LOD1.fbx": {
+          "SM_HV_Station_ResearchWorkstation_01_LOD1": 0.0001
+        },
+        "Art/Models/HV_UI_001/SM_HV_Station_ResearchWorkstation_01_LOD2.fbx": {
+          "SM_HV_Station_ResearchWorkstation_01_LOD2": 0.0001
+        },
+        "Art/Models/HV_UI_001/HV_UI_001.glb": 0.0
+      }
+    },
+    {
+      "id": "fbx_units_centimetres",
+      "hard": true,
+      "passed": true,
+      "details": "FBX geometry stored in cm (Blender re-import applies 0.01 to reach metres)"
+    },
+    {
+      "id": "no_local_paths_in_outputs",
+      "hard": true,
+      "passed": true,
+      "details": "no absolute repository path embedded in outputs"
+    }
+  ],
+  "errors": [],
+  "objects": {
+    "SM_HV_Station_ResearchWorkstation_01": {
+      "triangles": 2176,
+      "vertices": 1136,
+      "faces": 1133,
+      "islands": 24,
+      "closed_islands": 24,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.149108725,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_CoolWhiteCeramic",
+        "M_HV_GraphiteAnodized",
+        "M_HV_Screen",
+        "M_HV_EmissiveAmber",
+        "M_HV_EmissiveCyan",
+        "M_HV_InstrumentGray",
+        "M_HV_OpticalBlack"
+      ]
+    },
+    "SM_HV_Station_ResearchWorkstation_01_LOD1": {
+      "triangles": 1236,
+      "vertices": 666,
+      "faces": 641,
+      "islands": 24,
+      "closed_islands": 24,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.148969581,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_CoolWhiteCeramic",
+        "M_HV_GraphiteAnodized",
+        "M_HV_Screen",
+        "M_HV_EmissiveAmber",
+        "M_HV_EmissiveCyan",
+        "M_HV_InstrumentGray",
+        "M_HV_OpticalBlack"
+      ]
+    },
+    "SM_HV_Station_ResearchWorkstation_01_LOD2": {
+      "triangles": 536,
+      "vertices": 316,
+      "faces": 313,
+      "islands": 24,
+      "closed_islands": 24,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.149269398,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_CoolWhiteCeramic",
+        "M_HV_GraphiteAnodized",
+        "M_HV_Screen",
+        "M_HV_EmissiveAmber",
+        "M_HV_EmissiveCyan",
+        "M_HV_InstrumentGray",
+        "M_HV_OpticalBlack"
+      ]
+    },
+    "UCX_SM_HV_Station_ResearchWorkstation_01_00": {
+      "triangles": 12,
+      "vertices": 8,
+      "faces": 12,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.057599979,
+      "uv_layer": false,
+      "uv_zero_area_faces": 0,
+      "materials": []
+    },
+    "UCX_SM_HV_Station_ResearchWorkstation_01_01": {
+      "triangles": 12,
+      "vertices": 8,
+      "faces": 12,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.02520001,
+      "uv_layer": false,
+      "uv_zero_area_faces": 0,
+      "materials": []
+    },
+    "UCX_SM_HV_Station_ResearchWorkstation_01_02": {
+      "triangles": 12,
+      "vertices": 8,
+      "faces": 12,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.02520001,
+      "uv_layer": false,
+      "uv_zero_area_faces": 0,
+      "materials": []
+    },
+    "UCX_SM_HV_Station_ResearchWorkstation_01_03": {
+      "triangles": 108,
+      "vertices": 56,
+      "faces": 108,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.011736522,
+      "uv_layer": false,
+      "uv_zero_area_faces": 0,
+      "materials": []
+    },
+    "UCX_SM_HV_Station_ResearchWorkstation_01_04": {
+      "triangles": 108,
+      "vertices": 56,
+      "faces": 108,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.004118905,
+      "uv_layer": false,
+      "uv_zero_area_faces": 0,
+      "materials": []
+    },
+    "UCX_SM_HV_Station_ResearchWorkstation_01_05": {
+      "triangles": 108,
+      "vertices": 56,
+      "faces": 108,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.004118889,
+      "uv_layer": false,
+      "uv_zero_area_faces": 0,
+      "materials": []
+    }
+  },
+  "reimport": [
+    {
+      "file": "Art/Models/HV_UI_001/SM_HV_Station_ResearchWorkstation_01.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Station_ResearchWorkstation_01": 0.0001,
+        "UCX_SM_HV_Station_ResearchWorkstation_01_00": 0.0001,
+        "UCX_SM_HV_Station_ResearchWorkstation_01_01": 0.0,
+        "UCX_SM_HV_Station_ResearchWorkstation_01_02": 0.0,
+        "UCX_SM_HV_Station_ResearchWorkstation_01_03": 0.0001,
+        "UCX_SM_HV_Station_ResearchWorkstation_01_04": 0.0001,
+        "UCX_SM_HV_Station_ResearchWorkstation_01_05": 0.0001
+      },
+      "object_scale": {
+        "SM_HV_Station_ResearchWorkstation_01": 0.01,
+        "UCX_SM_HV_Station_ResearchWorkstation_01_00": 0.01,
+        "UCX_SM_HV_Station_ResearchWorkstation_01_01": 0.01,
+        "UCX_SM_HV_Station_ResearchWorkstation_01_02": 0.01,
+        "UCX_SM_HV_Station_ResearchWorkstation_01_03": 0.01,
+        "UCX_SM_HV_Station_ResearchWorkstation_01_04": 0.01,
+        "UCX_SM_HV_Station_ResearchWorkstation_01_05": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_UI_001/SM_HV_Station_ResearchWorkstation_01_LOD1.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Station_ResearchWorkstation_01_LOD1": 0.0001
+      },
+      "object_scale": {
+        "SM_HV_Station_ResearchWorkstation_01_LOD1": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_UI_001/SM_HV_Station_ResearchWorkstation_01_LOD2.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Station_ResearchWorkstation_01_LOD2": 0.0001
+      },
+      "object_scale": {
+        "SM_HV_Station_ResearchWorkstation_01_LOD2": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_UI_001/HV_UI_001.glb",
+      "problems": [],
+      "bbox_delta_mm": 0.0,
+      "triangles": 2176,
+      "passed": true
+    }
+  ],
+  "timings_s": {
+    "build_s": 0.2,
+    "export_s": 1.0,
+    "previews_s": 30.0,
+    "reimport_s": 0.5,
+    "total_s": 31.9
+  }
+}

@@ -1,0 +1,479 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "HV_OPT_006",
+  "asset_name": "Aperture Wheel",
+  "asset_type": "3d_model",
+  "source_type": "original",
+  "source_url": "",
+  "creator": "HOLOSPHERE VIRTUAL project (procedural Blender script)",
+  "license_id": "Project-Original",
+  "license_url": "",
+  "attribution_required": false,
+  "attribution_text": "",
+  "commercial_use_allowed": true,
+  "modifications": "None. Generated entirely by the generator script below; no external geometry, textures or fonts.",
+  "date_verified_utc": "2026-12-01T10:26:03Z",
+  "date_acquired_utc": "2026-12-01T10:25:30Z",
+  "local_source_file": "Art/Models/HV_OPT_006/HV_OPT_006.blend",
+  "ue_asset_path": "/Game/OpticalComponents/Apertures/SM_HV_Aperture_Wheel_01",
+  "verification_notes": "Validation PASSED (22/22 gates; see validation.json). Original HOLOSPHERE design; no brand marks or text logos; markings are procedural geometry. UE import test pending (Blender re-import verified).",
+  "description": "Aperture wheel: fixed body (family base, blade upright, rear plate with 14 mm beam hole, axle boss, index bridge with amber pointer) and a separate rotating 108 mm disc with eight apertures (0.5-12 mm) on a 40 mm pitch circle, engraved numerals 1-8, knurled rim and a front rotation knob.",
+  "category": "bench_instrument",
+  "interactive": true,
+  "dimensions_m": {
+    "x": 0.08,
+    "y": 0.108,
+    "z": 0.1445
+  },
+  "bounds_m": {
+    "min": [
+      -0.04,
+      -0.054,
+      0.0
+    ],
+    "max": [
+      0.04,
+      0.054,
+      0.1445
+    ]
+  },
+  "optical_axis": "+X (beam travels +X), +Z up",
+  "optical_axis_height_m": 0.125,
+  "optical_notes": {
+    "component_types": [
+      "aperture.circular"
+    ],
+    "apertures": [
+      {
+        "index": 1,
+        "diameter_mm": 0.5,
+        "phi_deg": 0.0,
+        "center_rel_hub_m": [
+          0.0,
+          -0.0,
+          0.04
+        ]
+      },
+      {
+        "index": 2,
+        "diameter_mm": 1.0,
+        "phi_deg": 45.0,
+        "center_rel_hub_m": [
+          0.0,
+          -0.028284,
+          0.028284
+        ]
+      },
+      {
+        "index": 3,
+        "diameter_mm": 2.0,
+        "phi_deg": 90.0,
+        "center_rel_hub_m": [
+          0.0,
+          -0.04,
+          0.0
+        ]
+      },
+      {
+        "index": 4,
+        "diameter_mm": 3.0,
+        "phi_deg": 135.0,
+        "center_rel_hub_m": [
+          0.0,
+          -0.028284,
+          -0.028284
+        ]
+      },
+      {
+        "index": 5,
+        "diameter_mm": 4.0,
+        "phi_deg": 180.0,
+        "center_rel_hub_m": [
+          0.0,
+          -0.0,
+          -0.04
+        ]
+      },
+      {
+        "index": 6,
+        "diameter_mm": 6.0,
+        "phi_deg": 225.0,
+        "center_rel_hub_m": [
+          0.0,
+          0.028284,
+          -0.028284
+        ]
+      },
+      {
+        "index": 7,
+        "diameter_mm": 8.0,
+        "phi_deg": 270.0,
+        "center_rel_hub_m": [
+          0.0,
+          0.04,
+          -0.0
+        ]
+      },
+      {
+        "index": 8,
+        "diameter_mm": 12.0,
+        "phi_deg": 315.0,
+        "center_rel_hub_m": [
+          0.0,
+          0.028284,
+          0.028284
+        ]
+      }
+    ],
+    "selection": "Aperture i is on the optical axis when the disc is rotated about its local +X by -phi_i (Blender right-handed). UE is left-handed (Y flipped), so verify the roll sign in the UE import test.",
+    "scientific_note": "Aperture radius used by the solver is the aperture.circular parameter; mesh hole sizes match the listed diameters but are visual."
+  },
+  "parts": {
+    "SM_HV_Aperture_Wheel_01": {
+      "ue_asset_path": "/Game/OpticalComponents/Apertures/SM_HV_Aperture_Wheel_01",
+      "pivot_assembly_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pivot": "Bottom-centre of the carriage base.",
+      "bounds_assembly_m": {
+        "min": [
+          -0.04,
+          -0.05,
+          0.0
+        ],
+        "max": [
+          0.04,
+          0.05,
+          0.1445
+        ]
+      },
+      "dimensions_m": {
+        "x": 0.08,
+        "y": 0.1,
+        "z": 0.1445
+      },
+      "triangles": {
+        "LOD0": 2728,
+        "LOD1": 1004,
+        "LOD2": 232,
+        "budget_LOD0": 20000
+      },
+      "material_slots": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_MarkingWhite",
+        "M_HV_InstrumentGray",
+        "M_HV_OpticalBlack",
+        "M_HV_EmissiveCyan",
+        "M_HV_MarkingAmber"
+      ],
+      "collision_hulls": 4,
+      "sockets": {
+        "SOCKET_WheelHub": {
+          "location_rel_pivot_m": [
+            0.0,
+            0.0,
+            0.085
+          ],
+          "rotation_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ]
+        },
+        "SOCKET_OpticalCenter": {
+          "location_rel_pivot_m": [
+            0.0,
+            0.0,
+            0.125
+          ],
+          "rotation_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ]
+        }
+      },
+      "files": {
+        "LOD0": "SM_HV_Aperture_Wheel_01.fbx",
+        "LOD1": "SM_HV_Aperture_Wheel_01_LOD1.fbx",
+        "LOD2": "SM_HV_Aperture_Wheel_01_LOD2.fbx"
+      },
+      "screen_uv_groups": []
+    },
+    "SM_HV_Aperture_WheelDisc_01": {
+      "ue_asset_path": "/Game/OpticalComponents/Apertures/SM_HV_Aperture_WheelDisc_01",
+      "pivot_assembly_m": [
+        0.0,
+        0.0,
+        0.085
+      ],
+      "pivot": "Disc hub (rotation axis parallel to +X). Attach to the body's SOCKET_WheelHub with zero offset.",
+      "bounds_assembly_m": {
+        "min": [
+          -0.0079,
+          -0.054,
+          0.031
+        ],
+        "max": [
+          0.0015,
+          0.054,
+          0.139
+        ]
+      },
+      "dimensions_m": {
+        "x": 0.0094,
+        "y": 0.108,
+        "z": 0.108
+      },
+      "triangles": {
+        "LOD0": 4228,
+        "LOD1": 1000,
+        "LOD2": 480,
+        "budget_LOD0": 20000
+      },
+      "material_slots": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_OpticalBlack",
+        "M_HV_MarkingWhite",
+        "M_HV_MattePolymer",
+        "M_HV_MarkingAmber"
+      ],
+      "collision_hulls": 1,
+      "sockets": {},
+      "files": {
+        "LOD0": "SM_HV_Aperture_WheelDisc_01.fbx",
+        "LOD1": "SM_HV_Aperture_WheelDisc_01_LOD1.fbx",
+        "LOD2": "SM_HV_Aperture_WheelDisc_01_LOD2.fbx"
+      },
+      "screen_uv_groups": []
+    }
+  },
+  "triangles": {
+    "SM_HV_Aperture_Wheel_01": {
+      "LOD0": 2728,
+      "LOD1": 1004,
+      "LOD2": 232,
+      "budget_LOD0": 20000
+    },
+    "SM_HV_Aperture_WheelDisc_01": {
+      "LOD0": 4228,
+      "LOD1": 1000,
+      "LOD2": 480,
+      "budget_LOD0": 20000
+    }
+  },
+  "material_slots": [
+    "M_HV_EmissiveCyan",
+    "M_HV_GraphiteAnodized",
+    "M_HV_InstrumentGray",
+    "M_HV_MarkingAmber",
+    "M_HV_MarkingWhite",
+    "M_HV_MattePolymer",
+    "M_HV_OpticalBlack"
+  ],
+  "material_definitions": {
+    "M_HV_EmissiveCyan": {
+      "color": "#48D8E8",
+      "emission": "#48D8E8",
+      "strength": 6.0,
+      "roughness": 0.35,
+      "note": "Cyan status light (ready/normal)."
+    },
+    "M_HV_GraphiteAnodized": {
+      "color": "#1E262F",
+      "metallic": 1.0,
+      "roughness": 0.36,
+      "note": "Dark anodised aluminium. Palette token graphite #111820; PBR base lifted to #1E262F so specular reflectance (~2%) stays plausible for anodised metal."
+    },
+    "M_HV_InstrumentGray": {
+      "color": "#66727D",
+      "metallic": 1.0,
+      "roughness": 0.42,
+      "note": "Bead-blasted anodised aluminium (palette instrument gray)."
+    },
+    "M_HV_MarkingAmber": {
+      "color": "#FFB454",
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "note": "Amber index paint (non-emissive)."
+    },
+    "M_HV_MarkingWhite": {
+      "color": "#EAF2F5",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "note": "Paint fill of engraved marks on dark parts."
+    },
+    "M_HV_MattePolymer": {
+      "color": "#1B232C",
+      "metallic": 0.0,
+      "roughness": 0.7,
+      "note": "Matte engineering polymer."
+    },
+    "M_HV_OpticalBlack": {
+      "color": "#050608",
+      "metallic": 0.0,
+      "roughness": 0.95,
+      "note": "Light-absorbing interior finish."
+    }
+  },
+  "collision_hull_count": 5,
+  "pivot_description": {
+    "SM_HV_Aperture_Wheel_01": "Bottom-centre of the carriage base.",
+    "SM_HV_Aperture_WheelDisc_01": "Disc hub (rotation axis parallel to +X). Attach to the body's SOCKET_WheelHub with zero offset."
+  },
+  "lod_strategy": "Authored LODs (ADR-002, no Nanite dependence): LOD1/LOD2 rebuilt by the generator with fewer segments, fewer bevels and no fine details; separate FBX files.",
+  "units_and_axes": "Blender metres, scale 1.0, +Z up, +X forward. FBX stores centimetres (1 m = 100 UE units). UE mapping: (X, -Y, Z) * 100.",
+  "simplifications": [
+    "No detent mechanism modelled.",
+    "Numerals use an original segmented glyph set (no fonts)."
+  ],
+  "files": [
+    {
+      "path": "Art/Models/HV_OPT_006/HV_OPT_006.blend",
+      "bytes": 285123,
+      "sha256": "19c6324cb5c5be754374286026c70ad4162815ab990c0f5b7c72d9127278bffc"
+    },
+    {
+      "path": "Art/Models/HV_OPT_006/HV_OPT_006.glb",
+      "bytes": 289576,
+      "sha256": "f1e70c6cd8aece15227a34a64a10791759f83b7b1ad665e4f0f6d0162c3079bd"
+    },
+    {
+      "path": "Art/Models/HV_OPT_006/previews/HV_OPT_006_front.png",
+      "bytes": 267052,
+      "sha256": "3f7c79b533a15ea0920c3e9f44fee3710e7d32adfab67c4acf3e9fa9e2504f83"
+    },
+    {
+      "path": "Art/Models/HV_OPT_006/previews/HV_OPT_006_sheet.png",
+      "bytes": 259608,
+      "sha256": "a0a0ec99007b30ff6b7bb435052d3bb925bd1b0f3efb0c1eec5aea5305c674c3"
+    },
+    {
+      "path": "Art/Models/HV_OPT_006/previews/HV_OPT_006_side.png",
+      "bytes": 285470,
+      "sha256": "e6f3b2978add586c549a721552a525d7667e1e61df6c97a029c335c61edf3dd0"
+    },
+    {
+      "path": "Art/Models/HV_OPT_006/previews/HV_OPT_006_three_quarter.png",
+      "bytes": 290921,
+      "sha256": "897e57cda692dc7ce0deef60b79a3a6227223585ba1e340d1934e97cd2c16e7e"
+    },
+    {
+      "path": "Art/Models/HV_OPT_006/previews/HV_OPT_006_top.png",
+      "bytes": 293039,
+      "sha256": "85bdf886d3dbfa67e45fe394095e70de93836bc2b3b929cb1b84f966de6830b2"
+    },
+    {
+      "path": "Art/Models/HV_OPT_006/SM_HV_Aperture_Wheel_01.fbx",
+      "bytes": 116012,
+      "sha256": "ef7a75dedcaa53b0753ce4fc1a8d23d4f78cbf01f469bf549c092476e2f6e9b9"
+    },
+    {
+      "path": "Art/Models/HV_OPT_006/SM_HV_Aperture_Wheel_01_LOD1.fbx",
+      "bytes": 50364,
+      "sha256": "5a255d01b016fbf41ad35e4b1865ceffef3da5ac0867242b108651ecc829f77b"
+    },
+    {
+      "path": "Art/Models/HV_OPT_006/SM_HV_Aperture_Wheel_01_LOD2.fbx",
+      "bytes": 26860,
+      "sha256": "64ef1863e9df5f33b4f7793665814642e38e9625a8a45c9e869c1074d2d37145"
+    },
+    {
+      "path": "Art/Models/HV_OPT_006/SM_HV_Aperture_WheelDisc_01.fbx",
+      "bytes": 160092,
+      "sha256": "5272f39df1565a5bc5b7e18968dfb8f0d5d610371fe47265135e23125e82084d"
+    },
+    {
+      "path": "Art/Models/HV_OPT_006/SM_HV_Aperture_WheelDisc_01_LOD1.fbx",
+      "bytes": 51644,
+      "sha256": "b42e8185d7e5589917b44e18af6b66b01b75fc8c6f6c4f75d5b060be69d61112"
+    },
+    {
+      "path": "Art/Models/HV_OPT_006/SM_HV_Aperture_WheelDisc_01_LOD2.fbx",
+      "bytes": 33676,
+      "sha256": "cf1d2754c4e3722c383922d7ff2469c11a4c08350fb9502ecba1a5c21c357b98"
+    }
+  ],
+  "previews": {
+    "front": {
+      "file": "Art/Models/HV_OPT_006/previews/HV_OPT_006_front.png",
+      "seconds": 6.8
+    },
+    "side": {
+      "file": "Art/Models/HV_OPT_006/previews/HV_OPT_006_side.png",
+      "seconds": 7.6
+    },
+    "top": {
+      "file": "Art/Models/HV_OPT_006/previews/HV_OPT_006_top.png",
+      "seconds": 9.1
+    },
+    "three_quarter": {
+      "file": "Art/Models/HV_OPT_006/previews/HV_OPT_006_three_quarter.png",
+      "seconds": 7.0
+    },
+    "sheet": {
+      "file": "Art/Models/HV_OPT_006/previews/HV_OPT_006_sheet.png"
+    }
+  },
+  "generator": {
+    "script": "Tools/Blender/assets/hv_opt_006.py",
+    "library": "Tools/Blender/hv_lib.py",
+    "library_version": "1.0.0",
+    "blender_version": "5.3.0",
+    "script_sha256": "fc8ed2547de7f9f4ee741c734d88ccd18f425a34f758fa6f09d0b3c5d274c084",
+    "library_sha256": "9db07a09f87f0171a6080bdcef55120ce1460e49855157c0ed13a3b6ee0b0731",
+    "build_inputs_sha256": "1a5314629bcb8d327da746f5a06cdc07d54157638a9d54d120dace956c7f71b9"
+  },
+  "export_settings": {
+    "fbx": {
+      "use_selection": true,
+      "use_visible": false,
+      "use_active_collection": false,
+      "object_types": [
+        "EMPTY",
+        "MESH"
+      ],
+      "global_scale": 1.0,
+      "apply_unit_scale": true,
+      "apply_scale_options": "FBX_SCALE_NONE",
+      "use_space_transform": true,
+      "bake_space_transform": true,
+      "axis_forward": "-Z",
+      "axis_up": "Y",
+      "use_mesh_modifiers": true,
+      "use_mesh_modifiers_render": true,
+      "mesh_smooth_type": "FACE",
+      "colors_type": "NONE",
+      "use_subsurf": false,
+      "use_mesh_edges": false,
+      "use_tspace": false,
+      "use_triangles": true,
+      "use_custom_props": false,
+      "add_leaf_bones": false,
+      "bake_anim": false,
+      "path_mode": "AUTO",
+      "embed_textures": false,
+      "batch_mode": "OFF",
+      "use_metadata": true
+    },
+    "gltf": {
+      "export_format": "GLB",
+      "use_selection": true,
+      "export_apply": true,
+      "export_yup": true,
+      "export_materials": "EXPORT",
+      "export_cameras": false,
+      "export_lights": false,
+      "export_extras": false,
+      "export_texcoords": true,
+      "export_normals": true,
+      "export_animations": false
+    }
+  },
+  "validation": {
+    "passed": true,
+    "report": "Art/Models/HV_OPT_006/validation.json"
+  }
+}

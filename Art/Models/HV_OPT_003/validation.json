@@ -1,0 +1,468 @@
+{
+  "asset_id": "HV_OPT_003",
+  "generated_utc": "2026-12-01T10:21:12Z",
+  "passed": true,
+  "blender_version": "5.3.0",
+  "library_version": "1.0.0",
+  "gates": [
+    {
+      "id": "environment",
+      "hard": true,
+      "passed": true,
+      "details": "Blender 5.3.0"
+    },
+    {
+      "id": "names",
+      "hard": true,
+      "passed": true,
+      "details": "all names follow conventions"
+    },
+    {
+      "id": "transforms_applied",
+      "hard": true,
+      "passed": true,
+      "details": "rotation 0, scale 1, origin at declared pivot"
+    },
+    {
+      "id": "normals_outward_consistent",
+      "hard": true,
+      "passed": true,
+      "details": "all closed islands outward, windings consistent"
+    },
+    {
+      "id": "manifold_closed_parts",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "SM_HV_Lens_AdjustableMount_01": 0,
+        "SM_HV_Lens_AdjustableMount_01_LOD1": 0,
+        "SM_HV_Lens_AdjustableMount_01_LOD2": 0,
+        "UCX_SM_HV_Lens_AdjustableMount_01_00": 0,
+        "UCX_SM_HV_Lens_AdjustableMount_01_01": 0,
+        "UCX_SM_HV_Lens_AdjustableMount_01_02": 0,
+        "UCX_SM_HV_Lens_AdjustableMount_01_03": 0
+      }
+    },
+    {
+      "id": "degenerate_faces",
+      "hard": false,
+      "passed": true,
+      "details": "none"
+    },
+    {
+      "id": "uvs",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "uv0": "present on all render meshes",
+        "screen_faces_0_1": "n/a"
+      }
+    },
+    {
+      "id": "material_slots",
+      "hard": true,
+      "passed": true,
+      "details": "every slot assigned and used"
+    },
+    {
+      "id": "triangle_budget",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "SM_HV_Lens_AdjustableMount_01": {
+          "LOD0": 9632,
+          "LOD1": 2292,
+          "LOD2": 592,
+          "budget_LOD0": 20000
+        }
+      }
+    },
+    {
+      "id": "lod_reduction_targets",
+      "hard": false,
+      "passed": true,
+      "details": "LOD1 <= 75% LOD0 and LOD2 <= 60% LOD1"
+    },
+    {
+      "id": "dimensions",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "x": {
+          "measured": 0.08,
+          "range": [
+            0.078,
+            0.082
+          ],
+          "ok": true
+        },
+        "y": {
+          "measured": 0.1,
+          "range": [
+            0.098,
+            0.102
+          ],
+          "ok": true
+        },
+        "z": {
+          "measured": 0.1792,
+          "range": [
+            0.17,
+            0.185
+          ],
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "pivot.min_z",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "measured": 0.0,
+        "expected": 0.0,
+        "tol": 0.0005
+      }
+    },
+    {
+      "id": "pivot.footprint_center",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "footprint_center": [
+          0.0,
+          0.0
+        ],
+        "expected": [
+          0.0,
+          0.0
+        ],
+        "tol": 0.0005,
+        "footprint_size": [
+          0.07912,
+          0.09912
+        ]
+      }
+    },
+    {
+      "id": "pivot.material_center.M_HV_CoatedGlass",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "measured": [
+          0.0,
+          0.0,
+          0.125
+        ],
+        "expected": [
+          0.0,
+          0.0,
+          0.125
+        ],
+        "axes": "XYZ",
+        "tol": 0.0002
+      }
+    },
+    {
+      "id": "lod_bounds_match",
+      "hard": true,
+      "passed": true,
+      "details": "LOD1/LOD2 bounds within max(2 mm, 1%) of LOD0"
+    },
+    {
+      "id": "collision",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "SM_HV_Lens_AdjustableMount_01": {
+          "count": 4,
+          "convex": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "inside_render_bounds": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "previews",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "front": {
+          "file": "Art/Models/HV_OPT_003/previews/HV_OPT_003_front.png",
+          "seconds": 6.2
+        },
+        "side": {
+          "file": "Art/Models/HV_OPT_003/previews/HV_OPT_003_side.png",
+          "seconds": 6.3
+        },
+        "top": {
+          "file": "Art/Models/HV_OPT_003/previews/HV_OPT_003_top.png",
+          "seconds": 9.1
+        },
+        "three_quarter": {
+          "file": "Art/Models/HV_OPT_003/previews/HV_OPT_003_three_quarter.png",
+          "seconds": 6.9
+        },
+        "sheet": {
+          "file": "Art/Models/HV_OPT_003/previews/HV_OPT_003_sheet.png"
+        }
+      }
+    },
+    {
+      "id": "exports_exist",
+      "hard": true,
+      "passed": true,
+      "details": "all FBX/GLB/.blend files written"
+    },
+    {
+      "id": "reimport_clean",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "Art/Models/HV_OPT_003/SM_HV_Lens_AdjustableMount_01.fbx": {
+          "SM_HV_Lens_AdjustableMount_01": 0.0,
+          "UCX_SM_HV_Lens_AdjustableMount_01_00": 0.0,
+          "UCX_SM_HV_Lens_AdjustableMount_01_01": 0.0,
+          "UCX_SM_HV_Lens_AdjustableMount_01_02": 0.0,
+          "UCX_SM_HV_Lens_AdjustableMount_01_03": 0.0
+        },
+        "Art/Models/HV_OPT_003/SM_HV_Lens_AdjustableMount_01_LOD1.fbx": {
+          "SM_HV_Lens_AdjustableMount_01_LOD1": 0.0
+        },
+        "Art/Models/HV_OPT_003/SM_HV_Lens_AdjustableMount_01_LOD2.fbx": {
+          "SM_HV_Lens_AdjustableMount_01_LOD2": 0.0
+        },
+        "Art/Models/HV_OPT_003/HV_OPT_003.glb": 0.0
+      }
+    },
+    {
+      "id": "fbx_units_centimetres",
+      "hard": true,
+      "passed": true,
+      "details": "FBX geometry stored in cm (Blender re-import applies 0.01 to reach metres)"
+    },
+    {
+      "id": "no_local_paths_in_outputs",
+      "hard": true,
+      "passed": true,
+      "details": "no absolute repository path embedded in outputs"
+    }
+  ],
+  "errors": [],
+  "objects": {
+    "SM_HV_Lens_AdjustableMount_01": {
+      "triangles": 9632,
+      "vertices": 4830,
+      "faces": 4408,
+      "islands": 12,
+      "closed_islands": 12,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.000211946,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_MarkingWhite",
+        "M_HV_InstrumentGray",
+        "M_HV_OpticalBlack",
+        "M_HV_EmissiveCyan",
+        "M_HV_MarkingAmber",
+        "M_HV_CoatedGlass",
+        "M_HV_MattePolymer"
+      ]
+    },
+    "SM_HV_Lens_AdjustableMount_01_LOD1": {
+      "triangles": 2292,
+      "vertices": 1156,
+      "faces": 1118,
+      "islands": 10,
+      "closed_islands": 10,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.000213017,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_EmissiveCyan",
+        "M_HV_CoatedGlass",
+        "M_HV_InstrumentGray",
+        "M_HV_MattePolymer",
+        "M_HV_MarkingAmber"
+      ]
+    },
+    "SM_HV_Lens_AdjustableMount_01_LOD2": {
+      "triangles": 592,
+      "vertices": 310,
+      "faces": 320,
+      "islands": 9,
+      "closed_islands": 9,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.000224704,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_EmissiveCyan",
+        "M_HV_CoatedGlass",
+        "M_HV_InstrumentGray",
+        "M_HV_MattePolymer"
+      ]
+    },
+    "UCX_SM_HV_Lens_AdjustableMount_01_00": {
+      "triangles": 12,
+      "vertices": 8,
+      "faces": 12,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 9.6e-05,
+      "uv_layer": false,
+      "uv_zero_area_faces": 0,
+      "materials": []
+    },
+    "UCX_SM_HV_Lens_AdjustableMount_01_01": {
+      "triangles": 12,
+      "vertices": 8,
+      "faces": 12,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 4.9392e-05,
+      "uv_layer": false,
+      "uv_zero_area_faces": 0,
+      "materials": []
+    },
+    "UCX_SM_HV_Lens_AdjustableMount_01_02": {
+      "triangles": 60,
+      "vertices": 32,
+      "faces": 60,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.000129806,
+      "uv_layer": false,
+      "uv_zero_area_faces": 0,
+      "materials": []
+    },
+    "UCX_SM_HV_Lens_AdjustableMount_01_03": {
+      "triangles": 12,
+      "vertices": 8,
+      "faces": 12,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 3.414e-06,
+      "uv_layer": false,
+      "uv_zero_area_faces": 0,
+      "materials": []
+    }
+  },
+  "reimport": [
+    {
+      "file": "Art/Models/HV_OPT_003/SM_HV_Lens_AdjustableMount_01.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Lens_AdjustableMount_01": 0.0,
+        "UCX_SM_HV_Lens_AdjustableMount_01_00": 0.0,
+        "UCX_SM_HV_Lens_AdjustableMount_01_01": 0.0,
+        "UCX_SM_HV_Lens_AdjustableMount_01_02": 0.0,
+        "UCX_SM_HV_Lens_AdjustableMount_01_03": 0.0
+      },
+      "object_scale": {
+        "SM_HV_Lens_AdjustableMount_01": 0.01,
+        "UCX_SM_HV_Lens_AdjustableMount_01_00": 0.01,
+        "UCX_SM_HV_Lens_AdjustableMount_01_01": 0.01,
+        "UCX_SM_HV_Lens_AdjustableMount_01_02": 0.01,
+        "UCX_SM_HV_Lens_AdjustableMount_01_03": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_OPT_003/SM_HV_Lens_AdjustableMount_01_LOD1.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Lens_AdjustableMount_01_LOD1": 0.0
+      },
+      "object_scale": {
+        "SM_HV_Lens_AdjustableMount_01_LOD1": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_OPT_003/SM_HV_Lens_AdjustableMount_01_LOD2.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Lens_AdjustableMount_01_LOD2": 0.0
+      },
+      "object_scale": {
+        "SM_HV_Lens_AdjustableMount_01_LOD2": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_OPT_003/HV_OPT_003.glb",
+      "problems": [],
+      "bbox_delta_mm": 0.0,
+      "triangles": 9632,
+      "passed": true
+    }
+  ],
+  "timings_s": {
+    "build_s": 0.3,
+    "export_s": 1.5,
+    "previews_s": 28.8,
+    "reimport_s": 0.6,
+    "total_s": 31.7
+  }
+}

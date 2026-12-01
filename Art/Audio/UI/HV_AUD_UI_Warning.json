@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "HV_AUD_UI_Warning",
+  "name": "Warning",
+  "category": "ui",
+  "source_url": "",
+  "creator": "HOLOSPHERE VIRTUAL project (procedural synthesis)",
+  "license_id": "Project-Original",
+  "license_url": "",
+  "attribution_text": "",
+  "date_verified_utc": "2026-12-01T00:00:00Z",
+  "looping": false,
+  "loudness_notes": "Normalised to -28.0 LUFS short-term max (BS.1770-4 / EBU Tech 3341 3 s window, cue zero-padded = reading while the cue plays once in silence). Measured from the 16-bit file: integrated -23.12 LUFS, short-term max -28.00 LUFS, momentary max -19.37 LUFS, true peak -8.17 dBTP (4x oversampled), sample peak -8.18 dBFS, DC -157.0 dBFS. TPDF-dithered.",
+  "caption_or_transcript": "[Warning tone] Warning",
+  "local_file": "Art/Audio/UI/HV_AUD_UI_Warning.wav",
+  "description": "Amber grammar: warm C5 -> A4 minor third.",
+  "visual_equivalent": "Amber inline message + warning icon",
+  "duration_s": 1.169,
+  "channels": 1,
+  "sample_rate": 48000,
+  "bit_depth": 16,
+  "seed": 4026875369,
+  "loudness_target": {
+    "measure": "short_term_max",
+    "lufs": -28.0,
+    "tolerance_lu": 0.5,
+    "true_peak_ceiling_dbtp": -3.0
+  },
+  "measurements": {
+    "duration_s": 1.169,
+    "channels": 1,
+    "sample_rate": 48000,
+    "bit_depth": 16,
+    "integrated_lufs": -23.12,
+    "short_term_max_lufs": -28.0,
+    "momentary_max_lufs": -19.37,
+    "true_peak_dbtp": -8.17,
+    "sample_peak_dbfs": -8.18,
+    "dc_offset_dbfs": -156.99,
+    "full_scale_samples": 0,
+    "hf_above_18k_db": -72.49,
+    "spectral_centroid_hz": 526.4,
+    "tail_level_db": -49.33
+  },
+  "gates_passed": true,
+  "intended_mix": {
+    "bus": "UI",
+    "default_volume": 1.0,
+    "spatialization": "2D, non-spatialised (both modes)",
+    "attenuation_preset": null,
+    "concurrency": "max 1; retrigger >= 500 ms"
+  },
+  "wav_sha256": "52330718f8efdb31bc014afbd16ae4298a387c6fc92be2a78a693ae97d1c8d54",
+  "provenance": {
+    "source_type": "original",
+    "method": "Deterministic procedural synthesis (additive tones, spectrally shaped noise, synthetic decaying-noise reverb). No recorded, downloaded or third-party audio; no voice.",
+    "generator": {
+      "script": "Tools/Audio/synthesize_audio.py",
+      "script_sha256_lf": "1397030979be31d02e19fe6c7e455f0fafc550fc207e43fe3f720dee5582a895",
+      "generator_version": "1.0.0",
+      "python": "3.12.10",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1"
+    }
+  }
+}

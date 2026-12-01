@@ -1,0 +1,617 @@
+{
+  "asset_id": "HV_OPT_006",
+  "generated_utc": "2026-12-01T10:26:03Z",
+  "passed": true,
+  "blender_version": "5.3.0",
+  "library_version": "1.0.0",
+  "gates": [
+    {
+      "id": "environment",
+      "hard": true,
+      "passed": true,
+      "details": "Blender 5.3.0"
+    },
+    {
+      "id": "names",
+      "hard": true,
+      "passed": true,
+      "details": "all names follow conventions"
+    },
+    {
+      "id": "transforms_applied",
+      "hard": true,
+      "passed": true,
+      "details": "rotation 0, scale 1, origin at declared pivot"
+    },
+    {
+      "id": "normals_outward_consistent",
+      "hard": true,
+      "passed": true,
+      "details": "all closed islands outward, windings consistent"
+    },
+    {
+      "id": "manifold_closed_parts",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "SM_HV_Aperture_Wheel_01": 0,
+        "SM_HV_Aperture_WheelDisc_01": 0,
+        "SM_HV_Aperture_Wheel_01_LOD1": 0,
+        "SM_HV_Aperture_WheelDisc_01_LOD1": 0,
+        "SM_HV_Aperture_Wheel_01_LOD2": 0,
+        "SM_HV_Aperture_WheelDisc_01_LOD2": 0,
+        "UCX_SM_HV_Aperture_Wheel_01_00": 0,
+        "UCX_SM_HV_Aperture_Wheel_01_01": 0,
+        "UCX_SM_HV_Aperture_Wheel_01_02": 0,
+        "UCX_SM_HV_Aperture_Wheel_01_03": 0,
+        "UCX_SM_HV_Aperture_WheelDisc_01_00": 0
+      }
+    },
+    {
+      "id": "degenerate_faces",
+      "hard": false,
+      "passed": true,
+      "details": "none"
+    },
+    {
+      "id": "uvs",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "uv0": "present on all render meshes",
+        "screen_faces_0_1": "n/a"
+      }
+    },
+    {
+      "id": "material_slots",
+      "hard": true,
+      "passed": true,
+      "details": "every slot assigned and used"
+    },
+    {
+      "id": "triangle_budget",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "SM_HV_Aperture_Wheel_01": {
+          "LOD0": 2728,
+          "LOD1": 1004,
+          "LOD2": 232,
+          "budget_LOD0": 20000
+        },
+        "SM_HV_Aperture_WheelDisc_01": {
+          "LOD0": 4228,
+          "LOD1": 1000,
+          "LOD2": 480,
+          "budget_LOD0": 20000
+        }
+      }
+    },
+    {
+      "id": "lod_reduction_targets",
+      "hard": false,
+      "passed": true,
+      "details": "LOD1 <= 75% LOD0 and LOD2 <= 60% LOD1"
+    },
+    {
+      "id": "dimensions",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "x": {
+          "measured": 0.08,
+          "range": [
+            0.078,
+            0.082
+          ],
+          "ok": true
+        },
+        "y": {
+          "measured": 0.108,
+          "range": [
+            0.106,
+            0.11
+          ],
+          "ok": true
+        },
+        "z": {
+          "measured": 0.1445,
+          "range": [
+            0.14,
+            0.15
+          ],
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "pivot.min_z.SM_HV_Aperture_Wheel_01",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "measured": 0.0,
+        "expected": 0.0,
+        "tol": 0.0005
+      }
+    },
+    {
+      "id": "pivot.footprint_center.SM_HV_Aperture_Wheel_01",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "footprint_center": [
+          0.0,
+          0.0
+        ],
+        "expected": [
+          0.0,
+          0.0
+        ],
+        "tol": 0.0005,
+        "footprint_size": [
+          0.07912,
+          0.09912
+        ]
+      }
+    },
+    {
+      "id": "pivot.bound_max_z.SM_HV_Aperture_WheelDisc_01",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "measured": 0.139,
+        "expected": 0.13899999999999998,
+        "tol": 0.0005
+      }
+    },
+    {
+      "id": "pivot.bound_min_y.SM_HV_Aperture_WheelDisc_01",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "measured": -0.054,
+        "expected": -0.054,
+        "tol": 0.0005
+      }
+    },
+    {
+      "id": "lod_bounds_match",
+      "hard": true,
+      "passed": true,
+      "details": "LOD1/LOD2 bounds within max(2 mm, 1%) of LOD0"
+    },
+    {
+      "id": "collision",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "SM_HV_Aperture_Wheel_01": {
+          "count": 4,
+          "convex": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "inside_render_bounds": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "SM_HV_Aperture_WheelDisc_01": {
+          "count": 1,
+          "convex": [
+            true
+          ],
+          "inside_render_bounds": [
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "previews",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "front": {
+          "file": "Art/Models/HV_OPT_006/previews/HV_OPT_006_front.png",
+          "seconds": 6.8
+        },
+        "side": {
+          "file": "Art/Models/HV_OPT_006/previews/HV_OPT_006_side.png",
+          "seconds": 7.6
+        },
+        "top": {
+          "file": "Art/Models/HV_OPT_006/previews/HV_OPT_006_top.png",
+          "seconds": 9.1
+        },
+        "three_quarter": {
+          "file": "Art/Models/HV_OPT_006/previews/HV_OPT_006_three_quarter.png",
+          "seconds": 7.0
+        },
+        "sheet": {
+          "file": "Art/Models/HV_OPT_006/previews/HV_OPT_006_sheet.png"
+        }
+      }
+    },
+    {
+      "id": "exports_exist",
+      "hard": true,
+      "passed": true,
+      "details": "all FBX/GLB/.blend files written"
+    },
+    {
+      "id": "reimport_clean",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "Art/Models/HV_OPT_006/SM_HV_Aperture_Wheel_01.fbx": {
+          "SM_HV_Aperture_Wheel_01": 0.0,
+          "UCX_SM_HV_Aperture_Wheel_01_00": 0.0,
+          "UCX_SM_HV_Aperture_Wheel_01_01": 0.0,
+          "UCX_SM_HV_Aperture_Wheel_01_02": 0.0,
+          "UCX_SM_HV_Aperture_Wheel_01_03": 0.0
+        },
+        "Art/Models/HV_OPT_006/SM_HV_Aperture_Wheel_01_LOD1.fbx": {
+          "SM_HV_Aperture_Wheel_01_LOD1": 0.0
+        },
+        "Art/Models/HV_OPT_006/SM_HV_Aperture_Wheel_01_LOD2.fbx": {
+          "SM_HV_Aperture_Wheel_01_LOD2": 0.0
+        },
+        "Art/Models/HV_OPT_006/SM_HV_Aperture_WheelDisc_01.fbx": {
+          "SM_HV_Aperture_WheelDisc_01": 0.0,
+          "UCX_SM_HV_Aperture_WheelDisc_01_00": 0.0
+        },
+        "Art/Models/HV_OPT_006/SM_HV_Aperture_WheelDisc_01_LOD1.fbx": {
+          "SM_HV_Aperture_WheelDisc_01_LOD1": 0.0
+        },
+        "Art/Models/HV_OPT_006/SM_HV_Aperture_WheelDisc_01_LOD2.fbx": {
+          "SM_HV_Aperture_WheelDisc_01_LOD2": 0.0
+        },
+        "Art/Models/HV_OPT_006/HV_OPT_006.glb": 0.0
+      }
+    },
+    {
+      "id": "fbx_units_centimetres",
+      "hard": true,
+      "passed": true,
+      "details": "FBX geometry stored in cm (Blender re-import applies 0.01 to reach metres)"
+    },
+    {
+      "id": "no_local_paths_in_outputs",
+      "hard": true,
+      "passed": true,
+      "details": "no absolute repository path embedded in outputs"
+    }
+  ],
+  "errors": [],
+  "objects": {
+    "SM_HV_Aperture_Wheel_01": {
+      "triangles": 2728,
+      "vertices": 1376,
+      "faces": 1204,
+      "islands": 10,
+      "closed_islands": 10,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.000162244,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_MarkingWhite",
+        "M_HV_InstrumentGray",
+        "M_HV_OpticalBlack",
+        "M_HV_EmissiveCyan",
+        "M_HV_MarkingAmber"
+      ]
+    },
+    "SM_HV_Aperture_WheelDisc_01": {
+      "triangles": 4228,
+      "vertices": 2104,
+      "faces": 1889,
+      "islands": 3,
+      "closed_islands": 3,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 2.7354e-05,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_OpticalBlack",
+        "M_HV_MarkingWhite",
+        "M_HV_MattePolymer",
+        "M_HV_MarkingAmber"
+      ]
+    },
+    "SM_HV_Aperture_Wheel_01_LOD1": {
+      "triangles": 1004,
+      "vertices": 510,
+      "faces": 449,
+      "islands": 8,
+      "closed_islands": 8,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.000162927,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_EmissiveCyan",
+        "M_HV_OpticalBlack",
+        "M_HV_InstrumentGray",
+        "M_HV_MarkingAmber"
+      ]
+    },
+    "SM_HV_Aperture_WheelDisc_01_LOD1": {
+      "triangles": 1000,
+      "vertices": 490,
+      "faces": 420,
+      "islands": 3,
+      "closed_islands": 3,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 2.7491e-05,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_OpticalBlack",
+        "M_HV_MattePolymer",
+        "M_HV_MarkingAmber"
+      ]
+    },
+    "SM_HV_Aperture_Wheel_01_LOD2": {
+      "triangles": 232,
+      "vertices": 130,
+      "faces": 123,
+      "islands": 8,
+      "closed_islands": 8,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.000171853,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_EmissiveCyan",
+        "M_HV_OpticalBlack",
+        "M_HV_InstrumentGray",
+        "M_HV_MarkingAmber"
+      ]
+    },
+    "SM_HV_Aperture_WheelDisc_01_LOD2": {
+      "triangles": 480,
+      "vertices": 228,
+      "faces": 168,
+      "islands": 2,
+      "closed_islands": 2,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 2.7289e-05,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_OpticalBlack",
+        "M_HV_MattePolymer"
+      ]
+    },
+    "UCX_SM_HV_Aperture_Wheel_01_00": {
+      "triangles": 12,
+      "vertices": 8,
+      "faces": 12,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 9.6e-05,
+      "uv_layer": false,
+      "uv_zero_area_faces": 0,
+      "materials": []
+    },
+    "UCX_SM_HV_Aperture_Wheel_01_01": {
+      "triangles": 12,
+      "vertices": 8,
+      "faces": 12,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 2.92e-05,
+      "uv_layer": false,
+      "uv_zero_area_faces": 0,
+      "materials": []
+    },
+    "UCX_SM_HV_Aperture_Wheel_01_02": {
+      "triangles": 60,
+      "vertices": 32,
+      "faces": 60,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 4.5922e-05,
+      "uv_layer": false,
+      "uv_zero_area_faces": 0,
+      "materials": []
+    },
+    "UCX_SM_HV_Aperture_Wheel_01_03": {
+      "triangles": 12,
+      "vertices": 8,
+      "faces": 12,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 1.76e-06,
+      "uv_layer": false,
+      "uv_zero_area_faces": 0,
+      "materials": []
+    },
+    "UCX_SM_HV_Aperture_WheelDisc_01_00": {
+      "triangles": 60,
+      "vertices": 32,
+      "faces": 60,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 8.3916e-05,
+      "uv_layer": false,
+      "uv_zero_area_faces": 0,
+      "materials": []
+    }
+  },
+  "reimport": [
+    {
+      "file": "Art/Models/HV_OPT_006/SM_HV_Aperture_Wheel_01.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Aperture_Wheel_01": 0.0,
+        "UCX_SM_HV_Aperture_Wheel_01_00": 0.0,
+        "UCX_SM_HV_Aperture_Wheel_01_01": 0.0,
+        "UCX_SM_HV_Aperture_Wheel_01_02": 0.0,
+        "UCX_SM_HV_Aperture_Wheel_01_03": 0.0
+      },
+      "object_scale": {
+        "SM_HV_Aperture_Wheel_01": 0.01,
+        "UCX_SM_HV_Aperture_Wheel_01_00": 0.01,
+        "UCX_SM_HV_Aperture_Wheel_01_01": 0.01,
+        "UCX_SM_HV_Aperture_Wheel_01_02": 0.01,
+        "UCX_SM_HV_Aperture_Wheel_01_03": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_OPT_006/SM_HV_Aperture_Wheel_01_LOD1.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Aperture_Wheel_01_LOD1": 0.0
+      },
+      "object_scale": {
+        "SM_HV_Aperture_Wheel_01_LOD1": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_OPT_006/SM_HV_Aperture_Wheel_01_LOD2.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Aperture_Wheel_01_LOD2": 0.0
+      },
+      "object_scale": {
+        "SM_HV_Aperture_Wheel_01_LOD2": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_OPT_006/SM_HV_Aperture_WheelDisc_01.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Aperture_WheelDisc_01": 0.0,
+        "UCX_SM_HV_Aperture_WheelDisc_01_00": 0.0
+      },
+      "object_scale": {
+        "SM_HV_Aperture_WheelDisc_01": 0.01,
+        "UCX_SM_HV_Aperture_WheelDisc_01_00": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_OPT_006/SM_HV_Aperture_WheelDisc_01_LOD1.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Aperture_WheelDisc_01_LOD1": 0.0
+      },
+      "object_scale": {
+        "SM_HV_Aperture_WheelDisc_01_LOD1": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_OPT_006/SM_HV_Aperture_WheelDisc_01_LOD2.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Aperture_WheelDisc_01_LOD2": 0.0
+      },
+      "object_scale": {
+        "SM_HV_Aperture_WheelDisc_01_LOD2": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_OPT_006/HV_OPT_006.glb",
+      "problems": [],
+      "bbox_delta_mm": 0.0,
+      "triangles": 6956,
+      "passed": true
+    }
+  ],
+  "timings_s": {
+    "build_s": 0.4,
+    "export_s": 1.2,
+    "previews_s": 31.0,
+    "reimport_s": 0.8,
+    "total_s": 33.7
+  }
+}

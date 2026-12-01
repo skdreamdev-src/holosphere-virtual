@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.1.0",
+  "notes": "Canonical experiment templates. Component type IDs match optical_component_catalog.json (see Documentation/Architecture/DATA_ERRATA.md).",
+  "templates": [
+    {
+      "id": "exp_single_slit",
+      "name": "Single-Slit Diffraction",
+      "goal": "Compare the simulated far-field intensity pattern with the analytical sinc^2 envelope.",
+      "solver": "wave.fresnel_single_fft",
+      "required_components": ["source.plane_wave", "aperture.rectangular", "plane.observation"],
+      "measurements": ["intensity_profile", "peak_positions", "first_zero_position_m"],
+      "validation": "analytical_or_reference",
+      "reference": "Fraunhofer single slit: first zero at x = lambda z / a",
+      "default_layout": [
+        { "type_id": "source.plane_wave", "label": "Green source", "position_m": [0.0, 0.0, 0.125], "parameters": { "wavelength_m": 5.32e-7 } },
+        { "type_id": "aperture.rectangular", "label": "Slit", "position_m": [0.05, 0.0, 0.125], "parameters": { "width_m": 1e-4, "height_m": 0.002 } },
+        { "type_id": "plane.observation", "label": "Screen", "position_m": [1.05, 0.0, 0.125], "parameters": { "width_m": 0.04, "height_m": 0.04 } }
+      ],
+      "grid": { "width": 512, "height": 512, "sample_pitch_m": 4e-6 },
+      "sweep": { "parameter": "aperture.rectangular/width_m", "values": [5e-5, 1e-4, 2e-4] }
+    },
+    {
+      "id": "exp_double_slit",
+      "name": "Double-Slit Interference",
+      "goal": "Inspect fringe spacing (lambda z / d) and contrast as geometry changes.",
+      "solver": "wave.fresnel_single_fft",
+      "required_components": ["source.plane_wave", "aperture.double_slit", "plane.observation"],
+      "measurements": ["fringe_spacing", "visibility"],
+      "validation": "analytical_or_reference",
+      "reference": "Fraunhofer double slit: fringe spacing lambda z / d inside the single-slit envelope",
+      "default_layout": [
+        { "type_id": "source.plane_wave", "label": "Green source", "position_m": [0.0, 0.0, 0.125], "parameters": { "wavelength_m": 5.32e-7 } },
+        { "type_id": "aperture.double_slit", "label": "Double slit", "position_m": [0.05, 0.0, 0.125], "parameters": { "slit_width_m": 5e-5, "slit_separation_m": 2.5e-4, "slit_height_m": 0.002 } },
+        { "type_id": "plane.observation", "label": "Screen", "position_m": [0.55, 0.0, 0.125], "parameters": { "width_m": 0.03, "height_m": 0.03 } }
+      ],
+      "grid": { "width": 1024, "height": 1024, "sample_pitch_m": 5e-6 },
+      "sweep": { "parameter": "aperture.double_slit/slit_separation_m", "values": [1.5e-4, 2.5e-4, 3.5e-4] }
+    },
+    {
+      "id": "exp_lens_focus",
+      "name": "Thin-Lens Focusing",
+      "goal": "Verify the focus location under the thin-lens approximation.",
+      "solver": "ray.trace",
+      "required_components": ["source.ray_bundle", "lens.thin", "sensor.intensity"],
+      "measurements": ["focus_position", "spot_size"],
+      "validation": "thin_lens_equation",
+      "reference": "Collimated input focuses at the back focal plane: x = f",
+      "default_layout": [
+        { "type_id": "source.ray_bundle", "label": "Ray bundle", "position_m": [0.0, 0.0, 0.125], "parameters": { "bundle_radius_m": 0.005, "ray_count": 61 } },
+        { "type_id": "lens.thin", "label": "f = 100 mm lens", "position_m": [0.1, 0.0, 0.125], "parameters": { "focal_length_m": 0.1 } },
+        { "type_id": "sensor.intensity", "label": "Focal-plane sensor", "position_m": [0.2, 0.0, 0.125], "parameters": { "width_px": 128, "height_px": 128, "pixel_pitch_m": 2e-5 } }
+      ],
+      "sweep": { "parameter": "sensor.intensity/position_x_m", "values": [0.18, 0.19, 0.2, 0.21, 0.22] }
+    },
+    {
+      "id": "exp_gaussian_propagation",
+      "name": "Gaussian Beam Propagation",
+      "goal": "Compare angular-spectrum propagation of a Gaussian beam with the analytical Gaussian beam within its validity range.",
+      "solver": "wave.band_limited_angular_spectrum",
+      "required_components": ["source.gaussian", "plane.observation"],
+      "measurements": ["beam_radius_m", "relative_l2_error"],
+      "validation": "analytical_or_reference",
+      "reference": "w(z) = w0 sqrt(1 + (z/zR)^2), zR = pi w0^2 / lambda",
+      "default_layout": [
+        { "type_id": "source.gaussian", "label": "HeNe beam", "position_m": [0.0, 0.0, 0.125], "parameters": { "wavelength_m": 6.33e-7, "waist_radius_m": 5e-4 } },
+        { "type_id": "plane.observation", "label": "Screen", "position_m": [0.1, 0.0, 0.125], "parameters": { "width_m": 0.005, "height_m": 0.005 } }
+      ],
+      "grid": { "width": 512, "height": 512, "sample_pitch_m": 1e-5 }
+    },
+    {
+      "id": "exp_cgh_fourier_gs",
+      "name": "Fourier CGH (Gerchberg-Saxton)",
+      "goal": "Generate a phase-only Fourier hologram of a target image and evaluate the numerical reconstruction.",
+      "solver": "cgh.gerchberg_saxton_fourier",
+      "required_components": ["source.plane_wave", "modulator.phase", "lens.thin", "plane.observation"],
+      "measurements": ["nmse", "efficiency", "uniformity"],
+      "validation": "invariant_and_reference",
+      "reference": "Reconstruction error vs target; numerical quality does not prove physical correctness",
+      "default_layout": [
+        { "type_id": "source.plane_wave", "label": "Illumination", "position_m": [0.0, 0.0, 0.125], "parameters": { "wavelength_m": 5.32e-7 } },
+        { "type_id": "modulator.phase", "label": "Virtual SLM", "position_m": [0.1, 0.0, 0.125], "parameters": { "pixels_x": 256, "pixels_y": 256, "pixel_pitch_m": 8e-6 } },
+        { "type_id": "lens.thin", "label": "Fourier lens", "position_m": [0.2, 0.0, 0.125], "parameters": { "focal_length_m": 0.2 } },
+        { "type_id": "plane.observation", "label": "Reconstruction plane", "position_m": [0.4, 0.0, 0.125], "parameters": { "width_m": 0.0133, "height_m": 0.0133 } }
+      ],
+      "grid": { "width": 256, "height": 256, "sample_pitch_m": 8e-6 },
+      "sweep": { "parameter": "cgh/iterations", "values": [1, 5, 10, 20, 50] }
+    }
+  ]
+}

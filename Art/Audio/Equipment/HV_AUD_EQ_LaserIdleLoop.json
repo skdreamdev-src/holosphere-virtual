@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "HV_AUD_EQ_LaserIdleLoop",
+  "name": "Laser source idle (loop)",
+  "category": "equipment",
+  "source_url": "",
+  "creator": "HOLOSPHERE VIRTUAL project (procedural synthesis)",
+  "license_id": "Project-Original",
+  "license_url": "",
+  "attribution_text": "",
+  "date_verified_utc": "2026-12-01T00:00:00Z",
+  "looping": true,
+  "loudness_notes": "Normalised to -36.0 LUFS integrated (ITU-R BS.1770-4, gated). Measured from the 16-bit file: integrated -36.00 LUFS, short-term max -32.23 LUFS, momentary max -31.06 LUFS, true peak -24.51 dBTP (4x oversampled), sample peak -24.51 dBFS, DC -149.5 dBFS. TPDF-dithered.",
+  "caption_or_transcript": "[Faint laser hum] Source emitting",
+  "local_file": "Art/Audio/Equipment/HV_AUD_EQ_LaserIdleLoop.wav",
+  "description": "Slowly beating narrowband G3 family, very faint 3.3/4.95 kHz sheen and air.",
+  "visual_equivalent": "Source emissive indicator lit (cyan) while emitting",
+  "duration_s": 12.0,
+  "channels": 1,
+  "sample_rate": 48000,
+  "bit_depth": 16,
+  "seed": 4090678592,
+  "loudness_target": {
+    "measure": "integrated",
+    "lufs": -36.0,
+    "tolerance_lu": 0.5,
+    "true_peak_ceiling_dbtp": -3.0
+  },
+  "measurements": {
+    "duration_s": 12.0,
+    "channels": 1,
+    "sample_rate": 48000,
+    "bit_depth": 16,
+    "integrated_lufs": -36.0,
+    "short_term_max_lufs": -32.23,
+    "momentary_max_lufs": -31.06,
+    "true_peak_dbtp": -24.51,
+    "sample_peak_dbfs": -24.51,
+    "dc_offset_dbfs": -149.54,
+    "full_scale_samples": 0,
+    "hf_above_18k_db": -58.26,
+    "spectral_centroid_hz": 361.3
+  },
+  "gates_passed": true,
+  "intended_mix": {
+    "bus": "Equipment",
+    "default_volume": 0.6,
+    "spatialization": "3D at the source (Lab mode only)",
+    "attenuation_preset": "ATT_HV_StationSubtle",
+    "concurrency": "1 per active source, max 4"
+  },
+  "wav_sha256": "f0a1f21855c56244db5b7d1960588e11b1a2a7cb1904cec108a8768a4107f36b",
+  "provenance": {
+    "source_type": "original",
+    "method": "Deterministic procedural synthesis (additive tones, spectrally shaped noise, synthetic decaying-noise reverb). No recorded, downloaded or third-party audio; no voice.",
+    "generator": {
+      "script": "Tools/Audio/synthesize_audio.py",
+      "script_sha256_lf": "1397030979be31d02e19fe6c7e455f0fafc550fc207e43fe3f720dee5582a895",
+      "generator_version": "1.0.0",
+      "python": "3.12.10",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1"
+    }
+  }
+}

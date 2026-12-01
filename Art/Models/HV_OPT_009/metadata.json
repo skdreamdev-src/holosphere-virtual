@@ -1,0 +1,309 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "HV_OPT_009",
+  "asset_name": "Iris Aperture Mount",
+  "asset_type": "3d_model",
+  "source_type": "original",
+  "source_url": "",
+  "creator": "HOLOSPHERE VIRTUAL project (procedural Blender script)",
+  "license_id": "Project-Original",
+  "license_url": "",
+  "attribution_required": false,
+  "attribution_text": "",
+  "commercial_use_allowed": true,
+  "modifications": "None. Generated entirely by the generator script below; no external geometry, textures or fonts.",
+  "date_verified_utc": "2026-12-01T10:28:16Z",
+  "date_acquired_utc": "2026-12-01T10:27:48Z",
+  "local_source_file": "Art/Models/HV_OPT_009/HV_OPT_009.blend",
+  "ue_asset_path": "/Game/OpticalComponents/Apertures/SM_HV_Aperture_IrisMount_01",
+  "verification_notes": "Validation PASSED (20/20 gates; see validation.json). Original HOLOSPHERE design; no brand marks or text logos; markings are procedural geometry. UE import test pending (Blender re-import verified).",
+  "description": "Adjustable iris diaphragm: annular graphite housing (76 mm) on the family base and blade, twelve curved staggered iris leaves visible through the 40 mm bore, engraved diameter scale and a radial actuation lever with amber tip.",
+  "category": "bench_instrument",
+  "interactive": true,
+  "dimensions_m": {
+    "x": 0.08,
+    "y": 0.1,
+    "z": 0.17431
+  },
+  "bounds_m": {
+    "min": [
+      -0.04,
+      -0.05,
+      0.0
+    ],
+    "max": [
+      0.04,
+      0.05,
+      0.17431
+    ]
+  },
+  "optical_axis": "+X (beam travels +X), +Z up",
+  "optical_axis_height_m": 0.125,
+  "optical_notes": {
+    "component_types": [
+      "aperture.circular"
+    ],
+    "modelled_opening_diameter_mm": 17,
+    "scientific_note": "The iris opening in the mesh is fixed (~17 mm). The solver aperture radius is the aperture.circular parameter; the lever and scale are visual cues only."
+  },
+  "parts": {
+    "SM_HV_Aperture_IrisMount_01": {
+      "ue_asset_path": "/Game/OpticalComponents/Apertures/SM_HV_Aperture_IrisMount_01",
+      "pivot_assembly_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pivot": "Bottom-centre of the carriage base. Iris centre at (0, 0, 0.125) m.",
+      "bounds_assembly_m": {
+        "min": [
+          -0.04,
+          -0.05,
+          0.0
+        ],
+        "max": [
+          0.04,
+          0.05,
+          0.17431
+        ]
+      },
+      "dimensions_m": {
+        "x": 0.08,
+        "y": 0.1,
+        "z": 0.17431
+      },
+      "triangles": {
+        "LOD0": 4460,
+        "LOD1": 1352,
+        "LOD2": 364,
+        "budget_LOD0": 20000
+      },
+      "material_slots": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_MarkingWhite",
+        "M_HV_InstrumentGray",
+        "M_HV_OpticalBlack",
+        "M_HV_EmissiveCyan",
+        "M_HV_MarkingAmber"
+      ],
+      "collision_hulls": 4,
+      "sockets": {
+        "SOCKET_OpticalCenter": {
+          "location_rel_pivot_m": [
+            0.0,
+            0.0,
+            0.125
+          ],
+          "rotation_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ]
+        }
+      },
+      "files": {
+        "LOD0": "SM_HV_Aperture_IrisMount_01.fbx",
+        "LOD1": "SM_HV_Aperture_IrisMount_01_LOD1.fbx",
+        "LOD2": "SM_HV_Aperture_IrisMount_01_LOD2.fbx"
+      },
+      "screen_uv_groups": []
+    }
+  },
+  "triangles": {
+    "SM_HV_Aperture_IrisMount_01": {
+      "LOD0": 4460,
+      "LOD1": 1352,
+      "LOD2": 364,
+      "budget_LOD0": 20000
+    }
+  },
+  "material_slots": [
+    "M_HV_EmissiveCyan",
+    "M_HV_GraphiteAnodized",
+    "M_HV_InstrumentGray",
+    "M_HV_MarkingAmber",
+    "M_HV_MarkingWhite",
+    "M_HV_OpticalBlack"
+  ],
+  "material_definitions": {
+    "M_HV_EmissiveCyan": {
+      "color": "#48D8E8",
+      "emission": "#48D8E8",
+      "strength": 6.0,
+      "roughness": 0.35,
+      "note": "Cyan status light (ready/normal)."
+    },
+    "M_HV_GraphiteAnodized": {
+      "color": "#1E262F",
+      "metallic": 1.0,
+      "roughness": 0.36,
+      "note": "Dark anodised aluminium. Palette token graphite #111820; PBR base lifted to #1E262F so specular reflectance (~2%) stays plausible for anodised metal."
+    },
+    "M_HV_InstrumentGray": {
+      "color": "#66727D",
+      "metallic": 1.0,
+      "roughness": 0.42,
+      "note": "Bead-blasted anodised aluminium (palette instrument gray)."
+    },
+    "M_HV_MarkingAmber": {
+      "color": "#FFB454",
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "note": "Amber index paint (non-emissive)."
+    },
+    "M_HV_MarkingWhite": {
+      "color": "#EAF2F5",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "note": "Paint fill of engraved marks on dark parts."
+    },
+    "M_HV_OpticalBlack": {
+      "color": "#050608",
+      "metallic": 0.0,
+      "roughness": 0.95,
+      "note": "Light-absorbing interior finish."
+    }
+  },
+  "collision_hull_count": 4,
+  "pivot_description": {
+    "SM_HV_Aperture_IrisMount_01": "Bottom-centre of the carriage base. Iris centre at (0, 0, 0.125) m."
+  },
+  "lod_strategy": "Authored LODs (ADR-002, no Nanite dependence): LOD1/LOD2 rebuilt by the generator with fewer segments, fewer bevels and no fine details; separate FBX files.",
+  "units_and_axes": "Blender metres, scale 1.0, +Z up, +X forward. FBX stores centimetres (1 m = 100 UE units). UE mapping: (X, -Y, Z) * 100.",
+  "simplifications": [
+    "Iris leaves are static; the opening does not animate with the parameter.",
+    "LOD2 replaces the leaves with a single annulus."
+  ],
+  "files": [
+    {
+      "path": "Art/Models/HV_OPT_009/HV_OPT_009.blend",
+      "bytes": 208621,
+      "sha256": "8ea50159d27fa8f5ff3e5cf888d0b6614fb22b03c1b2bf0209d2d82fdac267f8"
+    },
+    {
+      "path": "Art/Models/HV_OPT_009/HV_OPT_009.glb",
+      "bytes": 194972,
+      "sha256": "db4f923fe042ef17b0b8ba14d9551e2649603b9e954982482ef1c0bdcc84bae8"
+    },
+    {
+      "path": "Art/Models/HV_OPT_009/previews/HV_OPT_009_front.png",
+      "bytes": 262743,
+      "sha256": "565746ac3e6f217dc6927e8c4b6425af1bc30b1de5714eb57b6f0da54e17155c"
+    },
+    {
+      "path": "Art/Models/HV_OPT_009/previews/HV_OPT_009_sheet.png",
+      "bytes": 247452,
+      "sha256": "d08f6be91f67e2f59bac2271d11d3f3199d71087ec12875d5e849f752099f10c"
+    },
+    {
+      "path": "Art/Models/HV_OPT_009/previews/HV_OPT_009_side.png",
+      "bytes": 279925,
+      "sha256": "005b6587e4d81d9e332b91a39f529d1128c1e81832d7ffe9ef73373a43ad4771"
+    },
+    {
+      "path": "Art/Models/HV_OPT_009/previews/HV_OPT_009_three_quarter.png",
+      "bytes": 284157,
+      "sha256": "74377cb3a4a58273aa3a448b3e6a2697ee0be52018e407f31ecec13e11d456f5"
+    },
+    {
+      "path": "Art/Models/HV_OPT_009/previews/HV_OPT_009_top.png",
+      "bytes": 296073,
+      "sha256": "79d547974b3ef2f4cd1682322195412f1b460b0c2f1e9b0cca8caaae6344263c"
+    },
+    {
+      "path": "Art/Models/HV_OPT_009/SM_HV_Aperture_IrisMount_01.fbx",
+      "bytes": 173884,
+      "sha256": "81e7d7f3156b89e32da0ce7e109105c6d5b05164f9ee83e66437baaf7dc06747"
+    },
+    {
+      "path": "Art/Models/HV_OPT_009/SM_HV_Aperture_IrisMount_01_LOD1.fbx",
+      "bytes": 62508,
+      "sha256": "e31d9827bc115e30e522ccd676a579fabd33b4bc8f6feeb3b74de11878900ebc"
+    },
+    {
+      "path": "Art/Models/HV_OPT_009/SM_HV_Aperture_IrisMount_01_LOD2.fbx",
+      "bytes": 30908,
+      "sha256": "46629c69988f9441b4731002bbc83933f2dc2ea6b6007ae72a67ecfad4b4d77b"
+    }
+  ],
+  "previews": {
+    "front": {
+      "file": "Art/Models/HV_OPT_009/previews/HV_OPT_009_front.png",
+      "seconds": 5.3
+    },
+    "side": {
+      "file": "Art/Models/HV_OPT_009/previews/HV_OPT_009_side.png",
+      "seconds": 6.0
+    },
+    "top": {
+      "file": "Art/Models/HV_OPT_009/previews/HV_OPT_009_top.png",
+      "seconds": 9.3
+    },
+    "three_quarter": {
+      "file": "Art/Models/HV_OPT_009/previews/HV_OPT_009_three_quarter.png",
+      "seconds": 5.7
+    },
+    "sheet": {
+      "file": "Art/Models/HV_OPT_009/previews/HV_OPT_009_sheet.png"
+    }
+  },
+  "generator": {
+    "script": "Tools/Blender/assets/hv_opt_009.py",
+    "library": "Tools/Blender/hv_lib.py",
+    "library_version": "1.0.0",
+    "blender_version": "5.3.0",
+    "script_sha256": "e9d93677534ed5d364467e547b746a7e56ef31c66a6cbbfd693e1a17fd933ea7",
+    "library_sha256": "9db07a09f87f0171a6080bdcef55120ce1460e49855157c0ed13a3b6ee0b0731",
+    "build_inputs_sha256": "21bb263999f8c6c6d8674a9fe8bc172296dff3641c591ebbfd180e5541ca9542"
+  },
+  "export_settings": {
+    "fbx": {
+      "use_selection": true,
+      "use_visible": false,
+      "use_active_collection": false,
+      "object_types": [
+        "EMPTY",
+        "MESH"
+      ],
+      "global_scale": 1.0,
+      "apply_unit_scale": true,
+      "apply_scale_options": "FBX_SCALE_NONE",
+      "use_space_transform": true,
+      "bake_space_transform": true,
+      "axis_forward": "-Z",
+      "axis_up": "Y",
+      "use_mesh_modifiers": true,
+      "use_mesh_modifiers_render": true,
+      "mesh_smooth_type": "FACE",
+      "colors_type": "NONE",
+      "use_subsurf": false,
+      "use_mesh_edges": false,
+      "use_tspace": false,
+      "use_triangles": true,
+      "use_custom_props": false,
+      "add_leaf_bones": false,
+      "bake_anim": false,
+      "path_mode": "AUTO",
+      "embed_textures": false,
+      "batch_mode": "OFF",
+      "use_metadata": true
+    },
+    "gltf": {
+      "export_format": "GLB",
+      "use_selection": true,
+      "export_apply": true,
+      "export_yup": true,
+      "export_materials": "EXPORT",
+      "export_cameras": false,
+      "export_lights": false,
+      "export_extras": false,
+      "export_texcoords": true,
+      "export_normals": true,
+      "export_animations": false
+    }
+  },
+  "validation": {
+    "passed": true,
+    "report": "Art/Models/HV_OPT_009/validation.json"
+  }
+}

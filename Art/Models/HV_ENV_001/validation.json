@@ -1,0 +1,1284 @@
+{
+  "asset_id": "HV_ENV_001",
+  "generated_utc": "2026-12-01T10:24:22Z",
+  "passed": true,
+  "blender_version": "5.3.0",
+  "library_version": "1.0.0",
+  "gates": [
+    {
+      "id": "environment",
+      "hard": true,
+      "passed": true,
+      "details": "Blender 5.3.0"
+    },
+    {
+      "id": "names",
+      "hard": true,
+      "passed": true,
+      "details": "all names follow conventions"
+    },
+    {
+      "id": "transforms_applied",
+      "hard": true,
+      "passed": true,
+      "details": "rotation 0, scale 1, origin at declared pivot"
+    },
+    {
+      "id": "normals_outward_consistent",
+      "hard": true,
+      "passed": true,
+      "details": "all closed islands outward, windings consistent"
+    },
+    {
+      "id": "manifold_closed_parts",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "SM_HV_Env_FloorTile4x4_01": 0,
+        "SM_HV_Env_WallPanel4x4_01": 0,
+        "SM_HV_Env_WallPanelDoor4x4_01": 0,
+        "SM_HV_Env_DoorFrame_01": 0,
+        "SM_HV_Env_CeilingPanel4x4_01": 0,
+        "SM_HV_Env_Trim4m_01": 0,
+        "SM_HV_Env_FloorTile4x4_01_LOD1": 0,
+        "SM_HV_Env_WallPanel4x4_01_LOD1": 0,
+        "SM_HV_Env_WallPanelDoor4x4_01_LOD1": 0,
+        "SM_HV_Env_DoorFrame_01_LOD1": 0,
+        "SM_HV_Env_CeilingPanel4x4_01_LOD1": 0,
+        "SM_HV_Env_Trim4m_01_LOD1": 0,
+        "SM_HV_Env_FloorTile4x4_01_LOD2": 0,
+        "SM_HV_Env_WallPanel4x4_01_LOD2": 0,
+        "SM_HV_Env_WallPanelDoor4x4_01_LOD2": 0,
+        "SM_HV_Env_DoorFrame_01_LOD2": 0,
+        "SM_HV_Env_CeilingPanel4x4_01_LOD2": 0,
+        "SM_HV_Env_Trim4m_01_LOD2": 0,
+        "UCX_SM_HV_Env_FloorTile4x4_01_00": 0,
+        "UCX_SM_HV_Env_WallPanel4x4_01_00": 0,
+        "UCX_SM_HV_Env_WallPanelDoor4x4_01_00": 0,
+        "UCX_SM_HV_Env_WallPanelDoor4x4_01_01": 0,
+        "UCX_SM_HV_Env_WallPanelDoor4x4_01_02": 0,
+        "UCX_SM_HV_Env_DoorFrame_01_00": 0,
+        "UCX_SM_HV_Env_DoorFrame_01_01": 0,
+        "UCX_SM_HV_Env_DoorFrame_01_02": 0,
+        "UCX_SM_HV_Env_CeilingPanel4x4_01_00": 0
+      }
+    },
+    {
+      "id": "degenerate_faces",
+      "hard": false,
+      "passed": true,
+      "details": "none"
+    },
+    {
+      "id": "uvs",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "uv0": "present on all render meshes",
+        "screen_faces_0_1": "n/a"
+      }
+    },
+    {
+      "id": "material_slots",
+      "hard": true,
+      "passed": true,
+      "details": "every slot assigned and used"
+    },
+    {
+      "id": "triangle_budget",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "SM_HV_Env_FloorTile4x4_01": {
+          "LOD0": 1740,
+          "LOD1": 716,
+          "LOD2": 12,
+          "budget_LOD0": 10000
+        },
+        "SM_HV_Env_WallPanel4x4_01": {
+          "LOD0": 900,
+          "LOD1": 388,
+          "LOD2": 48,
+          "budget_LOD0": 10000
+        },
+        "SM_HV_Env_WallPanelDoor4x4_01": {
+          "LOD0": 916,
+          "LOD1": 420,
+          "LOD2": 80,
+          "budget_LOD0": 10000
+        },
+        "SM_HV_Env_DoorFrame_01": {
+          "LOD0": 468,
+          "LOD1": 340,
+          "LOD2": 52,
+          "budget_LOD0": 10000
+        },
+        "SM_HV_Env_CeilingPanel4x4_01": {
+          "LOD0": 552,
+          "LOD1": 232,
+          "LOD2": 72,
+          "budget_LOD0": 10000
+        },
+        "SM_HV_Env_Trim4m_01": {
+          "LOD0": 244,
+          "LOD1": 176,
+          "LOD2": 28,
+          "budget_LOD0": 10000
+        }
+      }
+    },
+    {
+      "id": "lod_reduction_targets",
+      "hard": false,
+      "passed": true,
+      "details": "LOD1 <= 75% LOD0 and LOD2 <= 60% LOD1"
+    },
+    {
+      "id": "dimensions",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "x": {
+          "measured": 4.0,
+          "range": [
+            3.99,
+            4.01
+          ],
+          "ok": true
+        },
+        "y": {
+          "measured": 4.0,
+          "range": [
+            3.99,
+            4.01
+          ],
+          "ok": true
+        },
+        "z": {
+          "measured": 4.05,
+          "range": [
+            4.04,
+            4.06
+          ],
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "pivot.max_z.SM_HV_Env_FloorTile4x4_01",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "measured": 0.0,
+        "expected": 0.0,
+        "tol": 0.0005
+      }
+    },
+    {
+      "id": "pivot.footprint_center.SM_HV_Env_FloorTile4x4_01",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "footprint_center": [
+          0.0,
+          0.0
+        ],
+        "expected": [
+          0.0,
+          0.0
+        ],
+        "tol": 0.0005,
+        "footprint_size": [
+          3.992,
+          3.992
+        ]
+      }
+    },
+    {
+      "id": "pivot.min_z.SM_HV_Env_WallPanel4x4_01",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "measured": 0.0,
+        "expected": 0.0,
+        "tol": 0.0005
+      }
+    },
+    {
+      "id": "pivot.bound_max_x.SM_HV_Env_WallPanel4x4_01",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "measured": 0.0,
+        "expected": 0.0,
+        "tol": 0.0005
+      }
+    },
+    {
+      "id": "pivot.bound_min_y.SM_HV_Env_WallPanel4x4_01",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "measured": -2.0,
+        "expected": -2.0,
+        "tol": 0.0005
+      }
+    },
+    {
+      "id": "pivot.bound_max_x.SM_HV_Env_WallPanelDoor4x4_01",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "measured": 0.0,
+        "expected": 0.0,
+        "tol": 0.0005
+      }
+    },
+    {
+      "id": "pivot.min_z.SM_HV_Env_DoorFrame_01",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "measured": 0.0,
+        "expected": 0.0,
+        "tol": 0.0005
+      }
+    },
+    {
+      "id": "pivot.bound_max_x.SM_HV_Env_DoorFrame_01",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "measured": 0.02,
+        "expected": 0.02,
+        "tol": 0.0005
+      }
+    },
+    {
+      "id": "pivot.min_z.SM_HV_Env_CeilingPanel4x4_01",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "measured": 0.0,
+        "expected": 0.0,
+        "tol": 0.0005
+      }
+    },
+    {
+      "id": "pivot.footprint_center.SM_HV_Env_CeilingPanel4x4_01",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "footprint_center": [
+          0.0,
+          0.0
+        ],
+        "expected": [
+          0.0,
+          0.0
+        ],
+        "tol": 0.0005,
+        "footprint_size": [
+          3.992,
+          3.992
+        ]
+      }
+    },
+    {
+      "id": "pivot.min_z.SM_HV_Env_Trim4m_01",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "measured": 0.0,
+        "expected": 0.0,
+        "tol": 0.0005
+      }
+    },
+    {
+      "id": "pivot.bound_max_x.SM_HV_Env_Trim4m_01",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "measured": 0.015,
+        "expected": 0.015,
+        "tol": 0.0005
+      }
+    },
+    {
+      "id": "lod_bounds_match",
+      "hard": true,
+      "passed": true,
+      "details": "LOD1/LOD2 bounds within max(2 mm, 1%) of LOD0"
+    },
+    {
+      "id": "collision",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "SM_HV_Env_FloorTile4x4_01": {
+          "count": 1,
+          "convex": [
+            true
+          ],
+          "inside_render_bounds": [
+            true
+          ]
+        },
+        "SM_HV_Env_WallPanel4x4_01": {
+          "count": 1,
+          "convex": [
+            true
+          ],
+          "inside_render_bounds": [
+            true
+          ]
+        },
+        "SM_HV_Env_WallPanelDoor4x4_01": {
+          "count": 3,
+          "convex": [
+            true,
+            true,
+            true
+          ],
+          "inside_render_bounds": [
+            true,
+            true,
+            true
+          ]
+        },
+        "SM_HV_Env_DoorFrame_01": {
+          "count": 3,
+          "convex": [
+            true,
+            true,
+            true
+          ],
+          "inside_render_bounds": [
+            true,
+            true,
+            true
+          ]
+        },
+        "SM_HV_Env_CeilingPanel4x4_01": {
+          "count": 1,
+          "convex": [
+            true
+          ],
+          "inside_render_bounds": [
+            true
+          ]
+        },
+        "SM_HV_Env_Trim4m_01": {
+          "count": 0,
+          "convex": [],
+          "inside_render_bounds": []
+        }
+      }
+    },
+    {
+      "id": "previews",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "front": {
+          "file": "Art/Models/HV_ENV_001/previews/HV_ENV_001_front.png",
+          "seconds": 7.4
+        },
+        "side": {
+          "file": "Art/Models/HV_ENV_001/previews/HV_ENV_001_side.png",
+          "seconds": 11.2
+        },
+        "top": {
+          "file": "Art/Models/HV_ENV_001/previews/HV_ENV_001_top.png",
+          "seconds": 8.8
+        },
+        "three_quarter": {
+          "file": "Art/Models/HV_ENV_001/previews/HV_ENV_001_three_quarter.png",
+          "seconds": 6.8
+        },
+        "sheet": {
+          "file": "Art/Models/HV_ENV_001/previews/HV_ENV_001_sheet.png"
+        }
+      }
+    },
+    {
+      "id": "exports_exist",
+      "hard": true,
+      "passed": true,
+      "details": "all FBX/GLB/.blend files written"
+    },
+    {
+      "id": "reimport_clean",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "Art/Models/HV_ENV_001/SM_HV_Env_FloorTile4x4_01.fbx": {
+          "SM_HV_Env_FloorTile4x4_01": 0.0002,
+          "UCX_SM_HV_Env_FloorTile4x4_01_00": 0.0002
+        },
+        "Art/Models/HV_ENV_001/SM_HV_Env_FloorTile4x4_01_LOD1.fbx": {
+          "SM_HV_Env_FloorTile4x4_01_LOD1": 0.0002
+        },
+        "Art/Models/HV_ENV_001/SM_HV_Env_FloorTile4x4_01_LOD2.fbx": {
+          "SM_HV_Env_FloorTile4x4_01_LOD2": 0.0002
+        },
+        "Art/Models/HV_ENV_001/SM_HV_Env_WallPanel4x4_01.fbx": {
+          "SM_HV_Env_WallPanel4x4_01": 0.0002,
+          "UCX_SM_HV_Env_WallPanel4x4_01_00": 0.0002
+        },
+        "Art/Models/HV_ENV_001/SM_HV_Env_WallPanel4x4_01_LOD1.fbx": {
+          "SM_HV_Env_WallPanel4x4_01_LOD1": 0.0002
+        },
+        "Art/Models/HV_ENV_001/SM_HV_Env_WallPanel4x4_01_LOD2.fbx": {
+          "SM_HV_Env_WallPanel4x4_01_LOD2": 0.0002
+        },
+        "Art/Models/HV_ENV_001/SM_HV_Env_WallPanelDoor4x4_01.fbx": {
+          "SM_HV_Env_WallPanelDoor4x4_01": 0.0002,
+          "UCX_SM_HV_Env_WallPanelDoor4x4_01_00": 0.0004,
+          "UCX_SM_HV_Env_WallPanelDoor4x4_01_01": 0.0002,
+          "UCX_SM_HV_Env_WallPanelDoor4x4_01_02": 0.0002
+        },
+        "Art/Models/HV_ENV_001/SM_HV_Env_WallPanelDoor4x4_01_LOD1.fbx": {
+          "SM_HV_Env_WallPanelDoor4x4_01_LOD1": 0.0002
+        },
+        "Art/Models/HV_ENV_001/SM_HV_Env_WallPanelDoor4x4_01_LOD2.fbx": {
+          "SM_HV_Env_WallPanelDoor4x4_01_LOD2": 0.0002
+        },
+        "Art/Models/HV_ENV_001/SM_HV_Env_DoorFrame_01.fbx": {
+          "SM_HV_Env_DoorFrame_01": 0.0001,
+          "UCX_SM_HV_Env_DoorFrame_01_00": 0.0002,
+          "UCX_SM_HV_Env_DoorFrame_01_01": 0.0001,
+          "UCX_SM_HV_Env_DoorFrame_01_02": 0.0002
+        },
+        "Art/Models/HV_ENV_001/SM_HV_Env_DoorFrame_01_LOD1.fbx": {
+          "SM_HV_Env_DoorFrame_01_LOD1": 0.0001
+        },
+        "Art/Models/HV_ENV_001/SM_HV_Env_DoorFrame_01_LOD2.fbx": {
+          "SM_HV_Env_DoorFrame_01_LOD2": 0.0001
+        },
+        "Art/Models/HV_ENV_001/SM_HV_Env_CeilingPanel4x4_01.fbx": {
+          "SM_HV_Env_CeilingPanel4x4_01": 0.0002,
+          "UCX_SM_HV_Env_CeilingPanel4x4_01_00": 0.0002
+        },
+        "Art/Models/HV_ENV_001/SM_HV_Env_CeilingPanel4x4_01_LOD1.fbx": {
+          "SM_HV_Env_CeilingPanel4x4_01_LOD1": 0.0002
+        },
+        "Art/Models/HV_ENV_001/SM_HV_Env_CeilingPanel4x4_01_LOD2.fbx": {
+          "SM_HV_Env_CeilingPanel4x4_01_LOD2": 0.0002
+        },
+        "Art/Models/HV_ENV_001/SM_HV_Env_Trim4m_01.fbx": {
+          "SM_HV_Env_Trim4m_01": 0.0002
+        },
+        "Art/Models/HV_ENV_001/SM_HV_Env_Trim4m_01_LOD1.fbx": {
+          "SM_HV_Env_Trim4m_01_LOD1": 0.0002
+        },
+        "Art/Models/HV_ENV_001/SM_HV_Env_Trim4m_01_LOD2.fbx": {
+          "SM_HV_Env_Trim4m_01_LOD2": 0.0002
+        },
+        "Art/Models/HV_ENV_001/HV_ENV_001.glb": 0.0
+      }
+    },
+    {
+      "id": "fbx_units_centimetres",
+      "hard": true,
+      "passed": true,
+      "details": "FBX geometry stored in cm (Blender re-import applies 0.01 to reach metres)"
+    },
+    {
+      "id": "no_local_paths_in_outputs",
+      "hard": true,
+      "passed": true,
+      "details": "no absolute repository path embedded in outputs"
+    }
+  ],
+  "errors": [],
+  "objects": {
+    "SM_HV_Env_FloorTile4x4_01": {
+      "triangles": 1740,
+      "vertices": 904,
+      "faces": 870,
+      "islands": 17,
+      "closed_islands": 17,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.79619349,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_FloorResin"
+      ]
+    },
+    "SM_HV_Env_WallPanel4x4_01": {
+      "triangles": 900,
+      "vertices": 472,
+      "faces": 450,
+      "islands": 11,
+      "closed_islands": 11,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 2.376371937,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_WallComposite",
+        "M_HV_EmissiveWhite",
+        "M_HV_EmissiveCyan"
+      ]
+    },
+    "SM_HV_Env_WallPanelDoor4x4_01": {
+      "triangles": 916,
+      "vertices": 480,
+      "faces": 442,
+      "islands": 11,
+      "closed_islands": 11,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 1.733547785,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_WallComposite",
+        "M_HV_EmissiveWhite",
+        "M_HV_EmissiveCyan",
+        "M_HV_GraphiteAnodized"
+      ]
+    },
+    "SM_HV_Env_DoorFrame_01": {
+      "triangles": 468,
+      "vertices": 240,
+      "faces": 178,
+      "islands": 3,
+      "closed_islands": 3,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.128894097,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_EmissiveCyan",
+        "M_HV_EmissiveAmber"
+      ]
+    },
+    "SM_HV_Env_CeilingPanel4x4_01": {
+      "triangles": 552,
+      "vertices": 288,
+      "faces": 276,
+      "islands": 6,
+      "closed_islands": 6,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 1.719959008,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_WallComposite",
+        "M_HV_GraphiteAnodized",
+        "M_HV_EmissiveWhite"
+      ]
+    },
+    "SM_HV_Env_Trim4m_01": {
+      "triangles": 244,
+      "vertices": 126,
+      "faces": 95,
+      "islands": 2,
+      "closed_islands": 2,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.017669266,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_EmissiveCyan"
+      ]
+    },
+    "SM_HV_Env_FloorTile4x4_01_LOD1": {
+      "triangles": 716,
+      "vertices": 392,
+      "faces": 422,
+      "islands": 17,
+      "closed_islands": 17,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.795766105,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_FloorResin"
+      ]
+    },
+    "SM_HV_Env_WallPanel4x4_01_LOD1": {
+      "triangles": 388,
+      "vertices": 216,
+      "faces": 226,
+      "islands": 11,
+      "closed_islands": 11,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 2.37606322,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_WallComposite",
+        "M_HV_EmissiveWhite",
+        "M_HV_EmissiveCyan"
+      ]
+    },
+    "SM_HV_Env_WallPanelDoor4x4_01_LOD1": {
+      "triangles": 420,
+      "vertices": 232,
+      "faces": 228,
+      "islands": 11,
+      "closed_islands": 11,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 1.733284207,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_WallComposite",
+        "M_HV_EmissiveWhite",
+        "M_HV_EmissiveCyan",
+        "M_HV_GraphiteAnodized"
+      ]
+    },
+    "SM_HV_Env_DoorFrame_01_LOD1": {
+      "triangles": 340,
+      "vertices": 176,
+      "faces": 122,
+      "islands": 3,
+      "closed_islands": 3,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.128683296,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_EmissiveCyan",
+        "M_HV_EmissiveAmber"
+      ]
+    },
+    "SM_HV_Env_CeilingPanel4x4_01_LOD1": {
+      "triangles": 232,
+      "vertices": 128,
+      "faces": 136,
+      "islands": 6,
+      "closed_islands": 6,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 1.719703938,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_WallComposite",
+        "M_HV_GraphiteAnodized",
+        "M_HV_EmissiveWhite"
+      ]
+    },
+    "SM_HV_Env_Trim4m_01_LOD1": {
+      "triangles": 176,
+      "vertices": 92,
+      "faces": 65,
+      "islands": 2,
+      "closed_islands": 2,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.017655569,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_EmissiveCyan"
+      ]
+    },
+    "SM_HV_Env_FloorTile4x4_01_LOD2": {
+      "triangles": 12,
+      "vertices": 8,
+      "faces": 6,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.800000012,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_FloorResin"
+      ]
+    },
+    "SM_HV_Env_WallPanel4x4_01_LOD2": {
+      "triangles": 48,
+      "vertices": 32,
+      "faces": 24,
+      "islands": 4,
+      "closed_islands": 4,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 2.378394105,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_WallComposite",
+        "M_HV_EmissiveWhite"
+      ]
+    },
+    "SM_HV_Env_WallPanelDoor4x4_01_LOD2": {
+      "triangles": 80,
+      "vertices": 48,
+      "faces": 32,
+      "islands": 4,
+      "closed_islands": 4,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 1.735194046,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_WallComposite",
+        "M_HV_EmissiveWhite",
+        "M_HV_GraphiteAnodized"
+      ]
+    },
+    "SM_HV_Env_DoorFrame_01_LOD2": {
+      "triangles": 52,
+      "vertices": 32,
+      "faces": 22,
+      "islands": 3,
+      "closed_islands": 3,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.129239157,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_EmissiveCyan",
+        "M_HV_EmissiveAmber"
+      ]
+    },
+    "SM_HV_Env_CeilingPanel4x4_01_LOD2": {
+      "triangles": 72,
+      "vertices": 48,
+      "faces": 36,
+      "islands": 6,
+      "closed_islands": 6,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 1.72032013,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_WallComposite",
+        "M_HV_GraphiteAnodized",
+        "M_HV_EmissiveWhite"
+      ]
+    },
+    "SM_HV_Env_Trim4m_01_LOD2": {
+      "triangles": 28,
+      "vertices": 18,
+      "faces": 13,
+      "islands": 2,
+      "closed_islands": 2,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.017744352,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_EmissiveCyan"
+      ]
+    },
+    "UCX_SM_HV_Env_FloorTile4x4_01_00": {
+      "triangles": 12,
+      "vertices": 8,
+      "faces": 12,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.800000012,
+      "uv_layer": false,
+      "uv_zero_area_faces": 0,
+      "materials": []
+    },
+    "UCX_SM_HV_Env_WallPanel4x4_01_00": {
+      "triangles": 12,
+      "vertices": 8,
+      "faces": 12,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 2.400000095,
+      "uv_layer": false,
+      "uv_zero_area_faces": 0,
+      "materials": []
+    },
+    "UCX_SM_HV_Env_WallPanelDoor4x4_01_00": {
+      "triangles": 12,
+      "vertices": 8,
+      "faces": 12,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.720000029,
+      "uv_layer": false,
+      "uv_zero_area_faces": 0,
+      "materials": []
+    },
+    "UCX_SM_HV_Env_WallPanelDoor4x4_01_01": {
+      "triangles": 12,
+      "vertices": 8,
+      "faces": 12,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.720000029,
+      "uv_layer": false,
+      "uv_zero_area_faces": 0,
+      "materials": []
+    },
+    "UCX_SM_HV_Env_WallPanelDoor4x4_01_02": {
+      "triangles": 12,
+      "vertices": 8,
+      "faces": 12,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.311999987,
+      "uv_layer": false,
+      "uv_zero_area_faces": 0,
+      "materials": []
+    },
+    "UCX_SM_HV_Env_DoorFrame_01_00": {
+      "triangles": 12,
+      "vertices": 8,
+      "faces": 12,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.049400015,
+      "uv_layer": false,
+      "uv_zero_area_faces": 0,
+      "materials": []
+    },
+    "UCX_SM_HV_Env_DoorFrame_01_01": {
+      "triangles": 12,
+      "vertices": 8,
+      "faces": 12,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.049400011,
+      "uv_layer": false,
+      "uv_zero_area_faces": 0,
+      "materials": []
+    },
+    "UCX_SM_HV_Env_DoorFrame_01_02": {
+      "triangles": 12,
+      "vertices": 8,
+      "faces": 12,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.030400037,
+      "uv_layer": false,
+      "uv_zero_area_faces": 0,
+      "materials": []
+    },
+    "UCX_SM_HV_Env_CeilingPanel4x4_01_00": {
+      "triangles": 12,
+      "vertices": 8,
+      "faces": 12,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 2.400000095,
+      "uv_layer": false,
+      "uv_zero_area_faces": 0,
+      "materials": []
+    }
+  },
+  "reimport": [
+    {
+      "file": "Art/Models/HV_ENV_001/SM_HV_Env_FloorTile4x4_01.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Env_FloorTile4x4_01": 0.0002,
+        "UCX_SM_HV_Env_FloorTile4x4_01_00": 0.0002
+      },
+      "object_scale": {
+        "SM_HV_Env_FloorTile4x4_01": 0.01,
+        "UCX_SM_HV_Env_FloorTile4x4_01_00": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_ENV_001/SM_HV_Env_FloorTile4x4_01_LOD1.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Env_FloorTile4x4_01_LOD1": 0.0002
+      },
+      "object_scale": {
+        "SM_HV_Env_FloorTile4x4_01_LOD1": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_ENV_001/SM_HV_Env_FloorTile4x4_01_LOD2.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Env_FloorTile4x4_01_LOD2": 0.0002
+      },
+      "object_scale": {
+        "SM_HV_Env_FloorTile4x4_01_LOD2": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_ENV_001/SM_HV_Env_WallPanel4x4_01.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Env_WallPanel4x4_01": 0.0002,
+        "UCX_SM_HV_Env_WallPanel4x4_01_00": 0.0002
+      },
+      "object_scale": {
+        "SM_HV_Env_WallPanel4x4_01": 0.01,
+        "UCX_SM_HV_Env_WallPanel4x4_01_00": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_ENV_001/SM_HV_Env_WallPanel4x4_01_LOD1.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Env_WallPanel4x4_01_LOD1": 0.0002
+      },
+      "object_scale": {
+        "SM_HV_Env_WallPanel4x4_01_LOD1": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_ENV_001/SM_HV_Env_WallPanel4x4_01_LOD2.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Env_WallPanel4x4_01_LOD2": 0.0002
+      },
+      "object_scale": {
+        "SM_HV_Env_WallPanel4x4_01_LOD2": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_ENV_001/SM_HV_Env_WallPanelDoor4x4_01.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Env_WallPanelDoor4x4_01": 0.0002,
+        "UCX_SM_HV_Env_WallPanelDoor4x4_01_00": 0.0004,
+        "UCX_SM_HV_Env_WallPanelDoor4x4_01_01": 0.0002,
+        "UCX_SM_HV_Env_WallPanelDoor4x4_01_02": 0.0002
+      },
+      "object_scale": {
+        "SM_HV_Env_WallPanelDoor4x4_01": 0.01,
+        "UCX_SM_HV_Env_WallPanelDoor4x4_01_00": 0.01,
+        "UCX_SM_HV_Env_WallPanelDoor4x4_01_01": 0.01,
+        "UCX_SM_HV_Env_WallPanelDoor4x4_01_02": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_ENV_001/SM_HV_Env_WallPanelDoor4x4_01_LOD1.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Env_WallPanelDoor4x4_01_LOD1": 0.0002
+      },
+      "object_scale": {
+        "SM_HV_Env_WallPanelDoor4x4_01_LOD1": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_ENV_001/SM_HV_Env_WallPanelDoor4x4_01_LOD2.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Env_WallPanelDoor4x4_01_LOD2": 0.0002
+      },
+      "object_scale": {
+        "SM_HV_Env_WallPanelDoor4x4_01_LOD2": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_ENV_001/SM_HV_Env_DoorFrame_01.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Env_DoorFrame_01": 0.0001,
+        "UCX_SM_HV_Env_DoorFrame_01_00": 0.0002,
+        "UCX_SM_HV_Env_DoorFrame_01_01": 0.0001,
+        "UCX_SM_HV_Env_DoorFrame_01_02": 0.0002
+      },
+      "object_scale": {
+        "SM_HV_Env_DoorFrame_01": 0.01,
+        "UCX_SM_HV_Env_DoorFrame_01_00": 0.01,
+        "UCX_SM_HV_Env_DoorFrame_01_01": 0.01,
+        "UCX_SM_HV_Env_DoorFrame_01_02": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_ENV_001/SM_HV_Env_DoorFrame_01_LOD1.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Env_DoorFrame_01_LOD1": 0.0001
+      },
+      "object_scale": {
+        "SM_HV_Env_DoorFrame_01_LOD1": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_ENV_001/SM_HV_Env_DoorFrame_01_LOD2.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Env_DoorFrame_01_LOD2": 0.0001
+      },
+      "object_scale": {
+        "SM_HV_Env_DoorFrame_01_LOD2": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_ENV_001/SM_HV_Env_CeilingPanel4x4_01.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Env_CeilingPanel4x4_01": 0.0002,
+        "UCX_SM_HV_Env_CeilingPanel4x4_01_00": 0.0002
+      },
+      "object_scale": {
+        "SM_HV_Env_CeilingPanel4x4_01": 0.01,
+        "UCX_SM_HV_Env_CeilingPanel4x4_01_00": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_ENV_001/SM_HV_Env_CeilingPanel4x4_01_LOD1.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Env_CeilingPanel4x4_01_LOD1": 0.0002
+      },
+      "object_scale": {
+        "SM_HV_Env_CeilingPanel4x4_01_LOD1": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_ENV_001/SM_HV_Env_CeilingPanel4x4_01_LOD2.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Env_CeilingPanel4x4_01_LOD2": 0.0002
+      },
+      "object_scale": {
+        "SM_HV_Env_CeilingPanel4x4_01_LOD2": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_ENV_001/SM_HV_Env_Trim4m_01.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Env_Trim4m_01": 0.0002
+      },
+      "object_scale": {
+        "SM_HV_Env_Trim4m_01": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_ENV_001/SM_HV_Env_Trim4m_01_LOD1.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Env_Trim4m_01_LOD1": 0.0002
+      },
+      "object_scale": {
+        "SM_HV_Env_Trim4m_01_LOD1": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_ENV_001/SM_HV_Env_Trim4m_01_LOD2.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Env_Trim4m_01_LOD2": 0.0002
+      },
+      "object_scale": {
+        "SM_HV_Env_Trim4m_01_LOD2": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_ENV_001/HV_ENV_001.glb",
+      "problems": [],
+      "bbox_delta_mm": 0.0,
+      "triangles": 4820,
+      "passed": true
+    }
+  ],
+  "timings_s": {
+    "build_s": 0.5,
+    "export_s": 1.4,
+    "previews_s": 34.6,
+    "reimport_s": 1.6,
+    "total_s": 38.5
+  }
+}

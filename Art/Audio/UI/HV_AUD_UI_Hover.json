@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "HV_AUD_UI_Hover",
+  "name": "Hover / focus",
+  "category": "ui",
+  "source_url": "",
+  "creator": "HOLOSPHERE VIRTUAL project (procedural synthesis)",
+  "license_id": "Project-Original",
+  "license_url": "",
+  "attribution_text": "",
+  "date_verified_utc": "2026-12-01T00:00:00Z",
+  "looping": false,
+  "loudness_notes": "Normalised to -38.0 LUFS short-term max (BS.1770-4 / EBU Tech 3341 3 s window, cue zero-padded = reading while the cue plays once in silence). Measured from the 16-bit file: integrated n/a (< 400 ms), short-term max -38.00 LUFS, momentary max -29.25 LUFS, true peak -12.16 dBTP (4x oversampled), sample peak -12.16 dBFS, DC -130.2 dBFS. TPDF-dithered.",
+  "caption_or_transcript": "[Soft tick] Focus",
+  "local_file": "Art/Audio/UI/HV_AUD_UI_Hover.wav",
+  "description": "Tiny D7 tick (2.5 ms raised-cosine attack, 16 ms decay) with a breath of air.",
+  "visual_equivalent": "Hover highlight / focus ring",
+  "duration_s": 0.107,
+  "channels": 1,
+  "sample_rate": 48000,
+  "bit_depth": 16,
+  "seed": 3618405294,
+  "loudness_target": {
+    "measure": "short_term_max",
+    "lufs": -38.0,
+    "tolerance_lu": 0.5,
+    "true_peak_ceiling_dbtp": -3.0
+  },
+  "measurements": {
+    "duration_s": 0.107,
+    "channels": 1,
+    "sample_rate": 48000,
+    "bit_depth": 16,
+    "integrated_lufs": null,
+    "short_term_max_lufs": -38.0,
+    "momentary_max_lufs": -29.25,
+    "true_peak_dbtp": -12.16,
+    "sample_peak_dbfs": -12.16,
+    "dc_offset_dbfs": -130.21,
+    "full_scale_samples": 0,
+    "hf_above_18k_db": -45.91,
+    "spectral_centroid_hz": 2354.4,
+    "tail_level_db": -42.56
+  },
+  "gates_passed": true,
+  "intended_mix": {
+    "bus": "UI",
+    "default_volume": 0.8,
+    "spatialization": "2D, non-spatialised (both modes)",
+    "attenuation_preset": null,
+    "concurrency": "max 1; retrigger >= 60 ms; disabled by 'Reduced audio'"
+  },
+  "wav_sha256": "703d788752a05f50d743931facde7bf4989ae788ecb58d14a00ed4fd435169da",
+  "provenance": {
+    "source_type": "original",
+    "method": "Deterministic procedural synthesis (additive tones, spectrally shaped noise, synthetic decaying-noise reverb). No recorded, downloaded or third-party audio; no voice.",
+    "generator": {
+      "script": "Tools/Audio/synthesize_audio.py",
+      "script_sha256_lf": "1397030979be31d02e19fe6c7e455f0fafc550fc207e43fe3f720dee5582a895",
+      "generator_version": "1.0.0",
+      "python": "3.12.10",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1"
+    }
+  }
+}

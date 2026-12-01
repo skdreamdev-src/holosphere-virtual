@@ -1,0 +1,366 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "HV_OPT_007",
+  "asset_name": "SLM Virtual Instrument",
+  "asset_type": "3d_model",
+  "source_type": "original",
+  "source_url": "",
+  "creator": "HOLOSPHERE VIRTUAL project (procedural Blender script)",
+  "license_id": "Project-Original",
+  "license_url": "",
+  "attribution_required": false,
+  "attribution_text": "",
+  "commercial_use_allowed": true,
+  "modifications": "None. Generated entirely by the generator script below; no external geometry, textures or fonts.",
+  "date_verified_utc": "2026-12-01T10:22:55Z",
+  "date_acquired_utc": "2026-12-01T10:22:24Z",
+  "local_source_file": "Art/Models/HV_OPT_007/HV_OPT_007.blend",
+  "ue_asset_path": "/Game/OpticalComponents/Modulators/SM_HV_Modulator_SLM_01",
+  "verification_notes": "Validation PASSED (21/21 gates; see validation.json). Original HOLOSPHERE design; no brand marks or text logos; markings are procedural geometry. UE import test pending (Blender re-import verified).",
+  "description": "Virtual phase-only spatial light modulator: octagonal graphite head in a tilting yoke on the family base, ceramic bezel with 1 mm fiducial ticks around a 15.36 x 8.64 mm active area (render-target face), rear driver module with fins, cyan status strip and amber activity dot.",
+  "category": "bench_instrument",
+  "interactive": true,
+  "dimensions_m": {
+    "x": 0.09175,
+    "y": 0.1172,
+    "z": 0.1553
+  },
+  "bounds_m": {
+    "min": [
+      -0.04,
+      -0.0586,
+      0.0
+    ],
+    "max": [
+      0.05175,
+      0.0586,
+      0.1553
+    ]
+  },
+  "optical_axis": "+X (beam travels +X), +Z up",
+  "optical_axis_height_m": 0.125,
+  "optical_notes": {
+    "component_types": [
+      "modulator.phase"
+    ],
+    "active_area_m": [
+      0.01536,
+      0.00864
+    ],
+    "active_area_material": "M_HV_SLMActiveArea (UV0 spans 0-1; u = viewer's right (-Y), v = +Z)",
+    "active_face_normal": "-X (faces the incoming beam)",
+    "scientific_note": "Pixel count, pitch and phase range are solver parameters (modulator.phase). The 1920 x 1080 x 8 um active-area size is illustrative and not tied to any commercial device."
+  },
+  "parts": {
+    "SM_HV_Modulator_SLM_01": {
+      "ue_asset_path": "/Game/OpticalComponents/Modulators/SM_HV_Modulator_SLM_01",
+      "pivot_assembly_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pivot": "Bottom-centre of the carriage base. Active area centre at (-0.013, 0, 0.125) m, facing -X.",
+      "bounds_assembly_m": {
+        "min": [
+          -0.04,
+          -0.0586,
+          0.0
+        ],
+        "max": [
+          0.05175,
+          0.0586,
+          0.1553
+        ]
+      },
+      "dimensions_m": {
+        "x": 0.09175,
+        "y": 0.1172,
+        "z": 0.1553
+      },
+      "triangles": {
+        "LOD0": 4636,
+        "LOD1": 1344,
+        "LOD2": 444,
+        "budget_LOD0": 20000
+      },
+      "material_slots": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_MarkingWhite",
+        "M_HV_InstrumentGray",
+        "M_HV_OpticalBlack",
+        "M_HV_EmissiveCyan",
+        "M_HV_MattePolymer",
+        "M_HV_MarkingAmber",
+        "M_HV_EmissiveAmber",
+        "M_HV_CoolWhiteCeramic",
+        "M_HV_MarkingDark",
+        "M_HV_SLMActiveArea"
+      ],
+      "collision_hulls": 4,
+      "sockets": {
+        "SOCKET_ActiveArea": {
+          "location_rel_pivot_m": [
+            -0.013,
+            0.0,
+            0.125
+          ],
+          "rotation_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ]
+        }
+      },
+      "files": {
+        "LOD0": "SM_HV_Modulator_SLM_01.fbx",
+        "LOD1": "SM_HV_Modulator_SLM_01_LOD1.fbx",
+        "LOD2": "SM_HV_Modulator_SLM_01_LOD2.fbx"
+      },
+      "screen_uv_groups": [
+        {
+          "material": "M_HV_SLMActiveArea",
+          "faces": 1,
+          "size_m": [
+            0.01536,
+            0.00864
+          ]
+        }
+      ]
+    }
+  },
+  "triangles": {
+    "SM_HV_Modulator_SLM_01": {
+      "LOD0": 4636,
+      "LOD1": 1344,
+      "LOD2": 444,
+      "budget_LOD0": 20000
+    }
+  },
+  "material_slots": [
+    "M_HV_CoolWhiteCeramic",
+    "M_HV_EmissiveAmber",
+    "M_HV_EmissiveCyan",
+    "M_HV_GraphiteAnodized",
+    "M_HV_InstrumentGray",
+    "M_HV_MarkingAmber",
+    "M_HV_MarkingDark",
+    "M_HV_MarkingWhite",
+    "M_HV_MattePolymer",
+    "M_HV_OpticalBlack",
+    "M_HV_SLMActiveArea"
+  ],
+  "material_definitions": {
+    "M_HV_CoolWhiteCeramic": {
+      "color": "#EAF2F5",
+      "metallic": 0.0,
+      "roughness": 0.32,
+      "coat": 0.3,
+      "coat_roughness": 0.12,
+      "note": "Technical ceramic / coated composite (palette cool white)."
+    },
+    "M_HV_EmissiveAmber": {
+      "color": "#FFB454",
+      "emission": "#FFB454",
+      "strength": 6.0,
+      "roughness": 0.35,
+      "note": "Amber status light (attention / emission active)."
+    },
+    "M_HV_EmissiveCyan": {
+      "color": "#48D8E8",
+      "emission": "#48D8E8",
+      "strength": 6.0,
+      "roughness": 0.35,
+      "note": "Cyan status light (ready/normal)."
+    },
+    "M_HV_GraphiteAnodized": {
+      "color": "#1E262F",
+      "metallic": 1.0,
+      "roughness": 0.36,
+      "note": "Dark anodised aluminium. Palette token graphite #111820; PBR base lifted to #1E262F so specular reflectance (~2%) stays plausible for anodised metal."
+    },
+    "M_HV_InstrumentGray": {
+      "color": "#66727D",
+      "metallic": 1.0,
+      "roughness": 0.42,
+      "note": "Bead-blasted anodised aluminium (palette instrument gray)."
+    },
+    "M_HV_MarkingAmber": {
+      "color": "#FFB454",
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "note": "Amber index paint (non-emissive)."
+    },
+    "M_HV_MarkingDark": {
+      "color": "#0B1724",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "note": "Paint fill of engraved marks on light parts."
+    },
+    "M_HV_MarkingWhite": {
+      "color": "#EAF2F5",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "note": "Paint fill of engraved marks on dark parts."
+    },
+    "M_HV_MattePolymer": {
+      "color": "#1B232C",
+      "metallic": 0.0,
+      "roughness": 0.7,
+      "note": "Matte engineering polymer."
+    },
+    "M_HV_OpticalBlack": {
+      "color": "#050608",
+      "metallic": 0.0,
+      "roughness": 0.95,
+      "note": "Light-absorbing interior finish."
+    },
+    "M_HV_SLMActiveArea": {
+      "color": "#2C323C",
+      "metallic": 0.85,
+      "roughness": 0.06,
+      "note": "SLM active area. UV0 spans 0-1 so UE can display a phase-mask render target."
+    }
+  },
+  "collision_hull_count": 4,
+  "pivot_description": {
+    "SM_HV_Modulator_SLM_01": "Bottom-centre of the carriage base. Active area centre at (-0.013, 0, 0.125) m, facing -X."
+  },
+  "lod_strategy": "Authored LODs (ADR-002, no Nanite dependence): LOD1/LOD2 rebuilt by the generator with fewer segments, fewer bevels and no fine details; separate FBX files.",
+  "units_and_axes": "Blender metres, scale 1.0, +Z up, +X forward. FBX stores centimetres (1 m = 100 UE units). UE mapping: (X, -Y, Z) * 100.",
+  "simplifications": [
+    "Yoke tilt is not a separate movable part; tilt the whole component in UE if needed.",
+    "No ribbon cable or connectors (virtual-only scope)."
+  ],
+  "files": [
+    {
+      "path": "Art/Models/HV_OPT_007/HV_OPT_007.blend",
+      "bytes": 217210,
+      "sha256": "8232113938022b821a07cc4674ee17b3a032e69ff0207bf57bdcacc37567d128"
+    },
+    {
+      "path": "Art/Models/HV_OPT_007/HV_OPT_007.glb",
+      "bytes": 216976,
+      "sha256": "239d03d4b70d4594bf0890ee88138b3c968aa95b0945675ab101a91e595322b0"
+    },
+    {
+      "path": "Art/Models/HV_OPT_007/previews/HV_OPT_007_front.png",
+      "bytes": 275150,
+      "sha256": "8164423a7a641a5c35e84c22af753d2821eb1f83d4cd943418bff7a1c3a3134d"
+    },
+    {
+      "path": "Art/Models/HV_OPT_007/previews/HV_OPT_007_sheet.png",
+      "bytes": 261970,
+      "sha256": "6168594a852af70b16906e991aef65af946de97060886e18562afe0a9e93536e"
+    },
+    {
+      "path": "Art/Models/HV_OPT_007/previews/HV_OPT_007_side.png",
+      "bytes": 283952,
+      "sha256": "e3e719f7db321b1ff5259045d0351d16d1770548c05f2a2e8d5cc243994df410"
+    },
+    {
+      "path": "Art/Models/HV_OPT_007/previews/HV_OPT_007_three_quarter.png",
+      "bytes": 299953,
+      "sha256": "517ff3d7967ce1794f2b1718b7167cd8b21990cf3f835b57f4ce591a982f8e36"
+    },
+    {
+      "path": "Art/Models/HV_OPT_007/previews/HV_OPT_007_top.png",
+      "bytes": 299077,
+      "sha256": "88bf76b582ff7c8b8b6a94abc96fe2594a3c98d2f1931d2491806f4cda686a1e"
+    },
+    {
+      "path": "Art/Models/HV_OPT_007/SM_HV_Modulator_SLM_01.fbx",
+      "bytes": 175068,
+      "sha256": "ddaa231876884fa09a362b4af3c0b9e95a70da9b65231debbfcf8df991905846"
+    },
+    {
+      "path": "Art/Models/HV_OPT_007/SM_HV_Modulator_SLM_01_LOD1.fbx",
+      "bytes": 65900,
+      "sha256": "cff55159ba9055a300b5e838270b3180f0026a8380242725d0f8c076436b1471"
+    },
+    {
+      "path": "Art/Models/HV_OPT_007/SM_HV_Modulator_SLM_01_LOD2.fbx",
+      "bytes": 36060,
+      "sha256": "3542ad14fc587993e75ef259f1bad88bd5e5582b5a833b1b96f142c8168330f5"
+    }
+  ],
+  "previews": {
+    "front": {
+      "file": "Art/Models/HV_OPT_007/previews/HV_OPT_007_front.png",
+      "seconds": 6.4
+    },
+    "side": {
+      "file": "Art/Models/HV_OPT_007/previews/HV_OPT_007_side.png",
+      "seconds": 6.2
+    },
+    "top": {
+      "file": "Art/Models/HV_OPT_007/previews/HV_OPT_007_top.png",
+      "seconds": 8.4
+    },
+    "three_quarter": {
+      "file": "Art/Models/HV_OPT_007/previews/HV_OPT_007_three_quarter.png",
+      "seconds": 6.5
+    },
+    "sheet": {
+      "file": "Art/Models/HV_OPT_007/previews/HV_OPT_007_sheet.png"
+    }
+  },
+  "generator": {
+    "script": "Tools/Blender/assets/hv_opt_007.py",
+    "library": "Tools/Blender/hv_lib.py",
+    "library_version": "1.0.0",
+    "blender_version": "5.3.0",
+    "script_sha256": "051ce57dd4fc3b404b68f79694f55d859d748e3aff2b178ff8b7640ac2230337",
+    "library_sha256": "9db07a09f87f0171a6080bdcef55120ce1460e49855157c0ed13a3b6ee0b0731",
+    "build_inputs_sha256": "64405384144502fc4c0419a0fdd4551c7250e78ac5cb2c9e679ec4b8e962d31f"
+  },
+  "export_settings": {
+    "fbx": {
+      "use_selection": true,
+      "use_visible": false,
+      "use_active_collection": false,
+      "object_types": [
+        "EMPTY",
+        "MESH"
+      ],
+      "global_scale": 1.0,
+      "apply_unit_scale": true,
+      "apply_scale_options": "FBX_SCALE_NONE",
+      "use_space_transform": true,
+      "bake_space_transform": true,
+      "axis_forward": "-Z",
+      "axis_up": "Y",
+      "use_mesh_modifiers": true,
+      "use_mesh_modifiers_render": true,
+      "mesh_smooth_type": "FACE",
+      "colors_type": "NONE",
+      "use_subsurf": false,
+      "use_mesh_edges": false,
+      "use_tspace": false,
+      "use_triangles": true,
+      "use_custom_props": false,
+      "add_leaf_bones": false,
+      "bake_anim": false,
+      "path_mode": "AUTO",
+      "embed_textures": false,
+      "batch_mode": "OFF",
+      "use_metadata": true
+    },
+    "gltf": {
+      "export_format": "GLB",
+      "use_selection": true,
+      "export_apply": true,
+      "export_yup": true,
+      "export_materials": "EXPORT",
+      "export_cameras": false,
+      "export_lights": false,
+      "export_extras": false,
+      "export_texcoords": true,
+      "export_normals": true,
+      "export_animations": false
+    }
+  },
+  "validation": {
+    "passed": true,
+    "report": "Art/Models/HV_OPT_007/validation.json"
+  }
+}

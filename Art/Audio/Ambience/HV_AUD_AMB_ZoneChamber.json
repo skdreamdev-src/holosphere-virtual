@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "HV_AUD_AMB_ZoneChamber",
+  "name": "Zone bed: central holographic chamber",
+  "category": "ambience",
+  "source_url": "",
+  "creator": "HOLOSPHERE VIRTUAL project (procedural synthesis)",
+  "license_id": "Project-Original",
+  "license_url": "",
+  "attribution_text": "",
+  "date_verified_utc": "2026-12-01T00:00:00Z",
+  "looping": true,
+  "loudness_notes": "Normalised to -34.0 LUFS integrated (ITU-R BS.1770-4, gated). Measured from the 16-bit file: integrated -34.00 LUFS, short-term max -32.36 LUFS, momentary max -32.11 LUFS, true peak -19.79 dBTP (4x oversampled), sample peak -19.97 dBFS, DC -164.1 dBFS. TPDF-dithered.",
+  "caption_or_transcript": "[Airy chamber ambience]",
+  "local_file": "Art/Audio/Ambience/HV_AUD_AMB_ZoneChamber.wav",
+  "description": "Wide air, soft sub pressure, slow high shimmer partials (D6-A7) in a long reverb.",
+  "visual_equivalent": "Zone name shown in the location HUD",
+  "duration_s": 32.0,
+  "channels": 1,
+  "sample_rate": 48000,
+  "bit_depth": 16,
+  "seed": 2424704011,
+  "loudness_target": {
+    "measure": "integrated",
+    "lufs": -34.0,
+    "tolerance_lu": 0.5,
+    "true_peak_ceiling_dbtp": -3.0
+  },
+  "measurements": {
+    "duration_s": 32.0,
+    "channels": 1,
+    "sample_rate": 48000,
+    "bit_depth": 16,
+    "integrated_lufs": -34.0,
+    "short_term_max_lufs": -32.36,
+    "momentary_max_lufs": -32.11,
+    "true_peak_dbtp": -19.79,
+    "sample_peak_dbfs": -19.97,
+    "dc_offset_dbfs": -164.13,
+    "full_scale_samples": 0,
+    "hf_above_18k_db": -54.03,
+    "spectral_centroid_hz": 2353.1,
+    "mains_drone_prominence_db": 1.53
+  },
+  "gates_passed": true,
+  "intended_mix": {
+    "bus": "Ambience",
+    "default_volume": 0.8,
+    "spatialization": "3D zone bed (enveloping inside the zone)",
+    "attenuation_preset": "ATT_HV_ZoneBed",
+    "concurrency": "1 instance"
+  },
+  "wav_sha256": "9fed08e19c01f24e1a08be7a3c2fdd0c306ccb19b6547ef2d2154e016c853520",
+  "provenance": {
+    "source_type": "original",
+    "method": "Deterministic procedural synthesis (additive tones, spectrally shaped noise, synthetic decaying-noise reverb). No recorded, downloaded or third-party audio; no voice.",
+    "generator": {
+      "script": "Tools/Audio/synthesize_audio.py",
+      "script_sha256_lf": "1397030979be31d02e19fe6c7e455f0fafc550fc207e43fe3f720dee5582a895",
+      "generator_version": "1.0.0",
+      "python": "3.12.10",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1"
+    }
+  }
+}

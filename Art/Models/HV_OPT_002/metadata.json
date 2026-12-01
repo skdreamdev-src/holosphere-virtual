@@ -1,0 +1,339 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "HV_OPT_002",
+  "asset_name": "Coherent Laser Source Enclosure",
+  "asset_type": "3d_model",
+  "source_type": "original",
+  "source_url": "",
+  "creator": "HOLOSPHERE VIRTUAL project (procedural Blender script)",
+  "license_id": "Project-Original",
+  "license_url": "",
+  "attribution_required": false,
+  "attribution_text": "",
+  "commercial_use_allowed": true,
+  "modifications": "None. Generated entirely by the generator script below; no external geometry, textures or fonts.",
+  "date_verified_utc": "2026-12-01T10:22:22Z",
+  "date_acquired_utc": "2026-12-01T10:21:49Z",
+  "local_source_file": "Art/Models/HV_OPT_002/HV_OPT_002.blend",
+  "ue_asset_path": "/Game/OpticalComponents/Sources/SM_HV_Source_LaserEnclosure_01",
+  "verification_notes": "Validation PASSED (21/21 gates; see validation.json). Original HOLOSPHERE design; no brand marks or text logos; markings are procedural geometry. UE import test pending (Blender re-import verified).",
+  "description": "Virtual coherent source: rounded graphite housing (0.20 m) on the family base and blade pedestal, ceramic service panel with vents, rear heat-sink fins, side service panels with recessed fasteners, stepped output nozzle with AR window and amber emission ring, amber warning dome, cyan status strip.",
+  "category": "bench_instrument",
+  "interactive": true,
+  "dimensions_m": {
+    "x": 0.24,
+    "y": 0.1,
+    "z": 0.167
+  },
+  "bounds_m": {
+    "min": [
+      -0.128,
+      -0.05,
+      0.0
+    ],
+    "max": [
+      0.112,
+      0.05,
+      0.167
+    ]
+  },
+  "optical_axis": "+X (beam travels +X), +Z up",
+  "optical_axis_height_m": 0.125,
+  "optical_notes": {
+    "component_types": [
+      "source.plane_wave",
+      "source.gaussian"
+    ],
+    "beam_output_socket": "SOCKET_BeamOutput at x = 0.112 m (nozzle face); output window centre x = 0.110 m.",
+    "scientific_note": "Enclosure is a visual container. Wavelength, waist and power are solver parameters; the amber emission ring and dome are UI status cues, not a laser-safety classification."
+  },
+  "parts": {
+    "SM_HV_Source_LaserEnclosure_01": {
+      "ue_asset_path": "/Game/OpticalComponents/Sources/SM_HV_Source_LaserEnclosure_01",
+      "pivot_assembly_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pivot": "Bottom-centre of the carriage base. Beam leaves the output window along +X at z = 0.125 m.",
+      "bounds_assembly_m": {
+        "min": [
+          -0.128,
+          -0.05,
+          0.0
+        ],
+        "max": [
+          0.112,
+          0.05,
+          0.167
+        ]
+      },
+      "dimensions_m": {
+        "x": 0.24,
+        "y": 0.1,
+        "z": 0.167
+      },
+      "triangles": {
+        "LOD0": 8640,
+        "LOD1": 2928,
+        "LOD2": 652,
+        "budget_LOD0": 20000
+      },
+      "material_slots": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_MarkingWhite",
+        "M_HV_InstrumentGray",
+        "M_HV_OpticalBlack",
+        "M_HV_EmissiveCyan",
+        "M_HV_MarkingDark",
+        "M_HV_CoolWhiteCeramic",
+        "M_HV_CoatedGlass",
+        "M_HV_EmissiveAmber"
+      ],
+      "collision_hulls": 4,
+      "sockets": {
+        "SOCKET_BeamOutput": {
+          "location_rel_pivot_m": [
+            0.112,
+            0.0,
+            0.125
+          ],
+          "rotation_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ]
+        }
+      },
+      "files": {
+        "LOD0": "SM_HV_Source_LaserEnclosure_01.fbx",
+        "LOD1": "SM_HV_Source_LaserEnclosure_01_LOD1.fbx",
+        "LOD2": "SM_HV_Source_LaserEnclosure_01_LOD2.fbx"
+      },
+      "screen_uv_groups": []
+    }
+  },
+  "triangles": {
+    "SM_HV_Source_LaserEnclosure_01": {
+      "LOD0": 8640,
+      "LOD1": 2928,
+      "LOD2": 652,
+      "budget_LOD0": 20000
+    }
+  },
+  "material_slots": [
+    "M_HV_CoatedGlass",
+    "M_HV_CoolWhiteCeramic",
+    "M_HV_EmissiveAmber",
+    "M_HV_EmissiveCyan",
+    "M_HV_GraphiteAnodized",
+    "M_HV_InstrumentGray",
+    "M_HV_MarkingDark",
+    "M_HV_MarkingWhite",
+    "M_HV_OpticalBlack"
+  ],
+  "material_definitions": {
+    "M_HV_CoatedGlass": {
+      "color": "#F4FAFC",
+      "metallic": 0.0,
+      "roughness": 0.02,
+      "ior": 1.517,
+      "transmission": 1.0,
+      "note": "Optical glass, n_d=1.517, AR-coated. Preview only; author the UE material."
+    },
+    "M_HV_CoolWhiteCeramic": {
+      "color": "#EAF2F5",
+      "metallic": 0.0,
+      "roughness": 0.32,
+      "coat": 0.3,
+      "coat_roughness": 0.12,
+      "note": "Technical ceramic / coated composite (palette cool white)."
+    },
+    "M_HV_EmissiveAmber": {
+      "color": "#FFB454",
+      "emission": "#FFB454",
+      "strength": 6.0,
+      "roughness": 0.35,
+      "note": "Amber status light (attention / emission active)."
+    },
+    "M_HV_EmissiveCyan": {
+      "color": "#48D8E8",
+      "emission": "#48D8E8",
+      "strength": 6.0,
+      "roughness": 0.35,
+      "note": "Cyan status light (ready/normal)."
+    },
+    "M_HV_GraphiteAnodized": {
+      "color": "#1E262F",
+      "metallic": 1.0,
+      "roughness": 0.36,
+      "note": "Dark anodised aluminium. Palette token graphite #111820; PBR base lifted to #1E262F so specular reflectance (~2%) stays plausible for anodised metal."
+    },
+    "M_HV_InstrumentGray": {
+      "color": "#66727D",
+      "metallic": 1.0,
+      "roughness": 0.42,
+      "note": "Bead-blasted anodised aluminium (palette instrument gray)."
+    },
+    "M_HV_MarkingDark": {
+      "color": "#0B1724",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "note": "Paint fill of engraved marks on light parts."
+    },
+    "M_HV_MarkingWhite": {
+      "color": "#EAF2F5",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "note": "Paint fill of engraved marks on dark parts."
+    },
+    "M_HV_OpticalBlack": {
+      "color": "#050608",
+      "metallic": 0.0,
+      "roughness": 0.95,
+      "note": "Light-absorbing interior finish."
+    }
+  },
+  "collision_hull_count": 4,
+  "pivot_description": {
+    "SM_HV_Source_LaserEnclosure_01": "Bottom-centre of the carriage base. Beam leaves the output window along +X at z = 0.125 m."
+  },
+  "lod_strategy": "Authored LODs (ADR-002, no Nanite dependence): LOD1/LOD2 rebuilt by the generator with fewer segments, fewer bevels and no fine details; separate FBX files.",
+  "units_and_axes": "Blender metres, scale 1.0, +Z up, +X forward. FBX stores centimetres (1 m = 100 UE units). UE mapping: (X, -Y, Z) * 100.",
+  "simplifications": [
+    "No cables or connectors (virtual-only scope).",
+    "Status lights are static emissive materials; UE should drive them from the simulation state."
+  ],
+  "files": [
+    {
+      "path": "Art/Models/HV_OPT_002/HV_OPT_002.blend",
+      "bytes": 315558,
+      "sha256": "c0665e327b8e96a16ea41742de71f2421dba163e75706bc5a5e6fd471c4a2139"
+    },
+    {
+      "path": "Art/Models/HV_OPT_002/HV_OPT_002.glb",
+      "bytes": 360496,
+      "sha256": "8f2f2eb369f92bd5097ae6cd2fa6c356c57bd4a88403e751280376bc61dbbae2"
+    },
+    {
+      "path": "Art/Models/HV_OPT_002/previews/HV_OPT_002_front.png",
+      "bytes": 287023,
+      "sha256": "48ed8158876e95e80518f75de1d8358d283faaa206777b81a7910f30980266df"
+    },
+    {
+      "path": "Art/Models/HV_OPT_002/previews/HV_OPT_002_sheet.png",
+      "bytes": 283008,
+      "sha256": "9028f9c6bc4d9e426d3fdb75f13dce24d9ca7c135ffd68fc23f1f711e137bcea"
+    },
+    {
+      "path": "Art/Models/HV_OPT_002/previews/HV_OPT_002_side.png",
+      "bytes": 279049,
+      "sha256": "132fcaeda12bc43b2708cf5c106fd44f78d9622df82d86998f7ab42ec6d016ac"
+    },
+    {
+      "path": "Art/Models/HV_OPT_002/previews/HV_OPT_002_three_quarter.png",
+      "bytes": 330746,
+      "sha256": "93d6718cf2f7b9ed9383f86ab6d0793417d206bbce508984216e73671e242b5e"
+    },
+    {
+      "path": "Art/Models/HV_OPT_002/previews/HV_OPT_002_top.png",
+      "bytes": 294103,
+      "sha256": "a65d86b09fb3b18b381bb1e8f6b548d9412822a6f71af99845e43cc6efc57f6d"
+    },
+    {
+      "path": "Art/Models/HV_OPT_002/SM_HV_Source_LaserEnclosure_01.fbx",
+      "bytes": 290652,
+      "sha256": "2c57668acf40b944535a2ed679232611443966610826790beba046c9fdddf4ad"
+    },
+    {
+      "path": "Art/Models/HV_OPT_002/SM_HV_Source_LaserEnclosure_01_LOD1.fbx",
+      "bytes": 108924,
+      "sha256": "5313e0c289308848b82314388f496e6fca2fbdd69f74ef8085898f556d3ed9e7"
+    },
+    {
+      "path": "Art/Models/HV_OPT_002/SM_HV_Source_LaserEnclosure_01_LOD2.fbx",
+      "bytes": 42540,
+      "sha256": "f138ceca13df00dc9fdb39acae37b4be0493b4a6478a237b02d76372a29aceff"
+    }
+  ],
+  "previews": {
+    "front": {
+      "file": "Art/Models/HV_OPT_002/previews/HV_OPT_002_front.png",
+      "seconds": 7.9
+    },
+    "side": {
+      "file": "Art/Models/HV_OPT_002/previews/HV_OPT_002_side.png",
+      "seconds": 7.0
+    },
+    "top": {
+      "file": "Art/Models/HV_OPT_002/previews/HV_OPT_002_top.png",
+      "seconds": 7.7
+    },
+    "three_quarter": {
+      "file": "Art/Models/HV_OPT_002/previews/HV_OPT_002_three_quarter.png",
+      "seconds": 7.7
+    },
+    "sheet": {
+      "file": "Art/Models/HV_OPT_002/previews/HV_OPT_002_sheet.png"
+    }
+  },
+  "generator": {
+    "script": "Tools/Blender/assets/hv_opt_002.py",
+    "library": "Tools/Blender/hv_lib.py",
+    "library_version": "1.0.0",
+    "blender_version": "5.3.0",
+    "script_sha256": "cb7d3085d3622dd6597ceaebac09dcd980fc9123ab64e941447b5cfd0a160c46",
+    "library_sha256": "9db07a09f87f0171a6080bdcef55120ce1460e49855157c0ed13a3b6ee0b0731",
+    "build_inputs_sha256": "ec69777184b813a43528204b18526555908484e7026c94db0f0e7823268389f7"
+  },
+  "export_settings": {
+    "fbx": {
+      "use_selection": true,
+      "use_visible": false,
+      "use_active_collection": false,
+      "object_types": [
+        "EMPTY",
+        "MESH"
+      ],
+      "global_scale": 1.0,
+      "apply_unit_scale": true,
+      "apply_scale_options": "FBX_SCALE_NONE",
+      "use_space_transform": true,
+      "bake_space_transform": true,
+      "axis_forward": "-Z",
+      "axis_up": "Y",
+      "use_mesh_modifiers": true,
+      "use_mesh_modifiers_render": true,
+      "mesh_smooth_type": "FACE",
+      "colors_type": "NONE",
+      "use_subsurf": false,
+      "use_mesh_edges": false,
+      "use_tspace": false,
+      "use_triangles": true,
+      "use_custom_props": false,
+      "add_leaf_bones": false,
+      "bake_anim": false,
+      "path_mode": "AUTO",
+      "embed_textures": false,
+      "batch_mode": "OFF",
+      "use_metadata": true
+    },
+    "gltf": {
+      "export_format": "GLB",
+      "use_selection": true,
+      "export_apply": true,
+      "export_yup": true,
+      "export_materials": "EXPORT",
+      "export_cameras": false,
+      "export_lights": false,
+      "export_extras": false,
+      "export_texcoords": true,
+      "export_normals": true,
+      "export_animations": false
+    }
+  },
+  "validation": {
+    "passed": true,
+    "report": "Art/Models/HV_OPT_002/validation.json"
+  }
+}

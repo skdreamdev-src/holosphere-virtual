@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "HV_AUD_UI_ModeSwitch",
+  "name": "Mode switch",
+  "category": "ui",
+  "source_url": "",
+  "creator": "HOLOSPHERE VIRTUAL project (procedural synthesis)",
+  "license_id": "Project-Original",
+  "license_url": "",
+  "attribution_text": "",
+  "date_verified_utc": "2026-12-01T00:00:00Z",
+  "looping": false,
+  "loudness_notes": "Normalised to -29.0 LUFS short-term max (BS.1770-4 / EBU Tech 3341 3 s window, cue zero-padded = reading while the cue plays once in silence). Measured from the 16-bit file: integrated -22.20 LUFS, short-term max -29.00 LUFS, momentary max -20.32 LUFS, true peak -8.16 dBTP (4x oversampled), sample peak -8.24 dBFS, DC -148.4 dBFS. TPDF-dithered.",
+  "caption_or_transcript": "[Swish] Mode changed",
+  "local_file": "Art/Audio/UI/HV_AUD_UI_ModeSwitch.wav",
+  "description": "Rising band-pass swish into a D6+A6 dyad.",
+  "visual_equivalent": "Mode badge changes (Desktop/Lab, Scientific/Cinematic) + transition",
+  "duration_s": 1.066,
+  "channels": 1,
+  "sample_rate": 48000,
+  "bit_depth": 16,
+  "seed": 2247148731,
+  "loudness_target": {
+    "measure": "short_term_max",
+    "lufs": -29.0,
+    "tolerance_lu": 0.5,
+    "true_peak_ceiling_dbtp": -3.0
+  },
+  "measurements": {
+    "duration_s": 1.066,
+    "channels": 1,
+    "sample_rate": 48000,
+    "bit_depth": 16,
+    "integrated_lufs": -22.2,
+    "short_term_max_lufs": -29.0,
+    "momentary_max_lufs": -20.32,
+    "true_peak_dbtp": -8.16,
+    "sample_peak_dbfs": -8.24,
+    "dc_offset_dbfs": -148.36,
+    "full_scale_samples": 0,
+    "hf_above_18k_db": -72.71,
+    "spectral_centroid_hz": 1624.4,
+    "tail_level_db": -49.14
+  },
+  "gates_passed": true,
+  "intended_mix": {
+    "bus": "UI",
+    "default_volume": 1.0,
+    "spatialization": "2D, non-spatialised (both modes)",
+    "attenuation_preset": null,
+    "concurrency": "max 1"
+  },
+  "wav_sha256": "c263698c3447413e299d4ff63ebbdb0bc01e61817308200a340a6ed72689011e",
+  "provenance": {
+    "source_type": "original",
+    "method": "Deterministic procedural synthesis (additive tones, spectrally shaped noise, synthetic decaying-noise reverb). No recorded, downloaded or third-party audio; no voice.",
+    "generator": {
+      "script": "Tools/Audio/synthesize_audio.py",
+      "script_sha256_lf": "1397030979be31d02e19fe6c7e455f0fafc550fc207e43fe3f720dee5582a895",
+      "generator_version": "1.0.0",
+      "python": "3.12.10",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1"
+    }
+  }
+}

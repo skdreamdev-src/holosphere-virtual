@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "HV_AUD_EQ_OpticalScan",
+  "name": "Optical scanning sweep",
+  "category": "equipment",
+  "source_url": "",
+  "creator": "HOLOSPHERE VIRTUAL project (procedural synthesis)",
+  "license_id": "Project-Original",
+  "license_url": "",
+  "attribution_text": "",
+  "date_verified_utc": "2026-12-01T00:00:00Z",
+  "looping": false,
+  "loudness_notes": "Normalised to -27.0 LUFS short-term max (BS.1770-4 / EBU Tech 3341 3 s window, cue zero-padded = reading while the cue plays once in silence). Measured from the 16-bit file: integrated -25.32 LUFS, short-term max -27.00 LUFS, momentary max -21.91 LUFS, true peak -12.72 dBTP (4x oversampled), sample peak -12.74 dBFS, DC -146.1 dBFS. TPDF-dithered.",
+  "caption_or_transcript": "[Scanning sweep] Optical scan in progress",
+  "local_file": "Art/Audio/Equipment/HV_AUD_EQ_OpticalScan.wav",
+  "description": "Narrow band-pass noise sweeping 550 Hz-5.5 kHz with a half-frequency companion and soft scan grains.",
+  "visual_equivalent": "Scan-line overlay sweeps the sensor/viewport; progress text",
+  "duration_s": 3.057,
+  "channels": 1,
+  "sample_rate": 48000,
+  "bit_depth": 16,
+  "seed": 2410825936,
+  "loudness_target": {
+    "measure": "short_term_max",
+    "lufs": -27.0,
+    "tolerance_lu": 0.5,
+    "true_peak_ceiling_dbtp": -3.0
+  },
+  "measurements": {
+    "duration_s": 3.057,
+    "channels": 1,
+    "sample_rate": 48000,
+    "bit_depth": 16,
+    "integrated_lufs": -25.32,
+    "short_term_max_lufs": -27.0,
+    "momentary_max_lufs": -21.91,
+    "true_peak_dbtp": -12.72,
+    "sample_peak_dbfs": -12.74,
+    "dc_offset_dbfs": -146.11,
+    "full_scale_samples": 0,
+    "hf_above_18k_db": -75.03,
+    "spectral_centroid_hz": 3652.5,
+    "tail_level_db": -49.26
+  },
+  "gates_passed": true,
+  "intended_mix": {
+    "bus": "Equipment",
+    "default_volume": 0.85,
+    "spatialization": "3D at station (Lab mode); 2D at -3 dB (Desktop mode)",
+    "attenuation_preset": "ATT_HV_Station",
+    "concurrency": "max 1 per device"
+  },
+  "wav_sha256": "d4200534757598929d2f603cdcd149be26492b2f22e639cd7c2051a74cc0bed6",
+  "provenance": {
+    "source_type": "original",
+    "method": "Deterministic procedural synthesis (additive tones, spectrally shaped noise, synthetic decaying-noise reverb). No recorded, downloaded or third-party audio; no voice.",
+    "generator": {
+      "script": "Tools/Audio/synthesize_audio.py",
+      "script_sha256_lf": "1397030979be31d02e19fe6c7e455f0fafc550fc207e43fe3f720dee5582a895",
+      "generator_version": "1.0.0",
+      "python": "3.12.10",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1"
+    }
+  }
+}

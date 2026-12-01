@@ -1,0 +1,335 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "HV_OPT_010",
+  "asset_name": "Diffraction Grating Holder",
+  "asset_type": "3d_model",
+  "source_type": "original",
+  "source_url": "",
+  "creator": "HOLOSPHERE VIRTUAL project (procedural Blender script)",
+  "license_id": "Project-Original",
+  "license_url": "",
+  "attribution_required": false,
+  "attribution_text": "",
+  "commercial_use_allowed": true,
+  "modifications": "None. Generated entirely by the generator script below; no external geometry, textures or fonts.",
+  "date_verified_utc": "2026-12-01T10:28:48Z",
+  "date_acquired_utc": "2026-12-01T10:28:19Z",
+  "local_source_file": "Art/Models/HV_OPT_010/HV_OPT_010.blend",
+  "ue_asset_path": "/Game/OpticalComponents/Gratings/SM_HV_Grating_Holder_01",
+  "verification_notes": "Validation PASSED (21/21 gates; see validation.json). Original HOLOSPHERE design; no brand marks or text logos; markings are procedural geometry. UE import test pending (Blender re-import verified).",
+  "description": "Grating holder: 50 x 50 x 6 mm grating blank in a graphite fork with clamp tabs and a thumb-knob, on a rotation-stage drum with an engraved 5-degree rim scale and amber base index; groove-direction arrows.",
+  "category": "bench_instrument",
+  "interactive": true,
+  "dimensions_m": {
+    "x": 0.08,
+    "y": 0.1,
+    "z": 0.172
+  },
+  "bounds_m": {
+    "min": [
+      -0.04,
+      -0.05,
+      0.0
+    ],
+    "max": [
+      0.04,
+      0.05,
+      0.172
+    ]
+  },
+  "optical_axis": "+X (beam travels +X), +Z up",
+  "optical_axis_height_m": 0.125,
+  "optical_notes": {
+    "component_types": [
+      "grating.diffraction"
+    ],
+    "grating_face": "x = 0 plane, normal -X, 50 x 50 mm, grooves along Z (engraved arrows on the -Y post).",
+    "scientific_note": "Groove period is the grating.diffraction parameter. The mesh does not model grooves; the iridescent Blender material is a preview cue, not a diffraction calculation."
+  },
+  "parts": {
+    "SM_HV_Grating_Holder_01": {
+      "ue_asset_path": "/Game/OpticalComponents/Gratings/SM_HV_Grating_Holder_01",
+      "pivot_assembly_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pivot": "Bottom-centre of the carriage base; the rotation-stage axis is the pivot's Z axis through the grating face.",
+      "bounds_assembly_m": {
+        "min": [
+          -0.04,
+          -0.05,
+          0.0
+        ],
+        "max": [
+          0.04,
+          0.05,
+          0.172
+        ]
+      },
+      "dimensions_m": {
+        "x": 0.08,
+        "y": 0.1,
+        "z": 0.172
+      },
+      "triangles": {
+        "LOD0": 4664,
+        "LOD1": 1208,
+        "LOD2": 336,
+        "budget_LOD0": 20000
+      },
+      "material_slots": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_MarkingWhite",
+        "M_HV_MarkingAmber",
+        "M_HV_InstrumentGray",
+        "M_HV_OpticalBlack",
+        "M_HV_EmissiveCyan",
+        "M_HV_CoatedGlass",
+        "M_HV_GratingSurface",
+        "M_HV_MattePolymer"
+      ],
+      "collision_hulls": 4,
+      "sockets": {
+        "SOCKET_OpticalSurface": {
+          "location_rel_pivot_m": [
+            0.0,
+            0.0,
+            0.125
+          ],
+          "rotation_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ]
+        }
+      },
+      "files": {
+        "LOD0": "SM_HV_Grating_Holder_01.fbx",
+        "LOD1": "SM_HV_Grating_Holder_01_LOD1.fbx",
+        "LOD2": "SM_HV_Grating_Holder_01_LOD2.fbx"
+      },
+      "screen_uv_groups": []
+    }
+  },
+  "triangles": {
+    "SM_HV_Grating_Holder_01": {
+      "LOD0": 4664,
+      "LOD1": 1208,
+      "LOD2": 336,
+      "budget_LOD0": 20000
+    }
+  },
+  "material_slots": [
+    "M_HV_CoatedGlass",
+    "M_HV_EmissiveCyan",
+    "M_HV_GraphiteAnodized",
+    "M_HV_GratingSurface",
+    "M_HV_InstrumentGray",
+    "M_HV_MarkingAmber",
+    "M_HV_MarkingWhite",
+    "M_HV_MattePolymer",
+    "M_HV_OpticalBlack"
+  ],
+  "material_definitions": {
+    "M_HV_CoatedGlass": {
+      "color": "#F4FAFC",
+      "metallic": 0.0,
+      "roughness": 0.02,
+      "ior": 1.517,
+      "transmission": 1.0,
+      "note": "Optical glass, n_d=1.517, AR-coated. Preview only; author the UE material."
+    },
+    "M_HV_EmissiveCyan": {
+      "color": "#48D8E8",
+      "emission": "#48D8E8",
+      "strength": 6.0,
+      "roughness": 0.35,
+      "note": "Cyan status light (ready/normal)."
+    },
+    "M_HV_GraphiteAnodized": {
+      "color": "#1E262F",
+      "metallic": 1.0,
+      "roughness": 0.36,
+      "note": "Dark anodised aluminium. Palette token graphite #111820; PBR base lifted to #1E262F so specular reflectance (~2%) stays plausible for anodised metal."
+    },
+    "M_HV_GratingSurface": {
+      "color": "#B8C2CC",
+      "metallic": 1.0,
+      "roughness": 0.12,
+      "thin_film": 550.0,
+      "note": "Grating face; thin-film iridescence is a Blender preview cue, not a diffraction model."
+    },
+    "M_HV_InstrumentGray": {
+      "color": "#66727D",
+      "metallic": 1.0,
+      "roughness": 0.42,
+      "note": "Bead-blasted anodised aluminium (palette instrument gray)."
+    },
+    "M_HV_MarkingAmber": {
+      "color": "#FFB454",
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "note": "Amber index paint (non-emissive)."
+    },
+    "M_HV_MarkingWhite": {
+      "color": "#EAF2F5",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "note": "Paint fill of engraved marks on dark parts."
+    },
+    "M_HV_MattePolymer": {
+      "color": "#1B232C",
+      "metallic": 0.0,
+      "roughness": 0.7,
+      "note": "Matte engineering polymer."
+    },
+    "M_HV_OpticalBlack": {
+      "color": "#050608",
+      "metallic": 0.0,
+      "roughness": 0.95,
+      "note": "Light-absorbing interior finish."
+    }
+  },
+  "collision_hull_count": 4,
+  "pivot_description": {
+    "SM_HV_Grating_Holder_01": "Bottom-centre of the carriage base; the rotation-stage axis is the pivot's Z axis through the grating face."
+  },
+  "lod_strategy": "Authored LODs (ADR-002, no Nanite dependence): LOD1/LOD2 rebuilt by the generator with fewer segments, fewer bevels and no fine details; separate FBX files.",
+  "units_and_axes": "Blender metres, scale 1.0, +Z up, +X forward. FBX stores centimetres (1 m = 100 UE units). UE mapping: (X, -Y, Z) * 100.",
+  "simplifications": [
+    "Rotation stage is part of the single mesh; rotate the whole component about Z in UE."
+  ],
+  "files": [
+    {
+      "path": "Art/Models/HV_OPT_010/HV_OPT_010.blend",
+      "bytes": 213231,
+      "sha256": "15d41c50a3c3119b859f07689bf0d1b5a0667ae1d8ff34748e27f6cd5a0d217f"
+    },
+    {
+      "path": "Art/Models/HV_OPT_010/HV_OPT_010.glb",
+      "bytes": 218840,
+      "sha256": "e40548833d93560fe62ba437f0fbe0a088a68aef83ec2a6780590bd439471c05"
+    },
+    {
+      "path": "Art/Models/HV_OPT_010/previews/HV_OPT_010_front.png",
+      "bytes": 268764,
+      "sha256": "b8bb0cfdc451279a3dcbad5f26dcee047a52ab648996b229a886c41dfad5a349"
+    },
+    {
+      "path": "Art/Models/HV_OPT_010/previews/HV_OPT_010_sheet.png",
+      "bytes": 249978,
+      "sha256": "2da1edb9cfe755b1c0e7e4d4f7a669641b512936768753b52dd547beea153c84"
+    },
+    {
+      "path": "Art/Models/HV_OPT_010/previews/HV_OPT_010_side.png",
+      "bytes": 280553,
+      "sha256": "6d0dca1664d33a3ce5497c6fb15ef66d35d019cc745000b5f7d4cec2758f5aaf"
+    },
+    {
+      "path": "Art/Models/HV_OPT_010/previews/HV_OPT_010_three_quarter.png",
+      "bytes": 289113,
+      "sha256": "9b6fd5e2c8c27a395a0ff74841767dad490a4dbe964e8247d71176651dbab83a"
+    },
+    {
+      "path": "Art/Models/HV_OPT_010/previews/HV_OPT_010_top.png",
+      "bytes": 298171,
+      "sha256": "4afd02709fc4aea9027171ee2d7d92f1d65e56cf586536ced609b3cd8bbe5d99"
+    },
+    {
+      "path": "Art/Models/HV_OPT_010/SM_HV_Grating_Holder_01.fbx",
+      "bytes": 184364,
+      "sha256": "a4ae1c23ff7b3f86f9a6993e5bdcace0fb7c0ac91d4179209c39800bba6679f8"
+    },
+    {
+      "path": "Art/Models/HV_OPT_010/SM_HV_Grating_Holder_01_LOD1.fbx",
+      "bytes": 55964,
+      "sha256": "99c7584896784310537e8134e50bc25ffce654fadca54ac5841711d9691236ac"
+    },
+    {
+      "path": "Art/Models/HV_OPT_010/SM_HV_Grating_Holder_01_LOD2.fbx",
+      "bytes": 29676,
+      "sha256": "c79eec9dce5933e589072453eae4ee900ad6880507b4d16b4061a967089d4b2e"
+    }
+  ],
+  "previews": {
+    "front": {
+      "file": "Art/Models/HV_OPT_010/previews/HV_OPT_010_front.png",
+      "seconds": 5.6
+    },
+    "side": {
+      "file": "Art/Models/HV_OPT_010/previews/HV_OPT_010_side.png",
+      "seconds": 6.4
+    },
+    "top": {
+      "file": "Art/Models/HV_OPT_010/previews/HV_OPT_010_top.png",
+      "seconds": 8.8
+    },
+    "three_quarter": {
+      "file": "Art/Models/HV_OPT_010/previews/HV_OPT_010_three_quarter.png",
+      "seconds": 5.4
+    },
+    "sheet": {
+      "file": "Art/Models/HV_OPT_010/previews/HV_OPT_010_sheet.png"
+    }
+  },
+  "generator": {
+    "script": "Tools/Blender/assets/hv_opt_010.py",
+    "library": "Tools/Blender/hv_lib.py",
+    "library_version": "1.0.0",
+    "blender_version": "5.3.0",
+    "script_sha256": "993be34e71e5bb542d537129f9d728896102b4c2b9406ce203161bc5fbe97f5d",
+    "library_sha256": "9db07a09f87f0171a6080bdcef55120ce1460e49855157c0ed13a3b6ee0b0731",
+    "build_inputs_sha256": "44853edb41cf26a7bedd9576c4ec7ab59fc3da7060f09bcef18670001934d811"
+  },
+  "export_settings": {
+    "fbx": {
+      "use_selection": true,
+      "use_visible": false,
+      "use_active_collection": false,
+      "object_types": [
+        "EMPTY",
+        "MESH"
+      ],
+      "global_scale": 1.0,
+      "apply_unit_scale": true,
+      "apply_scale_options": "FBX_SCALE_NONE",
+      "use_space_transform": true,
+      "bake_space_transform": true,
+      "axis_forward": "-Z",
+      "axis_up": "Y",
+      "use_mesh_modifiers": true,
+      "use_mesh_modifiers_render": true,
+      "mesh_smooth_type": "FACE",
+      "colors_type": "NONE",
+      "use_subsurf": false,
+      "use_mesh_edges": false,
+      "use_tspace": false,
+      "use_triangles": true,
+      "use_custom_props": false,
+      "add_leaf_bones": false,
+      "bake_anim": false,
+      "path_mode": "AUTO",
+      "embed_textures": false,
+      "batch_mode": "OFF",
+      "use_metadata": true
+    },
+    "gltf": {
+      "export_format": "GLB",
+      "use_selection": true,
+      "export_apply": true,
+      "export_yup": true,
+      "export_materials": "EXPORT",
+      "export_cameras": false,
+      "export_lights": false,
+      "export_extras": false,
+      "export_texcoords": true,
+      "export_normals": true,
+      "export_animations": false
+    }
+  },
+  "validation": {
+    "passed": true,
+    "report": "Art/Models/HV_OPT_010/validation.json"
+  }
+}

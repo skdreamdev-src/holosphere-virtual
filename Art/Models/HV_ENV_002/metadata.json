@@ -1,0 +1,465 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "HV_ENV_002",
+  "asset_name": "Central Holographic Chamber",
+  "asset_type": "3d_model",
+  "source_type": "original",
+  "source_url": "",
+  "creator": "HOLOSPHERE VIRTUAL project (procedural Blender script)",
+  "license_id": "Project-Original",
+  "license_url": "",
+  "attribution_required": false,
+  "attribution_text": "",
+  "commercial_use_allowed": true,
+  "modifications": "None. Generated entirely by the generator script below; no external geometry, textures or fonts.",
+  "date_verified_utc": "2026-12-01T10:23:41Z",
+  "date_acquired_utc": "2026-12-01T10:22:57Z",
+  "local_source_file": "Art/Models/HV_ENV_002/HV_ENV_002.blend",
+  "ue_asset_path": "/Game/Environments/ResearchLaboratory/Chamber/SM_HV_Chamber_Platform_01",
+  "verification_notes": "Validation PASSED (21/21 gates; see validation.json). Original HOLOSPHERE design; no brand marks or text logos; markings are procedural geometry. UE import test pending (Blender re-import verified).",
+  "description": "3 m circular presentation platform with toe recess, cyan inlay ring and riser light, ceramic calibration disc, three tapered blade pylons carrying an overhead halo ring (light bands, six decorative visualisation nodes) and a separate closed transparent visualisation volume.",
+  "category": "chamber",
+  "interactive": true,
+  "dimensions_m": {
+    "x": 3.0,
+    "y": 3.0,
+    "z": 2.75
+  },
+  "bounds_m": {
+    "min": [
+      -1.5,
+      -1.5,
+      0.0
+    ],
+    "max": [
+      1.5,
+      1.5,
+      2.75
+    ]
+  },
+  "optical_axis": null,
+  "optical_axis_height_m": null,
+  "optical_notes": {
+    "visualisation_volume": "Cylinder r = 0.78 m from z = 0.254 to 2.0 m with an elliptical dome to 2.4 m; volume centre socket at (0, 0, 1.30) m.",
+    "scientific_note": "The chamber is a presentation space for simulated results. The halo nodes are decorative visualisation fixtures; no physical holographic projection is implied."
+  },
+  "parts": {
+    "SM_HV_Chamber_Platform_01": {
+      "ue_asset_path": "/Game/Environments/ResearchLaboratory/Chamber/SM_HV_Chamber_Platform_01",
+      "pivot_assembly_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pivot": "Floor centre of the platform (z = 0 is the floor). Stage top at z = 0.25 m.",
+      "bounds_assembly_m": {
+        "min": [
+          -1.5,
+          -1.5,
+          0.0
+        ],
+        "max": [
+          1.5,
+          1.5,
+          2.56
+        ]
+      },
+      "dimensions_m": {
+        "x": 3.0,
+        "y": 3.0,
+        "z": 2.56
+      },
+      "triangles": {
+        "LOD0": 15260,
+        "LOD1": 7420,
+        "LOD2": 1196,
+        "budget_LOD0": 30000
+      },
+      "material_slots": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_EmissiveCyan",
+        "M_HV_CoolWhiteCeramic",
+        "M_HV_MarkingDark",
+        "M_HV_InstrumentGray"
+      ],
+      "collision_hulls": 5,
+      "sockets": {
+        "SOCKET_StageCenter": {
+          "location_rel_pivot_m": [
+            0.0,
+            0.0,
+            0.252
+          ],
+          "rotation_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ]
+        },
+        "SOCKET_VolumeCenter": {
+          "location_rel_pivot_m": [
+            0.0,
+            0.0,
+            1.3
+          ],
+          "rotation_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ]
+        }
+      },
+      "files": {
+        "LOD0": "SM_HV_Chamber_Platform_01.fbx",
+        "LOD1": "SM_HV_Chamber_Platform_01_LOD1.fbx",
+        "LOD2": "SM_HV_Chamber_Platform_01_LOD2.fbx"
+      },
+      "screen_uv_groups": []
+    },
+    "SM_HV_Chamber_Ring_01": {
+      "ue_asset_path": "/Game/Environments/ResearchLaboratory/Chamber/SM_HV_Chamber_Ring_01",
+      "pivot_assembly_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pivot": "Floor centre (shared). The ring may rotate about the world Z axis through this pivot.",
+      "bounds_assembly_m": {
+        "min": [
+          -1.44,
+          -1.44,
+          2.33761
+        ],
+        "max": [
+          1.44,
+          1.44,
+          2.75
+        ]
+      },
+      "dimensions_m": {
+        "x": 2.88,
+        "y": 2.88,
+        "z": 0.41239
+      },
+      "triangles": {
+        "LOD0": 9408,
+        "LOD1": 4704,
+        "LOD2": 1104,
+        "budget_LOD0": 20000
+      },
+      "material_slots": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_EmissiveCyan",
+        "M_HV_InstrumentGray",
+        "M_HV_CoatedGlass"
+      ],
+      "collision_hulls": 12,
+      "sockets": {},
+      "files": {
+        "LOD0": "SM_HV_Chamber_Ring_01.fbx",
+        "LOD1": "SM_HV_Chamber_Ring_01_LOD1.fbx",
+        "LOD2": "SM_HV_Chamber_Ring_01_LOD2.fbx"
+      },
+      "screen_uv_groups": []
+    },
+    "SM_HV_Chamber_VisVolume_01": {
+      "ue_asset_path": "/Game/Environments/ResearchLaboratory/Chamber/SM_HV_Chamber_VisVolume_01",
+      "pivot_assembly_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pivot": "Floor centre (shared). Closed solid for a translucent / volumetric UE material.",
+      "bounds_assembly_m": {
+        "min": [
+          -0.78,
+          -0.78,
+          0.254
+        ],
+        "max": [
+          0.78,
+          0.78,
+          2.4
+        ]
+      },
+      "dimensions_m": {
+        "x": 1.56,
+        "y": 1.56,
+        "z": 2.146
+      },
+      "triangles": {
+        "LOD0": 2496,
+        "LOD1": 672,
+        "LOD2": 192,
+        "budget_LOD0": 8000
+      },
+      "material_slots": [
+        "M_HV_HoloVolume"
+      ],
+      "collision_hulls": 1,
+      "sockets": {},
+      "files": {
+        "LOD0": "SM_HV_Chamber_VisVolume_01.fbx",
+        "LOD1": "SM_HV_Chamber_VisVolume_01_LOD1.fbx",
+        "LOD2": "SM_HV_Chamber_VisVolume_01_LOD2.fbx"
+      },
+      "screen_uv_groups": []
+    }
+  },
+  "triangles": {
+    "SM_HV_Chamber_Platform_01": {
+      "LOD0": 15260,
+      "LOD1": 7420,
+      "LOD2": 1196,
+      "budget_LOD0": 30000
+    },
+    "SM_HV_Chamber_Ring_01": {
+      "LOD0": 9408,
+      "LOD1": 4704,
+      "LOD2": 1104,
+      "budget_LOD0": 20000
+    },
+    "SM_HV_Chamber_VisVolume_01": {
+      "LOD0": 2496,
+      "LOD1": 672,
+      "LOD2": 192,
+      "budget_LOD0": 8000
+    }
+  },
+  "material_slots": [
+    "M_HV_CoatedGlass",
+    "M_HV_CoolWhiteCeramic",
+    "M_HV_EmissiveCyan",
+    "M_HV_GraphiteAnodized",
+    "M_HV_HoloVolume",
+    "M_HV_InstrumentGray",
+    "M_HV_MarkingDark"
+  ],
+  "material_definitions": {
+    "M_HV_CoatedGlass": {
+      "color": "#F4FAFC",
+      "metallic": 0.0,
+      "roughness": 0.02,
+      "ior": 1.517,
+      "transmission": 1.0,
+      "note": "Optical glass, n_d=1.517, AR-coated. Preview only; author the UE material."
+    },
+    "M_HV_CoolWhiteCeramic": {
+      "color": "#EAF2F5",
+      "metallic": 0.0,
+      "roughness": 0.32,
+      "coat": 0.3,
+      "coat_roughness": 0.12,
+      "note": "Technical ceramic / coated composite (palette cool white)."
+    },
+    "M_HV_EmissiveCyan": {
+      "color": "#48D8E8",
+      "emission": "#48D8E8",
+      "strength": 6.0,
+      "roughness": 0.35,
+      "note": "Cyan status light (ready/normal)."
+    },
+    "M_HV_GraphiteAnodized": {
+      "color": "#1E262F",
+      "metallic": 1.0,
+      "roughness": 0.36,
+      "note": "Dark anodised aluminium. Palette token graphite #111820; PBR base lifted to #1E262F so specular reflectance (~2%) stays plausible for anodised metal."
+    },
+    "M_HV_HoloVolume": {
+      "color": "#E6FAFC",
+      "metallic": 0.0,
+      "roughness": 0.02,
+      "transmission": 1.0,
+      "ior": 1.02,
+      "emission": "#48D8E8",
+      "strength": 0.12,
+      "note": "Visualisation volume (clear, faint cyan glow). Preview only; UE uses its own translucent material."
+    },
+    "M_HV_InstrumentGray": {
+      "color": "#66727D",
+      "metallic": 1.0,
+      "roughness": 0.42,
+      "note": "Bead-blasted anodised aluminium (palette instrument gray)."
+    },
+    "M_HV_MarkingDark": {
+      "color": "#0B1724",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "note": "Paint fill of engraved marks on light parts."
+    }
+  },
+  "collision_hull_count": 18,
+  "pivot_description": {
+    "SM_HV_Chamber_Platform_01": "Floor centre of the platform (z = 0 is the floor). Stage top at z = 0.25 m.",
+    "SM_HV_Chamber_Ring_01": "Floor centre (shared). The ring may rotate about the world Z axis through this pivot.",
+    "SM_HV_Chamber_VisVolume_01": "Floor centre (shared). Closed solid for a translucent / volumetric UE material."
+  },
+  "lod_strategy": "Authored LODs (ADR-002, no Nanite dependence): LOD1/LOD2 rebuilt by the generator with fewer segments, fewer bevels and no fine details; separate FBX files.",
+  "units_and_axes": "Blender metres, scale 1.0, +Z up, +X forward. FBX stores centimetres (1 m = 100 UE units). UE mapping: (X, -Y, Z) * 100.",
+  "simplifications": [
+    "Platform and pylons are one mesh; the ring is separate so it can rotate in cinematic mode.",
+    "Calibration rings are decorative (0.2 / 0.4 / 0.6 m radii) and not tied to solver units."
+  ],
+  "files": [
+    {
+      "path": "Art/Models/HV_ENV_002/HV_ENV_002.blend",
+      "bytes": 845568,
+      "sha256": "e51b9809d017f30029c123672c02a27937b10480520fa3bbdf4717a7ec625661"
+    },
+    {
+      "path": "Art/Models/HV_ENV_002/HV_ENV_002.glb",
+      "bytes": 1047688,
+      "sha256": "6b9977f0592b6e9d19b934c2cda76717b747986396c8c2a11fc58dcd17e5afc3"
+    },
+    {
+      "path": "Art/Models/HV_ENV_002/previews/HV_ENV_002_front.png",
+      "bytes": 299695,
+      "sha256": "3c6de273985454717b610eb46cb14d1445accc8b7b1f7476b3e91de77808efc7"
+    },
+    {
+      "path": "Art/Models/HV_ENV_002/previews/HV_ENV_002_sheet.png",
+      "bytes": 306898,
+      "sha256": "16e9afdd133453ea50c748b1b047f89b7a5e669946f67d21af94ce88d708ffab"
+    },
+    {
+      "path": "Art/Models/HV_ENV_002/previews/HV_ENV_002_side.png",
+      "bytes": 299664,
+      "sha256": "f2b2a8bc83f5d00ee399dbf18486d1d400ad002211152628e9c7e07428e914e3"
+    },
+    {
+      "path": "Art/Models/HV_ENV_002/previews/HV_ENV_002_three_quarter.png",
+      "bytes": 334368,
+      "sha256": "d68b4488b78867bd2544ca2ae03c56abf44094761d74883783964d4e2cdedb6c"
+    },
+    {
+      "path": "Art/Models/HV_ENV_002/previews/HV_ENV_002_top.png",
+      "bytes": 317857,
+      "sha256": "d182ea80babc7a51068a5d1faaebaddb6efd6e4953e4637b45a5f77a3419347a"
+    },
+    {
+      "path": "Art/Models/HV_ENV_002/SM_HV_Chamber_Platform_01.fbx",
+      "bytes": 498972,
+      "sha256": "35183a22862e01f8b59684247047708148e8a12fc6f7a1384b8dbb8d92dd525c"
+    },
+    {
+      "path": "Art/Models/HV_ENV_002/SM_HV_Chamber_Platform_01_LOD1.fbx",
+      "bytes": 243580,
+      "sha256": "4812b8e94ff1a2cec45278e3f750396b2a106948c9d59b920b8f69cfd8aae100"
+    },
+    {
+      "path": "Art/Models/HV_ENV_002/SM_HV_Chamber_Platform_01_LOD2.fbx",
+      "bytes": 54188,
+      "sha256": "b10b4a194c6ae40b0c99d11228006193d88228df9415b4b29710198e28573ef1"
+    },
+    {
+      "path": "Art/Models/HV_ENV_002/SM_HV_Chamber_Ring_01.fbx",
+      "bytes": 355820,
+      "sha256": "32641c5b57b24fba70f166d827ad350c4e514b62868e63286e01eb2c4bd20f84"
+    },
+    {
+      "path": "Art/Models/HV_ENV_002/SM_HV_Chamber_Ring_01_LOD1.fbx",
+      "bytes": 180572,
+      "sha256": "901edf9f513bc7508b6a5b37d135a9bbc3b1643b0460ad87f1b59d99c1be4936"
+    },
+    {
+      "path": "Art/Models/HV_ENV_002/SM_HV_Chamber_Ring_01_LOD2.fbx",
+      "bytes": 56284,
+      "sha256": "d12dba19d5c3d08853e6cc9b838646f8c3d7f2a18ea3793330e917048b297dae"
+    },
+    {
+      "path": "Art/Models/HV_ENV_002/SM_HV_Chamber_VisVolume_01.fbx",
+      "bytes": 86796,
+      "sha256": "de85e758b4ab27587237d980c5fb8b1b11667f0ee808c18c70771300629e2354"
+    },
+    {
+      "path": "Art/Models/HV_ENV_002/SM_HV_Chamber_VisVolume_01_LOD1.fbx",
+      "bytes": 33612,
+      "sha256": "83d573a90b4d47bf205b7407cf56ab3738b6545d0d9bd6cb3356cc1ac03cece7"
+    },
+    {
+      "path": "Art/Models/HV_ENV_002/SM_HV_Chamber_VisVolume_01_LOD2.fbx",
+      "bytes": 20652,
+      "sha256": "5862c12afad6f5da706a31c55a8bb59d0c42f4f9a067d245f5ae8d9aa05a227a"
+    }
+  ],
+  "previews": {
+    "front": {
+      "file": "Art/Models/HV_ENV_002/previews/HV_ENV_002_front.png",
+      "seconds": 9.8
+    },
+    "side": {
+      "file": "Art/Models/HV_ENV_002/previews/HV_ENV_002_side.png",
+      "seconds": 8.5
+    },
+    "top": {
+      "file": "Art/Models/HV_ENV_002/previews/HV_ENV_002_top.png",
+      "seconds": 12.6
+    },
+    "three_quarter": {
+      "file": "Art/Models/HV_ENV_002/previews/HV_ENV_002_three_quarter.png",
+      "seconds": 8.6
+    },
+    "sheet": {
+      "file": "Art/Models/HV_ENV_002/previews/HV_ENV_002_sheet.png"
+    }
+  },
+  "generator": {
+    "script": "Tools/Blender/assets/hv_env_002.py",
+    "library": "Tools/Blender/hv_lib.py",
+    "library_version": "1.0.0",
+    "blender_version": "5.3.0",
+    "script_sha256": "19cf504b8c4616da859709145c285f942ab2bab9e164e16481cbc0b9ccdb6c97",
+    "library_sha256": "9db07a09f87f0171a6080bdcef55120ce1460e49855157c0ed13a3b6ee0b0731",
+    "build_inputs_sha256": "701a76215f4ed8d4e3db4b779880ea745a9812058011ac0af516a421e5a49d3d"
+  },
+  "export_settings": {
+    "fbx": {
+      "use_selection": true,
+      "use_visible": false,
+      "use_active_collection": false,
+      "object_types": [
+        "EMPTY",
+        "MESH"
+      ],
+      "global_scale": 1.0,
+      "apply_unit_scale": true,
+      "apply_scale_options": "FBX_SCALE_NONE",
+      "use_space_transform": true,
+      "bake_space_transform": true,
+      "axis_forward": "-Z",
+      "axis_up": "Y",
+      "use_mesh_modifiers": true,
+      "use_mesh_modifiers_render": true,
+      "mesh_smooth_type": "FACE",
+      "colors_type": "NONE",
+      "use_subsurf": false,
+      "use_mesh_edges": false,
+      "use_tspace": false,
+      "use_triangles": true,
+      "use_custom_props": false,
+      "add_leaf_bones": false,
+      "bake_anim": false,
+      "path_mode": "AUTO",
+      "embed_textures": false,
+      "batch_mode": "OFF",
+      "use_metadata": true
+    },
+    "gltf": {
+      "export_format": "GLB",
+      "use_selection": true,
+      "export_apply": true,
+      "export_yup": true,
+      "export_materials": "EXPORT",
+      "export_cameras": false,
+      "export_lights": false,
+      "export_extras": false,
+      "export_texcoords": true,
+      "export_normals": true,
+      "export_animations": false
+    }
+  },
+  "validation": {
+    "passed": true,
+    "report": "Art/Models/HV_ENV_002/validation.json"
+  }
+}

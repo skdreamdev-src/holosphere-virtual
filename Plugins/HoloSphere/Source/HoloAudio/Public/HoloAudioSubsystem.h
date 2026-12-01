@@ -1,0 +1,71 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "HoloUserSettings.h"
+#include "Subsystems/WorldSubsystem.h"
+
+#include "HoloAudioSubsystem.generated.h"
+
+class UAudioComponent;
+class USoundAttenuation;
+class USoundBase;
+
+/**
+ * UHoloAudioSubsystem (SYSTEM_ARCHITECTURE): plays the original HOLOSPHERE sound set (Art/Audio, imported to
+ * /Game/Audio/<Category>/<ID>). Bus is derived from the ID prefix: HV_AUD_AMB_* ambience, HV_AUD_EQ_* equipment,
+ * HV_AUD_UI_* interface, HV_AUD_MUS_* music. Volumes follow UHoloUserSettings and update live; master mute silences
+ * everything. Missing assets are skipped silently (audio is optional: every cue has a visual/text equivalent).
+ */
+UCLASS()
+class HOLOAUDIO_API UHoloAudioSubsystem : public UWorldSubsystem
+{
+	GENERATED_BODY()
+
+public:
+	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
+	virtual void Deinitialize() override;
+	virtual bool ShouldCreateSubsystem(UObject* Outer) const override;
+
+	static UHoloAudioSubsystem* Get(const UObject* WorldContextObject);
+
+	/** Plays a one-shot. With a location the sound is spatialised (laboratory equipment); otherwise 2D. */
+	void PlayCue(const FString& CueId, const FVector* Location = nullptr);
+
+	/** Starts a looping spatial ambience bed at a laboratory zone (inner radius / falloff in cm). */
+	void AddAmbienceZone(const FString& CueId, const FVector& Location, float InnerRadiusCm, float FalloffCm);
+
+	/** Starts (or switches) the optional music theme; empty id stops music. Fades are 2 s. */
+	void PlayMusic(const FString& ThemeId);
+
+	/** Ducks music by 6 dB while narration captions are shown (MUSIC_AND_VOICE: duck music under narration). */
+	void SetNarrationActive(bool bActive);
+
+	/** Re-applies bus volumes from user settings to every active sound. */
+	void ApplySettings();
+
+	/** Effective linear gain of a bus (master x bus, 0 when muted). */
+	float GetEffectiveGain(EHoloAudioBus Bus) const;
+	static EHoloAudioBus BusForCue(const FString& CueId);
+	static FString AssetPathForCue(const FString& CueId);
+
+	int32 GetNumActiveLoops() const { return Loops.Num(); }
+
+private:
+	USoundBase* LoadCue(const FString& CueId);
+	USoundAttenuation* GetAttenuation(float InnerCm, float FalloffCm);
+	UHoloUserSettings* GetSettings() const;
+
+	struct FLoop
+	{
+		TWeakObjectPtr<UAudioComponent> Component;
+		EHoloAudioBus Bus = EHoloAudioBus::Ambience;
+	};
+	TArray<FLoop> Loops;
+
+	UPROPERTY() TMap<FString, TObjectPtr<USoundBase>> Cache;
+	UPROPERTY() TArray<TObjectPtr<USoundAttenuation>> Attenuations;
+	UPROPERTY() TObjectPtr<UAudioComponent> Music;
+	FString MusicId;
+	bool bNarration = false;
+	FDelegateHandle SettingsHandle;
+};

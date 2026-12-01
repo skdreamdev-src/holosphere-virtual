@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "HV_AUD_UI_TaskComplete",
+  "name": "Task complete",
+  "category": "ui",
+  "source_url": "",
+  "creator": "HOLOSPHERE VIRTUAL project (procedural synthesis)",
+  "license_id": "Project-Original",
+  "license_url": "",
+  "attribution_text": "",
+  "date_verified_utc": "2026-12-01T00:00:00Z",
+  "looping": false,
+  "loudness_notes": "Normalised to -28.0 LUFS short-term max (BS.1770-4 / EBU Tech 3341 3 s window, cue zero-padded = reading while the cue plays once in silence). Measured from the 16-bit file: integrated -22.61 LUFS, short-term max -28.00 LUFS, momentary max -19.47 LUFS, true peak -9.37 dBTP (4x oversampled), sample peak -9.41 dBFS, DC -176.7 dBFS. TPDF-dithered.",
+  "caption_or_transcript": "[Completion chime] Task complete",
+  "local_file": "Art/Audio/UI/HV_AUD_UI_TaskComplete.wav",
+  "description": "D6-F#6-A6 arpeggio with D7 sparkle and soft D5 body.",
+  "visual_equivalent": "Task list item checked + toast",
+  "duration_s": 1.309,
+  "channels": 1,
+  "sample_rate": 48000,
+  "bit_depth": 16,
+  "seed": 3321458117,
+  "loudness_target": {
+    "measure": "short_term_max",
+    "lufs": -28.0,
+    "tolerance_lu": 0.5,
+    "true_peak_ceiling_dbtp": -3.0
+  },
+  "measurements": {
+    "duration_s": 1.309,
+    "channels": 1,
+    "sample_rate": 48000,
+    "bit_depth": 16,
+    "integrated_lufs": -22.61,
+    "short_term_max_lufs": -28.0,
+    "momentary_max_lufs": -19.47,
+    "true_peak_dbtp": -9.37,
+    "sample_peak_dbfs": -9.41,
+    "dc_offset_dbfs": -176.73,
+    "full_scale_samples": 0,
+    "hf_above_18k_db": -70.3,
+    "spectral_centroid_hz": 1580.3,
+    "tail_level_db": -49.36
+  },
+  "gates_passed": true,
+  "intended_mix": {
+    "bus": "UI",
+    "default_volume": 1.0,
+    "spatialization": "2D, non-spatialised (both modes)",
+    "attenuation_preset": null,
+    "concurrency": "max 1"
+  },
+  "wav_sha256": "061b9192d3038701fd4b9880d4211ee0b99a30e2ce419fe6137e705e44b98379",
+  "provenance": {
+    "source_type": "original",
+    "method": "Deterministic procedural synthesis (additive tones, spectrally shaped noise, synthetic decaying-noise reverb). No recorded, downloaded or third-party audio; no voice.",
+    "generator": {
+      "script": "Tools/Audio/synthesize_audio.py",
+      "script_sha256_lf": "1397030979be31d02e19fe6c7e455f0fafc550fc207e43fe3f720dee5582a895",
+      "generator_version": "1.0.0",
+      "python": "3.12.10",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1"
+    }
+  }
+}

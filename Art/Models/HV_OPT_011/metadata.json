@@ -1,0 +1,331 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "HV_OPT_011",
+  "asset_name": "Observation Screen Target",
+  "asset_type": "3d_model",
+  "source_type": "original",
+  "source_url": "",
+  "creator": "HOLOSPHERE VIRTUAL project (procedural Blender script)",
+  "license_id": "Project-Original",
+  "license_url": "",
+  "attribution_required": false,
+  "attribution_text": "",
+  "commercial_use_allowed": true,
+  "modifications": "None. Generated entirely by the generator script below; no external geometry, textures or fonts.",
+  "date_verified_utc": "2026-12-01T10:29:19Z",
+  "date_acquired_utc": "2026-12-01T10:28:50Z",
+  "local_source_file": "Art/Models/HV_OPT_011/HV_OPT_011.blend",
+  "ue_asset_path": "/Game/OpticalComponents/Sensors/SM_HV_Screen_ObservationTarget_01",
+  "verification_notes": "Validation PASSED (21/21 gates; see validation.json). Original HOLOSPHERE design; no brand marks or text logos; markings are procedural geometry. UE import test pending (Blender re-import verified).",
+  "description": "Observation plane: 120 x 100 mm diffuse ceramic target (render-target face, UV0 0-1) in a graphite frame with engraved 5 mm ruler ticks and centre-line index triangles, cyan status strip, on the family base.",
+  "category": "bench_instrument",
+  "interactive": true,
+  "dimensions_m": {
+    "x": 0.08,
+    "y": 0.136,
+    "z": 0.183
+  },
+  "bounds_m": {
+    "min": [
+      -0.04,
+      -0.068,
+      0.0
+    ],
+    "max": [
+      0.04,
+      0.068,
+      0.183
+    ]
+  },
+  "optical_axis": "+X (beam travels +X), +Z up",
+  "optical_axis_height_m": 0.125,
+  "optical_notes": {
+    "component_types": [
+      "observation plane (catalog type pending, see audit section 6.2)"
+    ],
+    "target_size_m": [
+      0.12,
+      0.1
+    ],
+    "target_material": "M_HV_ObservationScreen (UV0 spans 0-1; u = viewer's right (-Y), v = +Z)",
+    "scientific_note": "Displayed intensity must come from the solver output with its own scale/legend; the frame ticks (5 mm) are geometric references only."
+  },
+  "parts": {
+    "SM_HV_Screen_ObservationTarget_01": {
+      "ue_asset_path": "/Game/OpticalComponents/Sensors/SM_HV_Screen_ObservationTarget_01",
+      "pivot_assembly_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pivot": "Bottom-centre of the carriage base. Target face centre at (0, 0, 0.125) m, facing -X.",
+      "bounds_assembly_m": {
+        "min": [
+          -0.04,
+          -0.068,
+          0.0
+        ],
+        "max": [
+          0.04,
+          0.068,
+          0.183
+        ]
+      },
+      "dimensions_m": {
+        "x": 0.08,
+        "y": 0.136,
+        "z": 0.183
+      },
+      "triangles": {
+        "LOD0": 3876,
+        "LOD1": 828,
+        "LOD2": 168,
+        "budget_LOD0": 20000
+      },
+      "material_slots": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_MarkingWhite",
+        "M_HV_InstrumentGray",
+        "M_HV_OpticalBlack",
+        "M_HV_EmissiveCyan",
+        "M_HV_CoolWhiteCeramic",
+        "M_HV_ObservationScreen"
+      ],
+      "collision_hulls": 3,
+      "sockets": {
+        "SOCKET_ScreenCenter": {
+          "location_rel_pivot_m": [
+            0.0,
+            0.0,
+            0.125
+          ],
+          "rotation_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ]
+        }
+      },
+      "files": {
+        "LOD0": "SM_HV_Screen_ObservationTarget_01.fbx",
+        "LOD1": "SM_HV_Screen_ObservationTarget_01_LOD1.fbx",
+        "LOD2": "SM_HV_Screen_ObservationTarget_01_LOD2.fbx"
+      },
+      "screen_uv_groups": [
+        {
+          "material": "M_HV_ObservationScreen",
+          "faces": 1,
+          "size_m": [
+            0.12,
+            0.1
+          ]
+        }
+      ]
+    }
+  },
+  "triangles": {
+    "SM_HV_Screen_ObservationTarget_01": {
+      "LOD0": 3876,
+      "LOD1": 828,
+      "LOD2": 168,
+      "budget_LOD0": 20000
+    }
+  },
+  "material_slots": [
+    "M_HV_CoolWhiteCeramic",
+    "M_HV_EmissiveCyan",
+    "M_HV_GraphiteAnodized",
+    "M_HV_InstrumentGray",
+    "M_HV_MarkingWhite",
+    "M_HV_ObservationScreen",
+    "M_HV_OpticalBlack"
+  ],
+  "material_definitions": {
+    "M_HV_CoolWhiteCeramic": {
+      "color": "#EAF2F5",
+      "metallic": 0.0,
+      "roughness": 0.32,
+      "coat": 0.3,
+      "coat_roughness": 0.12,
+      "note": "Technical ceramic / coated composite (palette cool white)."
+    },
+    "M_HV_EmissiveCyan": {
+      "color": "#48D8E8",
+      "emission": "#48D8E8",
+      "strength": 6.0,
+      "roughness": 0.35,
+      "note": "Cyan status light (ready/normal)."
+    },
+    "M_HV_GraphiteAnodized": {
+      "color": "#1E262F",
+      "metallic": 1.0,
+      "roughness": 0.36,
+      "note": "Dark anodised aluminium. Palette token graphite #111820; PBR base lifted to #1E262F so specular reflectance (~2%) stays plausible for anodised metal."
+    },
+    "M_HV_InstrumentGray": {
+      "color": "#66727D",
+      "metallic": 1.0,
+      "roughness": 0.42,
+      "note": "Bead-blasted anodised aluminium (palette instrument gray)."
+    },
+    "M_HV_MarkingWhite": {
+      "color": "#EAF2F5",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "note": "Paint fill of engraved marks on dark parts."
+    },
+    "M_HV_ObservationScreen": {
+      "color": "#F2F6F8",
+      "metallic": 0.0,
+      "roughness": 0.9,
+      "note": "Diffuse observation surface. UV0 spans 0-1 for the simulated intensity texture."
+    },
+    "M_HV_OpticalBlack": {
+      "color": "#050608",
+      "metallic": 0.0,
+      "roughness": 0.95,
+      "note": "Light-absorbing interior finish."
+    }
+  },
+  "collision_hull_count": 3,
+  "pivot_description": {
+    "SM_HV_Screen_ObservationTarget_01": "Bottom-centre of the carriage base. Target face centre at (0, 0, 0.125) m, facing -X."
+  },
+  "lod_strategy": "Authored LODs (ADR-002, no Nanite dependence): LOD1/LOD2 rebuilt by the generator with fewer segments, fewer bevels and no fine details; separate FBX files.",
+  "units_and_axes": "Blender metres, scale 1.0, +Z up, +X forward. FBX stores centimetres (1 m = 100 UE units). UE mapping: (X, -Y, Z) * 100.",
+  "simplifications": [
+    "Single static mesh."
+  ],
+  "files": [
+    {
+      "path": "Art/Models/HV_OPT_011/HV_OPT_011.blend",
+      "bytes": 179259,
+      "sha256": "4420ae6447633db323020044554508d6c83508481a4429b1570715a46347e82f"
+    },
+    {
+      "path": "Art/Models/HV_OPT_011/HV_OPT_011.glb",
+      "bytes": 178992,
+      "sha256": "2b1e4a66165f2ccc73ba5232e645979a22ac33c9d74323042e3d0e41836eb7d0"
+    },
+    {
+      "path": "Art/Models/HV_OPT_011/previews/HV_OPT_011_front.png",
+      "bytes": 258492,
+      "sha256": "9319e35b56ce24dc7b75c19c389b46e70c9679836674bf8a8860517369bdea0d"
+    },
+    {
+      "path": "Art/Models/HV_OPT_011/previews/HV_OPT_011_sheet.png",
+      "bytes": 251299,
+      "sha256": "040b224aedba10608f7df1ec3f361f778752ce603f837df988be307e66ebf2c3"
+    },
+    {
+      "path": "Art/Models/HV_OPT_011/previews/HV_OPT_011_side.png",
+      "bytes": 294075,
+      "sha256": "7dd93c0d5b59b7b3ec83dc7add2bb30e6a5bd0878346d518dc49b5ebeeb8ac5c"
+    },
+    {
+      "path": "Art/Models/HV_OPT_011/previews/HV_OPT_011_three_quarter.png",
+      "bytes": 306354,
+      "sha256": "a824b23f175d376d75ca7a5436aa911733f5ba5aa323772eba5a6820a9923009"
+    },
+    {
+      "path": "Art/Models/HV_OPT_011/previews/HV_OPT_011_top.png",
+      "bytes": 279940,
+      "sha256": "eca0689c7bcf51a77137c6d9c4103c7ab306ab08fad701521aea30073498b877"
+    },
+    {
+      "path": "Art/Models/HV_OPT_011/SM_HV_Screen_ObservationTarget_01.fbx",
+      "bytes": 137324,
+      "sha256": "fb9b6365f4ebd35b09bcbbe4f4759468d15e19508f4c7fc244180baa82887618"
+    },
+    {
+      "path": "Art/Models/HV_OPT_011/SM_HV_Screen_ObservationTarget_01_LOD1.fbx",
+      "bytes": 43388,
+      "sha256": "f36d6eb90ba8acdab8b981db2c89e0d1f5bc53a2899f925ac78a9eebd610a1e4"
+    },
+    {
+      "path": "Art/Models/HV_OPT_011/SM_HV_Screen_ObservationTarget_01_LOD2.fbx",
+      "bytes": 23484,
+      "sha256": "62170a33e2a4dd3c8853ca899e7e5e8471138ed367982c70375a1db1753cde68"
+    }
+  ],
+  "previews": {
+    "front": {
+      "file": "Art/Models/HV_OPT_011/previews/HV_OPT_011_front.png",
+      "seconds": 5.4
+    },
+    "side": {
+      "file": "Art/Models/HV_OPT_011/previews/HV_OPT_011_side.png",
+      "seconds": 7.5
+    },
+    "top": {
+      "file": "Art/Models/HV_OPT_011/previews/HV_OPT_011_top.png",
+      "seconds": 7.1
+    },
+    "three_quarter": {
+      "file": "Art/Models/HV_OPT_011/previews/HV_OPT_011_three_quarter.png",
+      "seconds": 6.3
+    },
+    "sheet": {
+      "file": "Art/Models/HV_OPT_011/previews/HV_OPT_011_sheet.png"
+    }
+  },
+  "generator": {
+    "script": "Tools/Blender/assets/hv_opt_011.py",
+    "library": "Tools/Blender/hv_lib.py",
+    "library_version": "1.0.0",
+    "blender_version": "5.3.0",
+    "script_sha256": "f471bbd8ef96c93c9160d9abcf8349e1ee5e459bd61059606dd705a0c0611752",
+    "library_sha256": "9db07a09f87f0171a6080bdcef55120ce1460e49855157c0ed13a3b6ee0b0731",
+    "build_inputs_sha256": "4a8d3ad0224acef54f093b1fe4f0b3b1a4791cabef3a6d5ecd2ccdb3a818ecdd"
+  },
+  "export_settings": {
+    "fbx": {
+      "use_selection": true,
+      "use_visible": false,
+      "use_active_collection": false,
+      "object_types": [
+        "EMPTY",
+        "MESH"
+      ],
+      "global_scale": 1.0,
+      "apply_unit_scale": true,
+      "apply_scale_options": "FBX_SCALE_NONE",
+      "use_space_transform": true,
+      "bake_space_transform": true,
+      "axis_forward": "-Z",
+      "axis_up": "Y",
+      "use_mesh_modifiers": true,
+      "use_mesh_modifiers_render": true,
+      "mesh_smooth_type": "FACE",
+      "colors_type": "NONE",
+      "use_subsurf": false,
+      "use_mesh_edges": false,
+      "use_tspace": false,
+      "use_triangles": true,
+      "use_custom_props": false,
+      "add_leaf_bones": false,
+      "bake_anim": false,
+      "path_mode": "AUTO",
+      "embed_textures": false,
+      "batch_mode": "OFF",
+      "use_metadata": true
+    },
+    "gltf": {
+      "export_format": "GLB",
+      "use_selection": true,
+      "export_apply": true,
+      "export_yup": true,
+      "export_materials": "EXPORT",
+      "export_cameras": false,
+      "export_lights": false,
+      "export_extras": false,
+      "export_texcoords": true,
+      "export_normals": true,
+      "export_animations": false
+    }
+  },
+  "validation": {
+    "passed": true,
+    "report": "Art/Models/HV_OPT_011/validation.json"
+  }
+}

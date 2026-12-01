@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "HV_AUD_MUS_ResearchThemeA",
+  "name": "Research theme A - 'Coherence'",
+  "category": "music",
+  "source_url": "",
+  "creator": "HOLOSPHERE VIRTUAL project (procedural synthesis)",
+  "license_id": "Project-Original",
+  "license_url": "",
+  "attribution_text": "",
+  "date_verified_utc": "2026-12-01T00:00:00Z",
+  "looping": true,
+  "loudness_notes": "Normalised to -30.0 LUFS integrated (ITU-R BS.1770-4, gated). Measured from the 16-bit file: integrated -30.00 LUFS, short-term max -28.22 LUFS, momentary max -27.43 LUFS, true peak -18.50 dBTP (4x oversampled), sample peak -18.50 dBFS, DC -167.8 dBFS. TPDF-dithered.",
+  "caption_or_transcript": "[Calm ambient music]",
+  "local_file": "Art/Audio/Music/HV_AUD_MUS_ResearchThemeA.wav",
+  "description": "Dmaj9 - Bm11 - Gmaj7#11 - Asus4, 16 s per chord, evolving low-pass 0.5-2.4 kHz, soft swell notes.",
+  "visual_equivalent": "Music state shown in Audio Settings (Off / Low / Medium)",
+  "duration_s": 64.0,
+  "channels": 2,
+  "sample_rate": 48000,
+  "bit_depth": 16,
+  "seed": 3972786073,
+  "loudness_target": {
+    "measure": "integrated",
+    "lufs": -30.0,
+    "tolerance_lu": 0.5,
+    "true_peak_ceiling_dbtp": -3.0
+  },
+  "measurements": {
+    "duration_s": 64.0,
+    "channels": 2,
+    "sample_rate": 48000,
+    "bit_depth": 16,
+    "integrated_lufs": -30.0,
+    "short_term_max_lufs": -28.22,
+    "momentary_max_lufs": -27.43,
+    "true_peak_dbtp": -18.5,
+    "sample_peak_dbfs": -18.5,
+    "dc_offset_dbfs": -167.84,
+    "full_scale_samples": 0,
+    "hf_above_18k_db": -55.25,
+    "spectral_centroid_hz": 268.6
+  },
+  "gates_passed": true,
+  "intended_mix": {
+    "bus": "Music",
+    "default_volume": 1.0,
+    "spatialization": "2D stereo",
+    "attenuation_preset": null,
+    "concurrency": "1 theme at a time; 4 s cross-fade between themes"
+  },
+  "wav_sha256": "1b7591084a404f1ba36545451d302f707bb4fd1dd30234ec8f497613379b7db3",
+  "provenance": {
+    "source_type": "original",
+    "method": "Deterministic procedural synthesis (additive tones, spectrally shaped noise, synthetic decaying-noise reverb). No recorded, downloaded or third-party audio; no voice.",
+    "generator": {
+      "script": "Tools/Audio/synthesize_audio.py",
+      "script_sha256_lf": "1397030979be31d02e19fe6c7e455f0fafc550fc207e43fe3f720dee5582a895",
+      "generator_version": "1.0.0",
+      "python": "3.12.10",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1"
+    }
+  }
+}

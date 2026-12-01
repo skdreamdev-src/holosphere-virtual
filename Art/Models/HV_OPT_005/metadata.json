@@ -1,0 +1,364 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "HV_OPT_005",
+  "asset_name": "Beam Splitter Mount",
+  "asset_type": "3d_model",
+  "source_type": "original",
+  "source_url": "",
+  "creator": "HOLOSPHERE VIRTUAL project (procedural Blender script)",
+  "license_id": "Project-Original",
+  "license_url": "",
+  "attribution_required": false,
+  "attribution_text": "",
+  "commercial_use_allowed": true,
+  "modifications": "None. Generated entirely by the generator script below; no external geometry, textures or fonts.",
+  "date_verified_utc": "2026-12-01T10:25:27Z",
+  "date_acquired_utc": "2026-12-01T10:24:57Z",
+  "local_source_file": "Art/Models/HV_OPT_005/HV_OPT_005.blend",
+  "ue_asset_path": "/Game/OpticalComponents/BeamSplitters/SM_HV_Splitter_CubeMount_01",
+  "verification_notes": "Validation PASSED (21/21 gates; see validation.json). Original HOLOSPHERE design; no brand marks or text logos; markings are procedural geometry. UE import test pending (Blender re-import verified).",
+  "description": "25.4 mm cube beam splitter (two glass prisms with a coated hypotenuse) in an open graphite cage on the family blade upright; engraved port arrows on the top plate (input/transmit white, reflect amber), splitter-plane marks and a knurled clamp knob.",
+  "category": "bench_instrument",
+  "interactive": true,
+  "dimensions_m": {
+    "x": 0.08,
+    "y": 0.1,
+    "z": 0.1539
+  },
+  "bounds_m": {
+    "min": [
+      -0.04,
+      -0.05,
+      0.0
+    ],
+    "max": [
+      0.04,
+      0.05,
+      0.1539
+    ]
+  },
+  "optical_axis": "+X (beam travels +X), +Z up",
+  "optical_axis_height_m": 0.125,
+  "optical_notes": {
+    "component_types": [
+      "splitter.ideal"
+    ],
+    "cube_edge_m": 0.0254,
+    "coating_plane_normal": "(-1, 1, 0)/sqrt(2): +X input -> transmitted +X, reflected +Y",
+    "ports": "SOCKET_PortIn (-X face), SOCKET_PortTransmit (+X face), SOCKET_PortReflect (+Y face, yaw 90 deg)",
+    "scientific_note": "Transmission/reflection ratios are solver parameters (T + R <= 1); the coating colour is a cue only."
+  },
+  "parts": {
+    "SM_HV_Splitter_CubeMount_01": {
+      "ue_asset_path": "/Game/OpticalComponents/BeamSplitters/SM_HV_Splitter_CubeMount_01",
+      "pivot_assembly_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pivot": "Bottom-centre of the carriage base. Cube centre at (0, 0, 0.125) m.",
+      "bounds_assembly_m": {
+        "min": [
+          -0.04,
+          -0.05,
+          0.0
+        ],
+        "max": [
+          0.04,
+          0.05,
+          0.1539
+        ]
+      },
+      "dimensions_m": {
+        "x": 0.08,
+        "y": 0.1,
+        "z": 0.1539
+      },
+      "triangles": {
+        "LOD0": 2808,
+        "LOD1": 964,
+        "LOD2": 240,
+        "budget_LOD0": 20000
+      },
+      "material_slots": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_MarkingWhite",
+        "M_HV_InstrumentGray",
+        "M_HV_OpticalBlack",
+        "M_HV_EmissiveCyan",
+        "M_HV_CoatedGlass",
+        "M_HV_SplitterCoating",
+        "M_HV_MarkingAmber",
+        "M_HV_MattePolymer"
+      ],
+      "collision_hulls": 4,
+      "sockets": {
+        "SOCKET_PortIn": {
+          "location_rel_pivot_m": [
+            -0.0127,
+            0.0,
+            0.125
+          ],
+          "rotation_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ]
+        },
+        "SOCKET_PortTransmit": {
+          "location_rel_pivot_m": [
+            0.0127,
+            0.0,
+            0.125
+          ],
+          "rotation_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ]
+        },
+        "SOCKET_PortReflect": {
+          "location_rel_pivot_m": [
+            0.0,
+            0.0127,
+            0.125
+          ],
+          "rotation_deg": [
+            0.0,
+            -0.0,
+            90.0
+          ]
+        }
+      },
+      "files": {
+        "LOD0": "SM_HV_Splitter_CubeMount_01.fbx",
+        "LOD1": "SM_HV_Splitter_CubeMount_01_LOD1.fbx",
+        "LOD2": "SM_HV_Splitter_CubeMount_01_LOD2.fbx"
+      },
+      "screen_uv_groups": []
+    }
+  },
+  "triangles": {
+    "SM_HV_Splitter_CubeMount_01": {
+      "LOD0": 2808,
+      "LOD1": 964,
+      "LOD2": 240,
+      "budget_LOD0": 20000
+    }
+  },
+  "material_slots": [
+    "M_HV_CoatedGlass",
+    "M_HV_EmissiveCyan",
+    "M_HV_GraphiteAnodized",
+    "M_HV_InstrumentGray",
+    "M_HV_MarkingAmber",
+    "M_HV_MarkingWhite",
+    "M_HV_MattePolymer",
+    "M_HV_OpticalBlack",
+    "M_HV_SplitterCoating"
+  ],
+  "material_definitions": {
+    "M_HV_CoatedGlass": {
+      "color": "#F4FAFC",
+      "metallic": 0.0,
+      "roughness": 0.02,
+      "ior": 1.517,
+      "transmission": 1.0,
+      "note": "Optical glass, n_d=1.517, AR-coated. Preview only; author the UE material."
+    },
+    "M_HV_EmissiveCyan": {
+      "color": "#48D8E8",
+      "emission": "#48D8E8",
+      "strength": 6.0,
+      "roughness": 0.35,
+      "note": "Cyan status light (ready/normal)."
+    },
+    "M_HV_GraphiteAnodized": {
+      "color": "#1E262F",
+      "metallic": 1.0,
+      "roughness": 0.36,
+      "note": "Dark anodised aluminium. Palette token graphite #111820; PBR base lifted to #1E262F so specular reflectance (~2%) stays plausible for anodised metal."
+    },
+    "M_HV_InstrumentGray": {
+      "color": "#66727D",
+      "metallic": 1.0,
+      "roughness": 0.42,
+      "note": "Bead-blasted anodised aluminium (palette instrument gray)."
+    },
+    "M_HV_MarkingAmber": {
+      "color": "#FFB454",
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "note": "Amber index paint (non-emissive)."
+    },
+    "M_HV_MarkingWhite": {
+      "color": "#EAF2F5",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "note": "Paint fill of engraved marks on dark parts."
+    },
+    "M_HV_MattePolymer": {
+      "color": "#1B232C",
+      "metallic": 0.0,
+      "roughness": 0.7,
+      "note": "Matte engineering polymer."
+    },
+    "M_HV_OpticalBlack": {
+      "color": "#050608",
+      "metallic": 0.0,
+      "roughness": 0.95,
+      "note": "Light-absorbing interior finish."
+    },
+    "M_HV_SplitterCoating": {
+      "color": "#BFEFF4",
+      "metallic": 0.0,
+      "roughness": 0.04,
+      "transmission": 0.6,
+      "ior": 1.6,
+      "thin_film": 380.0,
+      "note": "Beam-splitter hypotenuse coating; thin film is a Blender preview cue."
+    }
+  },
+  "collision_hull_count": 4,
+  "pivot_description": {
+    "SM_HV_Splitter_CubeMount_01": "Bottom-centre of the carriage base. Cube centre at (0, 0, 0.125) m."
+  },
+  "lod_strategy": "Authored LODs (ADR-002, no Nanite dependence): LOD1/LOD2 rebuilt by the generator with fewer segments, fewer bevels and no fine details; separate FBX files.",
+  "units_and_axes": "Blender metres, scale 1.0, +Z up, +X forward. FBX stores centimetres (1 m = 100 UE units). UE mapping: (X, -Y, Z) * 100.",
+  "simplifications": [
+    "Clamp knob is static.",
+    "Prism faces are uncoated in the mesh; AR behaviour is a material concern."
+  ],
+  "files": [
+    {
+      "path": "Art/Models/HV_OPT_005/HV_OPT_005.blend",
+      "bytes": 173061,
+      "sha256": "8c148d9caa04f8e330dc418079ac2d5fcdb955afeaf1f704a32d085638dc16fa"
+    },
+    {
+      "path": "Art/Models/HV_OPT_005/HV_OPT_005.glb",
+      "bytes": 130148,
+      "sha256": "4611417d7411147f938f239887a307b638fa7e0218cb247eea2268345522c396"
+    },
+    {
+      "path": "Art/Models/HV_OPT_005/previews/HV_OPT_005_front.png",
+      "bytes": 263765,
+      "sha256": "940820fb81da6be0e14595e02c7e920f393d9438df147e4949e40a79764e13f2"
+    },
+    {
+      "path": "Art/Models/HV_OPT_005/previews/HV_OPT_005_sheet.png",
+      "bytes": 243542,
+      "sha256": "eea7e9e7f390cd74a57fe57f3b3a602d376b632b5c5f97ea2c809fcaaa4d9fe1"
+    },
+    {
+      "path": "Art/Models/HV_OPT_005/previews/HV_OPT_005_side.png",
+      "bytes": 269760,
+      "sha256": "496cfd61787625b5318a524c09162d34c944d1929d35e97e5adb0ff8e4fafc0d"
+    },
+    {
+      "path": "Art/Models/HV_OPT_005/previews/HV_OPT_005_three_quarter.png",
+      "bytes": 286766,
+      "sha256": "628fcff97e1d723ea030bd19e8078ccdb7b7473ae726cb48d7528528c0105784"
+    },
+    {
+      "path": "Art/Models/HV_OPT_005/previews/HV_OPT_005_top.png",
+      "bytes": 299388,
+      "sha256": "68a411b9afd2ff337eab52d12f0bdd531c5b4bd1d3293d60f577c28018b0c6f2"
+    },
+    {
+      "path": "Art/Models/HV_OPT_005/SM_HV_Splitter_CubeMount_01.fbx",
+      "bytes": 123068,
+      "sha256": "3d7958e840948859791a37a7b01b977ece2f37a8c1c4974bed07006649338dde"
+    },
+    {
+      "path": "Art/Models/HV_OPT_005/SM_HV_Splitter_CubeMount_01_LOD1.fbx",
+      "bytes": 49788,
+      "sha256": "b21efea855144a571a6fbd2f9aad2cbeac692b41df804faa5fb46fe49bb67559"
+    },
+    {
+      "path": "Art/Models/HV_OPT_005/SM_HV_Splitter_CubeMount_01_LOD2.fbx",
+      "bytes": 27468,
+      "sha256": "e1c51e2bd617378a99cc1cd5b2e154dfa87984344fd84501499ff291f526ba32"
+    }
+  ],
+  "previews": {
+    "front": {
+      "file": "Art/Models/HV_OPT_005/previews/HV_OPT_005_front.png",
+      "seconds": 5.9
+    },
+    "side": {
+      "file": "Art/Models/HV_OPT_005/previews/HV_OPT_005_side.png",
+      "seconds": 5.9
+    },
+    "top": {
+      "file": "Art/Models/HV_OPT_005/previews/HV_OPT_005_top.png",
+      "seconds": 9.5
+    },
+    "three_quarter": {
+      "file": "Art/Models/HV_OPT_005/previews/HV_OPT_005_three_quarter.png",
+      "seconds": 6.3
+    },
+    "sheet": {
+      "file": "Art/Models/HV_OPT_005/previews/HV_OPT_005_sheet.png"
+    }
+  },
+  "generator": {
+    "script": "Tools/Blender/assets/hv_opt_005.py",
+    "library": "Tools/Blender/hv_lib.py",
+    "library_version": "1.0.0",
+    "blender_version": "5.3.0",
+    "script_sha256": "4d716e5f888d8a48069a00036b26ef53a6d78b4b9411f45586f6d392ee01c475",
+    "library_sha256": "9db07a09f87f0171a6080bdcef55120ce1460e49855157c0ed13a3b6ee0b0731",
+    "build_inputs_sha256": "293e9d1e12a5c7f91323b688f8afa292c5adc0cf29facf43ccb3fe211ab5af97"
+  },
+  "export_settings": {
+    "fbx": {
+      "use_selection": true,
+      "use_visible": false,
+      "use_active_collection": false,
+      "object_types": [
+        "EMPTY",
+        "MESH"
+      ],
+      "global_scale": 1.0,
+      "apply_unit_scale": true,
+      "apply_scale_options": "FBX_SCALE_NONE",
+      "use_space_transform": true,
+      "bake_space_transform": true,
+      "axis_forward": "-Z",
+      "axis_up": "Y",
+      "use_mesh_modifiers": true,
+      "use_mesh_modifiers_render": true,
+      "mesh_smooth_type": "FACE",
+      "colors_type": "NONE",
+      "use_subsurf": false,
+      "use_mesh_edges": false,
+      "use_tspace": false,
+      "use_triangles": true,
+      "use_custom_props": false,
+      "add_leaf_bones": false,
+      "bake_anim": false,
+      "path_mode": "AUTO",
+      "embed_textures": false,
+      "batch_mode": "OFF",
+      "use_metadata": true
+    },
+    "gltf": {
+      "export_format": "GLB",
+      "use_selection": true,
+      "export_apply": true,
+      "export_yup": true,
+      "export_materials": "EXPORT",
+      "export_cameras": false,
+      "export_lights": false,
+      "export_extras": false,
+      "export_texcoords": true,
+      "export_normals": true,
+      "export_animations": false
+    }
+  },
+  "validation": {
+    "passed": true,
+    "report": "Art/Models/HV_OPT_005/validation.json"
+  }
+}

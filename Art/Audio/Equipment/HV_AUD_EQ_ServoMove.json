@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "HV_AUD_EQ_ServoMove",
+  "name": "Servo / mount movement",
+  "category": "equipment",
+  "source_url": "",
+  "creator": "HOLOSPHERE VIRTUAL project (procedural synthesis)",
+  "license_id": "Project-Original",
+  "license_url": "",
+  "attribution_text": "",
+  "date_verified_utc": "2026-12-01T00:00:00Z",
+  "looping": false,
+  "loudness_notes": "Normalised to -29.0 LUFS short-term max (BS.1770-4 / EBU Tech 3341 3 s window, cue zero-padded = reading while the cue plays once in silence). Measured from the 16-bit file: integrated -22.92 LUFS, short-term max -29.00 LUFS, momentary max -20.83 LUFS, true peak -10.53 dBTP (4x oversampled), sample peak -10.55 dBFS, DC -156.2 dBFS. TPDF-dithered.",
+  "caption_or_transcript": "[Servo whir] Mount moving",
+  "local_file": "Art/Audio/Equipment/HV_AUD_EQ_ServoMove.wav",
+  "description": "Accelerate-cruise-decelerate motor partials with rotation ripple, gear band noise and a soft seat.",
+  "visual_equivalent": "Mount gizmo shows motion; position read-out updates live",
+  "duration_s": 0.946,
+  "channels": 1,
+  "sample_rate": 48000,
+  "bit_depth": 16,
+  "seed": 2639105526,
+  "loudness_target": {
+    "measure": "short_term_max",
+    "lufs": -29.0,
+    "tolerance_lu": 0.5,
+    "true_peak_ceiling_dbtp": -3.0
+  },
+  "measurements": {
+    "duration_s": 0.946,
+    "channels": 1,
+    "sample_rate": 48000,
+    "bit_depth": 16,
+    "integrated_lufs": -22.92,
+    "short_term_max_lufs": -29.0,
+    "momentary_max_lufs": -20.83,
+    "true_peak_dbtp": -10.53,
+    "sample_peak_dbfs": -10.55,
+    "dc_offset_dbfs": -156.22,
+    "full_scale_samples": 0,
+    "hf_above_18k_db": -79.58,
+    "spectral_centroid_hz": 1001.1,
+    "tail_level_db": -53.85
+  },
+  "gates_passed": true,
+  "intended_mix": {
+    "bus": "Equipment",
+    "default_volume": 0.8,
+    "spatialization": "3D at station (Lab mode); 2D at -3 dB (Desktop mode)",
+    "attenuation_preset": "ATT_HV_Station",
+    "concurrency": "max 3; retrigger >= 150 ms"
+  },
+  "wav_sha256": "7f7b96a4517066968a061e3e9c283eb70c16eff77f22c6f4b56e8fb329531ea4",
+  "provenance": {
+    "source_type": "original",
+    "method": "Deterministic procedural synthesis (additive tones, spectrally shaped noise, synthetic decaying-noise reverb). No recorded, downloaded or third-party audio; no voice.",
+    "generator": {
+      "script": "Tools/Audio/synthesize_audio.py",
+      "script_sha256_lf": "1397030979be31d02e19fe6c7e455f0fafc550fc207e43fe3f720dee5582a895",
+      "generator_version": "1.0.0",
+      "python": "3.12.10",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1"
+    }
+  }
+}

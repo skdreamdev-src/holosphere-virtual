@@ -1,0 +1,427 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "HV_OPT_001",
+  "asset_name": "Optical Bench Rail System",
+  "asset_type": "3d_model",
+  "source_type": "original",
+  "source_url": "",
+  "creator": "HOLOSPHERE VIRTUAL project (procedural Blender script)",
+  "license_id": "Project-Original",
+  "license_url": "",
+  "attribution_required": false,
+  "attribution_text": "",
+  "commercial_use_allowed": true,
+  "modifications": "None. Generated entirely by the generator script below; no external geometry, textures or fonts.",
+  "date_verified_utc": "2026-12-01T10:21:46Z",
+  "date_acquired_utc": "2026-12-01T10:21:15Z",
+  "local_source_file": "Art/Models/HV_OPT_001/HV_OPT_001.blend",
+  "ue_asset_path": "/Game/Environments/OpticalWorkbench/SM_HV_Bench_Rail1200_01",
+  "verification_notes": "Validation PASSED (21/21 gates; see validation.json). Original HOLOSPHERE design; no brand marks or text logos; markings are procedural geometry. UE import test pending (Blender re-import verified).",
+  "description": "1.2 m optical bench rail segment with ceramic end caps and an engraved 5 mm scale (cm numerals) on the operator-side flange, plus a sliding carriage whose top face is the shared instrument interface (two locating pins matching the base slots, amber scale pointer, clamp knob, cyan status strip).",
+  "category": "bench_rail",
+  "interactive": true,
+  "dimensions_m": {
+    "x": 1.216,
+    "y": 0.1274,
+    "z": 0.065
+  },
+  "bounds_m": {
+    "min": [
+      -0.608,
+      -0.0724,
+      0.0
+    ],
+    "max": [
+      0.608,
+      0.055,
+      0.065
+    ]
+  },
+  "optical_axis": null,
+  "optical_axis_height_m": null,
+  "optical_notes": {
+    "beam_height_above_rail_mounting_face_m": 0.186,
+    "carriage_top_above_rail_top_m": 0.016,
+    "instrument_interface": "Carriage SOCKET_Instrument = instrument base pivot. Locating pins at y = +/-0.032 m.",
+    "scale": "Scale zero at rail x = -0.590 m; reading (m) = carriage x + 0.590. 5 mm ticks, numerals in cm every 100 mm.",
+    "rail_axis": "+X (beam direction along the rail)"
+  },
+  "parts": {
+    "SM_HV_Bench_Rail1200_01": {
+      "ue_asset_path": "/Game/Environments/OpticalWorkbench/SM_HV_Bench_Rail1200_01",
+      "pivot_assembly_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pivot": "Centre of the rail mounting (bottom) face. Rail runs along X from -0.6 to +0.6 m.",
+      "bounds_assembly_m": {
+        "min": [
+          -0.608,
+          -0.052,
+          0.0
+        ],
+        "max": [
+          0.608,
+          0.052,
+          0.047
+        ]
+      },
+      "dimensions_m": {
+        "x": 1.216,
+        "y": 0.104,
+        "z": 0.047
+      },
+      "triangles": {
+        "LOD0": 11458,
+        "LOD1": 668,
+        "LOD2": 68,
+        "budget_LOD0": 20000
+      },
+      "material_slots": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_MarkingWhite",
+        "M_HV_InstrumentGray",
+        "M_HV_OpticalBlack",
+        "M_HV_CoolWhiteCeramic",
+        "M_HV_MarkingDark"
+      ],
+      "collision_hulls": 5,
+      "sockets": {
+        "SOCKET_RailTopCenter": {
+          "location_rel_pivot_m": [
+            0.0,
+            0.0,
+            0.045
+          ],
+          "rotation_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ]
+        },
+        "SOCKET_CarriageScaleZero": {
+          "location_rel_pivot_m": [
+            -0.59,
+            0.0,
+            0.045
+          ],
+          "rotation_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ]
+        }
+      },
+      "files": {
+        "LOD0": "SM_HV_Bench_Rail1200_01.fbx",
+        "LOD1": "SM_HV_Bench_Rail1200_01_LOD1.fbx",
+        "LOD2": "SM_HV_Bench_Rail1200_01_LOD2.fbx"
+      },
+      "screen_uv_groups": []
+    },
+    "SM_HV_Bench_Carriage_01": {
+      "ue_asset_path": "/Game/Environments/OpticalWorkbench/SM_HV_Bench_Carriage_01",
+      "pivot_assembly_m": [
+        0.0,
+        0.0,
+        0.045
+      ],
+      "pivot": "Rail-contact datum: centre of the carriage on the rail top surface. Attach to the rail's SOCKET_RailTopCenter / SOCKET_CarriageScaleZero and slide along X.",
+      "bounds_assembly_m": {
+        "min": [
+          -0.045,
+          -0.0724,
+          0.0105
+        ],
+        "max": [
+          0.045,
+          0.055,
+          0.065
+        ]
+      },
+      "dimensions_m": {
+        "x": 0.09,
+        "y": 0.1274,
+        "z": 0.0545
+      },
+      "triangles": {
+        "LOD0": 1156,
+        "LOD1": 536,
+        "LOD2": 200,
+        "budget_LOD0": 10000
+      },
+      "material_slots": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_MarkingWhite",
+        "M_HV_EmissiveCyan",
+        "M_HV_InstrumentGray",
+        "M_HV_MarkingAmber",
+        "M_HV_MattePolymer"
+      ],
+      "collision_hulls": 4,
+      "sockets": {
+        "SOCKET_Instrument": {
+          "location_rel_pivot_m": [
+            0.0,
+            0.0,
+            0.016
+          ],
+          "rotation_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ]
+        }
+      },
+      "files": {
+        "LOD0": "SM_HV_Bench_Carriage_01.fbx",
+        "LOD1": "SM_HV_Bench_Carriage_01_LOD1.fbx",
+        "LOD2": "SM_HV_Bench_Carriage_01_LOD2.fbx"
+      },
+      "screen_uv_groups": []
+    }
+  },
+  "triangles": {
+    "SM_HV_Bench_Rail1200_01": {
+      "LOD0": 11458,
+      "LOD1": 668,
+      "LOD2": 68,
+      "budget_LOD0": 20000
+    },
+    "SM_HV_Bench_Carriage_01": {
+      "LOD0": 1156,
+      "LOD1": 536,
+      "LOD2": 200,
+      "budget_LOD0": 10000
+    }
+  },
+  "material_slots": [
+    "M_HV_CoolWhiteCeramic",
+    "M_HV_EmissiveCyan",
+    "M_HV_GraphiteAnodized",
+    "M_HV_InstrumentGray",
+    "M_HV_MarkingAmber",
+    "M_HV_MarkingDark",
+    "M_HV_MarkingWhite",
+    "M_HV_MattePolymer",
+    "M_HV_OpticalBlack"
+  ],
+  "material_definitions": {
+    "M_HV_CoolWhiteCeramic": {
+      "color": "#EAF2F5",
+      "metallic": 0.0,
+      "roughness": 0.32,
+      "coat": 0.3,
+      "coat_roughness": 0.12,
+      "note": "Technical ceramic / coated composite (palette cool white)."
+    },
+    "M_HV_EmissiveCyan": {
+      "color": "#48D8E8",
+      "emission": "#48D8E8",
+      "strength": 6.0,
+      "roughness": 0.35,
+      "note": "Cyan status light (ready/normal)."
+    },
+    "M_HV_GraphiteAnodized": {
+      "color": "#1E262F",
+      "metallic": 1.0,
+      "roughness": 0.36,
+      "note": "Dark anodised aluminium. Palette token graphite #111820; PBR base lifted to #1E262F so specular reflectance (~2%) stays plausible for anodised metal."
+    },
+    "M_HV_InstrumentGray": {
+      "color": "#66727D",
+      "metallic": 1.0,
+      "roughness": 0.42,
+      "note": "Bead-blasted anodised aluminium (palette instrument gray)."
+    },
+    "M_HV_MarkingAmber": {
+      "color": "#FFB454",
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "note": "Amber index paint (non-emissive)."
+    },
+    "M_HV_MarkingDark": {
+      "color": "#0B1724",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "note": "Paint fill of engraved marks on light parts."
+    },
+    "M_HV_MarkingWhite": {
+      "color": "#EAF2F5",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "note": "Paint fill of engraved marks on dark parts."
+    },
+    "M_HV_MattePolymer": {
+      "color": "#1B232C",
+      "metallic": 0.0,
+      "roughness": 0.7,
+      "note": "Matte engineering polymer."
+    },
+    "M_HV_OpticalBlack": {
+      "color": "#050608",
+      "metallic": 0.0,
+      "roughness": 0.95,
+      "note": "Light-absorbing interior finish."
+    }
+  },
+  "collision_hull_count": 9,
+  "pivot_description": {
+    "SM_HV_Bench_Rail1200_01": "Centre of the rail mounting (bottom) face. Rail runs along X from -0.6 to +0.6 m.",
+    "SM_HV_Bench_Carriage_01": "Rail-contact datum: centre of the carriage on the rail top surface. Attach to the rail's SOCKET_RailTopCenter / SOCKET_CarriageScaleZero and slide along X."
+  },
+  "lod_strategy": "Authored LODs (ADR-002, no Nanite dependence): LOD1/LOD2 rebuilt by the generator with fewer segments, fewer bevels and no fine details; separate FBX files.",
+  "units_and_axes": "Blender metres, scale 1.0, +Z up, +X forward. FBX stores centimetres (1 m = 100 UE units). UE mapping: (X, -Y, Z) * 100.",
+  "simplifications": [
+    "One rail length (1.2 m). Other lengths are not generated yet; the profile is parametric (L).",
+    "Carriage clamp is static geometry (no lock state)."
+  ],
+  "files": [
+    {
+      "path": "Art/Models/HV_OPT_001/HV_OPT_001.blend",
+      "bytes": 346972,
+      "sha256": "f50faaae28e362656e96b67238267ff05c98eaca2037cd2fcf0c7d0459414fc6"
+    },
+    {
+      "path": "Art/Models/HV_OPT_001/HV_OPT_001.glb",
+      "bytes": 607292,
+      "sha256": "d5b8dd52bc48ee2c01b459c722c7f0c3f79d2e97cf51064b122562fcf8b89208"
+    },
+    {
+      "path": "Art/Models/HV_OPT_001/previews/HV_OPT_001_front.png",
+      "bytes": 259599,
+      "sha256": "fc834438648ecefc4f49c54fbf11bccc3cc26b2e70083a0433ae4093a1e8f550"
+    },
+    {
+      "path": "Art/Models/HV_OPT_001/previews/HV_OPT_001_sheet.png",
+      "bytes": 220733,
+      "sha256": "d394d08d7c2a61b2a0afc763e0f31bad197d9e891545806bec03b587ef0ba111"
+    },
+    {
+      "path": "Art/Models/HV_OPT_001/previews/HV_OPT_001_side.png",
+      "bytes": 291506,
+      "sha256": "ecb0762c69dec37f7b52ee04cdfa59d9dd72c8186ea054b697fb6d87ef32b23a"
+    },
+    {
+      "path": "Art/Models/HV_OPT_001/previews/HV_OPT_001_three_quarter.png",
+      "bytes": 281220,
+      "sha256": "7a1a5d5633a8f716d0f0e7b412359722f5629f6936cc856977ca674962b17384"
+    },
+    {
+      "path": "Art/Models/HV_OPT_001/previews/HV_OPT_001_top.png",
+      "bytes": 272087,
+      "sha256": "ef58a562fa1b5cd79c0a87de59c10b527fd4d04a6d0544d3fc2a5a6d3851df52"
+    },
+    {
+      "path": "Art/Models/HV_OPT_001/SM_HV_Bench_Carriage_01.fbx",
+      "bytes": 66732,
+      "sha256": "522a66c2a4685df38579b7458a184e7622c3bf5569aaf26050ef7dfffa2ec310"
+    },
+    {
+      "path": "Art/Models/HV_OPT_001/SM_HV_Bench_Carriage_01_LOD1.fbx",
+      "bytes": 36092,
+      "sha256": "7d0df8c32e828eac1672fc8c40b1efd5d0d0aecae35a293439f2d23395798b24"
+    },
+    {
+      "path": "Art/Models/HV_OPT_001/SM_HV_Bench_Carriage_01_LOD2.fbx",
+      "bytes": 25340,
+      "sha256": "073c8c6a392956ec177a2ede0cd49733ce19511d426564f8102caa31857ea4b0"
+    },
+    {
+      "path": "Art/Models/HV_OPT_001/SM_HV_Bench_Rail1200_01.fbx",
+      "bytes": 323580,
+      "sha256": "c33a23a6c2b3db70cc3e4a0c364761d7cd68d812506fd34f79cf6fff4d3a576e"
+    },
+    {
+      "path": "Art/Models/HV_OPT_001/SM_HV_Bench_Rail1200_01_LOD1.fbx",
+      "bytes": 37116,
+      "sha256": "dab9ee7e7c2488ad162fbe8744b8d17dc4a7ecceb1d0b392a1b598358bd1a72d"
+    },
+    {
+      "path": "Art/Models/HV_OPT_001/SM_HV_Bench_Rail1200_01_LOD2.fbx",
+      "bytes": 17852,
+      "sha256": "c8c305628fe71713c968c696358957b8a576f343d199e2b2a94ac4974963f957"
+    }
+  ],
+  "previews": {
+    "front": {
+      "file": "Art/Models/HV_OPT_001/previews/HV_OPT_001_front.png",
+      "seconds": 6.5
+    },
+    "side": {
+      "file": "Art/Models/HV_OPT_001/previews/HV_OPT_001_side.png",
+      "seconds": 9.3
+    },
+    "top": {
+      "file": "Art/Models/HV_OPT_001/previews/HV_OPT_001_top.png",
+      "seconds": 5.9
+    },
+    "three_quarter": {
+      "file": "Art/Models/HV_OPT_001/previews/HV_OPT_001_three_quarter.png",
+      "seconds": 5.5
+    },
+    "sheet": {
+      "file": "Art/Models/HV_OPT_001/previews/HV_OPT_001_sheet.png"
+    }
+  },
+  "generator": {
+    "script": "Tools/Blender/assets/hv_opt_001.py",
+    "library": "Tools/Blender/hv_lib.py",
+    "library_version": "1.0.0",
+    "blender_version": "5.3.0",
+    "script_sha256": "1b3a6a48894da420142fb4fcf414f9600c97f1de9e42a7b5e3da405c7dbb2453",
+    "library_sha256": "9db07a09f87f0171a6080bdcef55120ce1460e49855157c0ed13a3b6ee0b0731",
+    "build_inputs_sha256": "8dddcf882b4893f17834f360f8b65285ae2e54d9d04be835b66919c4afb9d641"
+  },
+  "export_settings": {
+    "fbx": {
+      "use_selection": true,
+      "use_visible": false,
+      "use_active_collection": false,
+      "object_types": [
+        "EMPTY",
+        "MESH"
+      ],
+      "global_scale": 1.0,
+      "apply_unit_scale": true,
+      "apply_scale_options": "FBX_SCALE_NONE",
+      "use_space_transform": true,
+      "bake_space_transform": true,
+      "axis_forward": "-Z",
+      "axis_up": "Y",
+      "use_mesh_modifiers": true,
+      "use_mesh_modifiers_render": true,
+      "mesh_smooth_type": "FACE",
+      "colors_type": "NONE",
+      "use_subsurf": false,
+      "use_mesh_edges": false,
+      "use_tspace": false,
+      "use_triangles": true,
+      "use_custom_props": false,
+      "add_leaf_bones": false,
+      "bake_anim": false,
+      "path_mode": "AUTO",
+      "embed_textures": false,
+      "batch_mode": "OFF",
+      "use_metadata": true
+    },
+    "gltf": {
+      "export_format": "GLB",
+      "use_selection": true,
+      "export_apply": true,
+      "export_yup": true,
+      "export_materials": "EXPORT",
+      "export_cameras": false,
+      "export_lights": false,
+      "export_extras": false,
+      "export_texcoords": true,
+      "export_normals": true,
+      "export_animations": false
+    }
+  },
+  "validation": {
+    "passed": true,
+    "report": "Art/Models/HV_OPT_001/validation.json"
+  }
+}

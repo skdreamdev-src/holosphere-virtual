@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "HV_AUD_AMB_RoomTone",
+  "name": "Laboratory room tone",
+  "category": "ambience",
+  "source_url": "",
+  "creator": "HOLOSPHERE VIRTUAL project (procedural synthesis)",
+  "license_id": "Project-Original",
+  "license_url": "",
+  "attribution_text": "",
+  "date_verified_utc": "2026-12-01T00:00:00Z",
+  "looping": true,
+  "loudness_notes": "Normalised to -34.0 LUFS integrated (ITU-R BS.1770-4, gated). Measured from the 16-bit file: integrated -34.00 LUFS, short-term max -33.37 LUFS, momentary max -33.12 LUFS, true peak -20.31 dBTP (4x oversampled), sample peak -20.31 dBFS, DC -185.5 dBFS. TPDF-dithered.",
+  "caption_or_transcript": "[Quiet laboratory room tone]",
+  "local_file": "Art/Audio/Ambience/HV_AUD_AMB_RoomTone.wav",
+  "description": "Soft pink-ish room noise with gentle low-mid room resonances and slow breathing.",
+  "visual_equivalent": "None needed (non-informational atmosphere)",
+  "duration_s": 30.0,
+  "channels": 1,
+  "sample_rate": 48000,
+  "bit_depth": 16,
+  "seed": 3011771777,
+  "loudness_target": {
+    "measure": "integrated",
+    "lufs": -34.0,
+    "tolerance_lu": 0.5,
+    "true_peak_ceiling_dbtp": -3.0
+  },
+  "measurements": {
+    "duration_s": 30.0,
+    "channels": 1,
+    "sample_rate": 48000,
+    "bit_depth": 16,
+    "integrated_lufs": -34.0,
+    "short_term_max_lufs": -33.37,
+    "momentary_max_lufs": -33.12,
+    "true_peak_dbtp": -20.31,
+    "sample_peak_dbfs": -20.31,
+    "dc_offset_dbfs": -185.52,
+    "full_scale_samples": 0,
+    "hf_above_18k_db": -48.68,
+    "spectral_centroid_hz": 944.6,
+    "mains_drone_prominence_db": 0.6
+  },
+  "gates_passed": true,
+  "intended_mix": {
+    "bus": "Ambience",
+    "default_volume": 1.0,
+    "spatialization": "2D global bed (Lab mode only)",
+    "attenuation_preset": null,
+    "concurrency": "1 instance"
+  },
+  "wav_sha256": "42dfd4b0f1cf550e88478914f36b299c66b406a950aac7b6dfa06431ae21e1d4",
+  "provenance": {
+    "source_type": "original",
+    "method": "Deterministic procedural synthesis (additive tones, spectrally shaped noise, synthetic decaying-noise reverb). No recorded, downloaded or third-party audio; no voice.",
+    "generator": {
+      "script": "Tools/Audio/synthesize_audio.py",
+      "script_sha256_lf": "1397030979be31d02e19fe6c7e455f0fafc550fc207e43fe3f720dee5582a895",
+      "generator_version": "1.0.0",
+      "python": "3.12.10",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1"
+    }
+  }
+}

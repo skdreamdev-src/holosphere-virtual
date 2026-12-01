@@ -1,0 +1,340 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "HV_OPT_008",
+  "asset_name": "Scientific Sensor Module",
+  "asset_type": "3d_model",
+  "source_type": "original",
+  "source_url": "",
+  "creator": "HOLOSPHERE VIRTUAL project (procedural Blender script)",
+  "license_id": "Project-Original",
+  "license_url": "",
+  "attribution_required": false,
+  "attribution_text": "",
+  "commercial_use_allowed": true,
+  "modifications": "None. Generated entirely by the generator script below; no external geometry, textures or fonts.",
+  "date_verified_utc": "2026-12-01T10:26:41Z",
+  "date_acquired_utc": "2026-12-01T10:26:06Z",
+  "local_source_file": "Art/Models/HV_OPT_008/HV_OPT_008.blend",
+  "ue_asset_path": "/Game/OpticalComponents/Sensors/SM_HV_Sensor_Module_01",
+  "verification_notes": "Validation PASSED (21/21 gates; see validation.json). Original HOLOSPHERE design; no brand marks or text logos; markings are procedural geometry. UE import test pending (Blender re-import verified).",
+  "description": "Virtual detector: rounded graphite body on the family base and blade, square light hood, ceramic package with a 12.8 x 9.6 mm active area (render-target face), rear heat-sink fins, side data-indicator panel (five cyan level bars, amber acquire dot) and cyan status strip.",
+  "category": "bench_instrument",
+  "interactive": true,
+  "dimensions_m": {
+    "x": 0.106,
+    "y": 0.1,
+    "z": 0.155
+  },
+  "bounds_m": {
+    "min": [
+      -0.04,
+      -0.05,
+      0.0
+    ],
+    "max": [
+      0.066,
+      0.05,
+      0.155
+    ]
+  },
+  "optical_axis": "+X (beam travels +X), +Z up",
+  "optical_axis_height_m": 0.125,
+  "optical_notes": {
+    "component_types": [
+      "sensor.intensity"
+    ],
+    "active_area_m": [
+      0.0128,
+      0.0096
+    ],
+    "active_area_material": "M_HV_SensorDie (UV0 spans 0-1; u = viewer's right (-Y), v = +Z)",
+    "scientific_note": "Pixel count and pitch are solver parameters (sensor.intensity); the die size is illustrative. The level bars are UI cues, not calibrated readouts."
+  },
+  "parts": {
+    "SM_HV_Sensor_Module_01": {
+      "ue_asset_path": "/Game/OpticalComponents/Sensors/SM_HV_Sensor_Module_01",
+      "pivot_assembly_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pivot": "Bottom-centre of the carriage base. Sensor plane centre at (-0.0118, 0, 0.125) m, facing -X.",
+      "bounds_assembly_m": {
+        "min": [
+          -0.04,
+          -0.05,
+          0.0
+        ],
+        "max": [
+          0.066,
+          0.05,
+          0.155
+        ]
+      },
+      "dimensions_m": {
+        "x": 0.106,
+        "y": 0.1,
+        "z": 0.155
+      },
+      "triangles": {
+        "LOD0": 3084,
+        "LOD1": 1272,
+        "LOD2": 316,
+        "budget_LOD0": 20000
+      },
+      "material_slots": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_MarkingWhite",
+        "M_HV_InstrumentGray",
+        "M_HV_OpticalBlack",
+        "M_HV_EmissiveCyan",
+        "M_HV_EmissiveAmber",
+        "M_HV_CoolWhiteCeramic",
+        "M_HV_SensorDie"
+      ],
+      "collision_hulls": 3,
+      "sockets": {
+        "SOCKET_SensorPlane": {
+          "location_rel_pivot_m": [
+            -0.0118,
+            0.0,
+            0.125
+          ],
+          "rotation_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ]
+        }
+      },
+      "files": {
+        "LOD0": "SM_HV_Sensor_Module_01.fbx",
+        "LOD1": "SM_HV_Sensor_Module_01_LOD1.fbx",
+        "LOD2": "SM_HV_Sensor_Module_01_LOD2.fbx"
+      },
+      "screen_uv_groups": [
+        {
+          "material": "M_HV_SensorDie",
+          "faces": 1,
+          "size_m": [
+            0.0128,
+            0.0096
+          ]
+        }
+      ]
+    }
+  },
+  "triangles": {
+    "SM_HV_Sensor_Module_01": {
+      "LOD0": 3084,
+      "LOD1": 1272,
+      "LOD2": 316,
+      "budget_LOD0": 20000
+    }
+  },
+  "material_slots": [
+    "M_HV_CoolWhiteCeramic",
+    "M_HV_EmissiveAmber",
+    "M_HV_EmissiveCyan",
+    "M_HV_GraphiteAnodized",
+    "M_HV_InstrumentGray",
+    "M_HV_MarkingWhite",
+    "M_HV_OpticalBlack",
+    "M_HV_SensorDie"
+  ],
+  "material_definitions": {
+    "M_HV_CoolWhiteCeramic": {
+      "color": "#EAF2F5",
+      "metallic": 0.0,
+      "roughness": 0.32,
+      "coat": 0.3,
+      "coat_roughness": 0.12,
+      "note": "Technical ceramic / coated composite (palette cool white)."
+    },
+    "M_HV_EmissiveAmber": {
+      "color": "#FFB454",
+      "emission": "#FFB454",
+      "strength": 6.0,
+      "roughness": 0.35,
+      "note": "Amber status light (attention / emission active)."
+    },
+    "M_HV_EmissiveCyan": {
+      "color": "#48D8E8",
+      "emission": "#48D8E8",
+      "strength": 6.0,
+      "roughness": 0.35,
+      "note": "Cyan status light (ready/normal)."
+    },
+    "M_HV_GraphiteAnodized": {
+      "color": "#1E262F",
+      "metallic": 1.0,
+      "roughness": 0.36,
+      "note": "Dark anodised aluminium. Palette token graphite #111820; PBR base lifted to #1E262F so specular reflectance (~2%) stays plausible for anodised metal."
+    },
+    "M_HV_InstrumentGray": {
+      "color": "#66727D",
+      "metallic": 1.0,
+      "roughness": 0.42,
+      "note": "Bead-blasted anodised aluminium (palette instrument gray)."
+    },
+    "M_HV_MarkingWhite": {
+      "color": "#EAF2F5",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "note": "Paint fill of engraved marks on dark parts."
+    },
+    "M_HV_OpticalBlack": {
+      "color": "#050608",
+      "metallic": 0.0,
+      "roughness": 0.95,
+      "note": "Light-absorbing interior finish."
+    },
+    "M_HV_SensorDie": {
+      "color": "#1A2238",
+      "metallic": 0.6,
+      "roughness": 0.18,
+      "note": "Sensor active area. UV0 spans 0-1 so UE can display captured data."
+    }
+  },
+  "collision_hull_count": 3,
+  "pivot_description": {
+    "SM_HV_Sensor_Module_01": "Bottom-centre of the carriage base. Sensor plane centre at (-0.0118, 0, 0.125) m, facing -X."
+  },
+  "lod_strategy": "Authored LODs (ADR-002, no Nanite dependence): LOD1/LOD2 rebuilt by the generator with fewer segments, fewer bevels and no fine details; separate FBX files.",
+  "units_and_axes": "Blender metres, scale 1.0, +Z up, +X forward. FBX stores centimetres (1 m = 100 UE units). UE mapping: (X, -Y, Z) * 100.",
+  "simplifications": [
+    "Indicator bars are static emissive geometry; UE should drive levels/colours from data."
+  ],
+  "files": [
+    {
+      "path": "Art/Models/HV_OPT_008/HV_OPT_008.blend",
+      "bytes": 179650,
+      "sha256": "83dad72d80ffbdb47814896cb8a8c45180c04ec56f61a89325266179204cf2cd"
+    },
+    {
+      "path": "Art/Models/HV_OPT_008/HV_OPT_008.glb",
+      "bytes": 129832,
+      "sha256": "29eef4a70d410d012a7fe10e417f3643f6fd4138726d36864a81913c6bd7bd01"
+    },
+    {
+      "path": "Art/Models/HV_OPT_008/previews/HV_OPT_008_front.png",
+      "bytes": 275909,
+      "sha256": "f1ac4069345122a6cc18a981bad59cfeacd1eea1a40f8b9add2f2f0544484407"
+    },
+    {
+      "path": "Art/Models/HV_OPT_008/previews/HV_OPT_008_sheet.png",
+      "bytes": 271375,
+      "sha256": "e48130d96bfdba0be1e6e8c3a78e95c19ba085251aa2d4cc9e450312586f7c53"
+    },
+    {
+      "path": "Art/Models/HV_OPT_008/previews/HV_OPT_008_side.png",
+      "bytes": 275125,
+      "sha256": "3945d40c8f34da096a1fddebac135edecf26908268813ce069bca1fb25eb8392"
+    },
+    {
+      "path": "Art/Models/HV_OPT_008/previews/HV_OPT_008_three_quarter.png",
+      "bytes": 294459,
+      "sha256": "13b061a1846e6ed847e8d0adc0458f9df42489c0e41a76031a1e2a22ee2ed2bd"
+    },
+    {
+      "path": "Art/Models/HV_OPT_008/previews/HV_OPT_008_top.png",
+      "bytes": 306080,
+      "sha256": "713af86778e7abc2c6329fabf217180f9933fe97c3a03a2f182bb9368b5e56eb"
+    },
+    {
+      "path": "Art/Models/HV_OPT_008/SM_HV_Sensor_Module_01.fbx",
+      "bytes": 123788,
+      "sha256": "2006d05289a5fa8e17d0c996673c8ddb0fa42013d44a4d2dd27441c4609ce193"
+    },
+    {
+      "path": "Art/Models/HV_OPT_008/SM_HV_Sensor_Module_01_LOD1.fbx",
+      "bytes": 59820,
+      "sha256": "986f1b0b0996aeeab08af7ff3e96108da89ee049d3aad7619f179e68c054642b"
+    },
+    {
+      "path": "Art/Models/HV_OPT_008/SM_HV_Sensor_Module_01_LOD2.fbx",
+      "bytes": 29756,
+      "sha256": "fc1aec2e5d479e43191b7e359d0c1728f02c80f8229a9995704b50ae26e38e5b"
+    }
+  ],
+  "previews": {
+    "front": {
+      "file": "Art/Models/HV_OPT_008/previews/HV_OPT_008_front.png",
+      "seconds": 7.4
+    },
+    "side": {
+      "file": "Art/Models/HV_OPT_008/previews/HV_OPT_008_side.png",
+      "seconds": 7.1
+    },
+    "top": {
+      "file": "Art/Models/HV_OPT_008/previews/HV_OPT_008_top.png",
+      "seconds": 10.8
+    },
+    "three_quarter": {
+      "file": "Art/Models/HV_OPT_008/previews/HV_OPT_008_three_quarter.png",
+      "seconds": 6.3
+    },
+    "sheet": {
+      "file": "Art/Models/HV_OPT_008/previews/HV_OPT_008_sheet.png"
+    }
+  },
+  "generator": {
+    "script": "Tools/Blender/assets/hv_opt_008.py",
+    "library": "Tools/Blender/hv_lib.py",
+    "library_version": "1.0.0",
+    "blender_version": "5.3.0",
+    "script_sha256": "56455745c9971f0ce7016f89ea0def61deb735aec81def2da3339b7f4ba2b30e",
+    "library_sha256": "9db07a09f87f0171a6080bdcef55120ce1460e49855157c0ed13a3b6ee0b0731",
+    "build_inputs_sha256": "ed969769c2ff53dd8dbb33b52acc59bb33ff5b2663051dab2237e4a2c8dd7061"
+  },
+  "export_settings": {
+    "fbx": {
+      "use_selection": true,
+      "use_visible": false,
+      "use_active_collection": false,
+      "object_types": [
+        "EMPTY",
+        "MESH"
+      ],
+      "global_scale": 1.0,
+      "apply_unit_scale": true,
+      "apply_scale_options": "FBX_SCALE_NONE",
+      "use_space_transform": true,
+      "bake_space_transform": true,
+      "axis_forward": "-Z",
+      "axis_up": "Y",
+      "use_mesh_modifiers": true,
+      "use_mesh_modifiers_render": true,
+      "mesh_smooth_type": "FACE",
+      "colors_type": "NONE",
+      "use_subsurf": false,
+      "use_mesh_edges": false,
+      "use_tspace": false,
+      "use_triangles": true,
+      "use_custom_props": false,
+      "add_leaf_bones": false,
+      "bake_anim": false,
+      "path_mode": "AUTO",
+      "embed_textures": false,
+      "batch_mode": "OFF",
+      "use_metadata": true
+    },
+    "gltf": {
+      "export_format": "GLB",
+      "use_selection": true,
+      "export_apply": true,
+      "export_yup": true,
+      "export_materials": "EXPORT",
+      "export_cameras": false,
+      "export_lights": false,
+      "export_extras": false,
+      "export_texcoords": true,
+      "export_normals": true,
+      "export_animations": false
+    }
+  },
+  "validation": {
+    "passed": true,
+    "report": "Art/Models/HV_OPT_008/validation.json"
+  }
+}

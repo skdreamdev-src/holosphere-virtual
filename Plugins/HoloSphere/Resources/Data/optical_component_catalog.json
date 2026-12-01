@@ -1,0 +1,269 @@
+{
+  "schema_version": "1.1.0",
+  "notes": "Canonical component catalogue. Supersedes HOLOSPHERE_VIRTUAL_CLAUDE_CODE_PACKAGE/DATA/optical_component_catalog.json (see Documentation/Architecture/DATA_ERRATA.md). All parameters are SI; display_unit is a UI hint only.",
+  "components": [
+    {
+      "type_id": "source.plane_wave",
+      "name": "Coherent Plane-Wave Source",
+      "category": "Source",
+      "description": "Monochromatic, spatially coherent scalar plane wave filling the simulation grid. Idealised: infinite extent, no divergence.",
+      "solvers": ["wave", "ray"],
+      "ports": [ { "name": "beam_out", "direction": "out" } ],
+      "mesh": "/Game/OpticalComponents/Sources/SM_HV_Source_LaserEnclosure_01",
+      "parameters": {
+        "wavelength_m": { "type": "number", "unit": "m", "display_unit": "nm", "min_exclusive": 0, "max": 1e-4, "default": 5.32e-7, "description": "Vacuum wavelength" },
+        "amplitude": { "type": "number", "unit": "relative", "min": 0, "max": 1e6, "default": 1.0, "description": "Field amplitude (arbitrary units)" },
+        "tilt_y_rad": { "type": "number", "unit": "rad", "display_unit": "mrad", "min": -0.5, "max": 0.5, "default": 0.0, "description": "Tilt of the propagation direction in the horizontal plane" },
+        "tilt_z_rad": { "type": "number", "unit": "rad", "display_unit": "mrad", "min": -0.5, "max": 0.5, "default": 0.0, "description": "Tilt of the propagation direction in the vertical plane" },
+        "beam_radius_m": { "type": "number", "unit": "m", "display_unit": "mm", "min_exclusive": 0, "max": 1, "default": 0.002, "description": "Radius of the ray bundle used to represent this source in geometric optics" },
+        "ray_count": { "type": "integer", "min": 1, "max": 20000, "default": 61, "description": "Rays used for the geometric-optics representation" }
+      },
+      "assumptions": ["Scalar field", "Monochromatic and fully coherent", "Uniform amplitude across the grid"]
+    },
+    {
+      "type_id": "source.gaussian",
+      "name": "Gaussian Beam Source",
+      "category": "Source",
+      "description": "Fundamental (TEM00) Gaussian beam described by its waist radius and the distance from the waist to the source plane.",
+      "solvers": ["wave", "ray"],
+      "ports": [ { "name": "beam_out", "direction": "out" } ],
+      "mesh": "/Game/OpticalComponents/Sources/SM_HV_Source_LaserEnclosure_01",
+      "parameters": {
+        "wavelength_m": { "type": "number", "unit": "m", "display_unit": "nm", "min_exclusive": 0, "max": 1e-4, "default": 6.33e-7, "description": "Vacuum wavelength" },
+        "waist_radius_m": { "type": "number", "unit": "m", "display_unit": "mm", "min_exclusive": 0, "max": 1, "default": 5e-4, "description": "1/e^2 intensity radius at the waist" },
+        "waist_distance_m": { "type": "number", "unit": "m", "display_unit": "mm", "min": -100, "max": 100, "default": 0.0, "description": "Signed distance from the waist to the source plane (positive: source plane after the waist)" },
+        "amplitude": { "type": "number", "unit": "relative", "min": 0, "max": 1e6, "default": 1.0, "description": "Peak field amplitude at the waist (arbitrary units)" },
+        "ray_count": { "type": "integer", "min": 1, "max": 20000, "default": 61, "description": "Rays used for the geometric-optics representation (bundle radius = waist radius)" }
+      },
+      "assumptions": ["Paraxial Gaussian beam", "Scalar field", "Monochromatic"]
+    },
+    {
+      "type_id": "source.point",
+      "name": "Point Source (idealised)",
+      "category": "Source",
+      "description": "Idealised monochromatic point emitter producing a spherical wave (wave solver) or a cone of rays (ray solver).",
+      "solvers": ["wave", "ray"],
+      "ports": [ { "name": "beam_out", "direction": "out" } ],
+      "mesh": "/Game/OpticalComponents/Sources/SM_HV_Source_LaserEnclosure_01",
+      "parameters": {
+        "wavelength_m": { "type": "number", "unit": "m", "display_unit": "nm", "min_exclusive": 0, "max": 1e-4, "default": 5.32e-7, "description": "Vacuum wavelength" },
+        "amplitude": { "type": "number", "unit": "relative", "min": 0, "max": 1e6, "default": 1.0, "description": "Amplitude at 1 m (arbitrary units)" },
+        "half_angle_rad": { "type": "number", "unit": "rad", "display_unit": "deg", "min_exclusive": 0, "max": 1.5, "default": 0.05, "description": "Half-angle of the emitted ray cone (ray solver)" },
+        "ray_count": { "type": "integer", "min": 1, "max": 20000, "default": 61, "description": "Rays in the cone (ray solver)" }
+      },
+      "assumptions": ["Ideal point emitter", "Scalar spherical wave"]
+    },
+    {
+      "type_id": "source.ray_bundle",
+      "name": "Collimated Ray Bundle",
+      "category": "Source",
+      "description": "Geometric-optics source: a bundle of parallel rays on a circular grid. Used for lens and mirror focusing studies.",
+      "solvers": ["ray"],
+      "ports": [ { "name": "beam_out", "direction": "out" } ],
+      "mesh": "/Game/OpticalComponents/Sources/SM_HV_Source_LaserEnclosure_01",
+      "parameters": {
+        "wavelength_m": { "type": "number", "unit": "m", "display_unit": "nm", "min_exclusive": 0, "max": 1e-4, "default": 5.32e-7, "description": "Wavelength (used for gratings and optical path)" },
+        "bundle_radius_m": { "type": "number", "unit": "m", "display_unit": "mm", "min_exclusive": 0, "max": 1, "default": 0.005, "description": "Radius of the bundle" },
+        "ray_count": { "type": "integer", "min": 1, "max": 20000, "default": 61, "description": "Number of rays" },
+        "power_w": { "type": "number", "unit": "W", "display_unit": "mW", "min_exclusive": 0, "max": 1e6, "default": 0.001, "description": "Total power, split equally among rays" }
+      },
+      "assumptions": ["Geometric optics (no diffraction)", "Unpolarised"]
+    },
+    {
+      "type_id": "lens.thin",
+      "name": "Thin Lens",
+      "category": "Lens",
+      "description": "Ideal thin lens. Ray solver: perfect paraxial imaging (1/f = 1/s + 1/s'). Wave solver: quadratic phase exp(-i k r^2 / 2f).",
+      "solvers": ["wave", "ray"],
+      "ports": [ { "name": "beam_in", "direction": "in" }, { "name": "beam_out", "direction": "out" } ],
+      "mesh": "/Game/OpticalComponents/Lenses/SM_HV_Lens_AdjustableMount_01",
+      "parameters": {
+        "focal_length_m": { "type": "number", "unit": "m", "display_unit": "mm", "nonzero": true, "min": -100, "max": 100, "default": 0.1, "description": "Focal length (negative = diverging)" },
+        "aperture_radius_m": { "type": "number", "unit": "m", "display_unit": "mm", "min_exclusive": 0, "max": 1, "default": 0.0127, "description": "Clear aperture radius" }
+      },
+      "assumptions": ["Thin-lens approximation", "No aberrations", "No absorption or reflection losses"]
+    },
+    {
+      "type_id": "mirror.plane",
+      "name": "Plane Mirror",
+      "category": "Mirror",
+      "description": "Flat mirror with a scalar reflectivity. Unreflected power is absorbed.",
+      "solvers": ["ray"],
+      "ports": [ { "name": "beam_in", "direction": "in" }, { "name": "beam_out", "direction": "out" } ],
+      "mesh": "/Game/OpticalComponents/Mirrors/SM_HV_Mirror_PlaneMount_01",
+      "parameters": {
+        "reflectivity": { "type": "number", "unit": "ratio", "min": 0, "max": 1, "default": 0.99, "description": "Power reflectivity" },
+        "aperture_radius_m": { "type": "number", "unit": "m", "display_unit": "mm", "min_exclusive": 0, "max": 1, "default": 0.0127, "description": "Clear aperture radius" }
+      },
+      "assumptions": ["Polarisation-independent reflectivity", "Perfectly flat surface"]
+    },
+    {
+      "type_id": "mirror.spherical",
+      "name": "Spherical Mirror",
+      "category": "Mirror",
+      "description": "Spherical mirror (initial approximation). Exact ray-sphere intersection; paraxial focus at R/2.",
+      "solvers": ["ray"],
+      "ports": [ { "name": "beam_in", "direction": "in" }, { "name": "beam_out", "direction": "out" } ],
+      "mesh": "/Game/OpticalComponents/Mirrors/SM_HV_Mirror_PlaneMount_01",
+      "parameters": {
+        "radius_of_curvature_m": { "type": "number", "unit": "m", "display_unit": "mm", "nonzero": true, "min": -100, "max": 100, "default": 0.2, "description": "Radius of curvature (positive = concave towards the incoming beam)" },
+        "reflectivity": { "type": "number", "unit": "ratio", "min": 0, "max": 1, "default": 0.99, "description": "Power reflectivity" },
+        "aperture_radius_m": { "type": "number", "unit": "m", "display_unit": "mm", "min_exclusive": 0, "max": 1, "default": 0.0127, "description": "Clear aperture radius" }
+      },
+      "rules": [ { "rule": "abs_gt", "a": "radius_of_curvature_m", "b": "aperture_radius_m", "message": "The radius of curvature must exceed the aperture radius." } ],
+      "assumptions": ["Spherical aberration is modelled by exact intersection", "Polarisation-independent reflectivity"]
+    },
+    {
+      "type_id": "aperture.circular",
+      "name": "Circular Aperture",
+      "category": "Aperture",
+      "description": "Opaque screen with a circular opening.",
+      "solvers": ["wave", "ray"],
+      "ports": [ { "name": "beam_in", "direction": "in" }, { "name": "beam_out", "direction": "out" } ],
+      "mesh": "/Game/OpticalComponents/Apertures/SM_HV_Aperture_IrisMount_01",
+      "parameters": {
+        "radius_m": { "type": "number", "unit": "m", "display_unit": "mm", "min_exclusive": 0, "max": 1, "default": 0.001, "description": "Opening radius" }
+      },
+      "assumptions": ["Infinitely thin, perfectly opaque screen (Kirchhoff boundary conditions)"]
+    },
+    {
+      "type_id": "aperture.rectangular",
+      "name": "Rectangular Aperture / Slit",
+      "category": "Aperture",
+      "description": "Opaque screen with a rectangular opening; a single slit when the height greatly exceeds the width.",
+      "solvers": ["wave", "ray"],
+      "ports": [ { "name": "beam_in", "direction": "in" }, { "name": "beam_out", "direction": "out" } ],
+      "mesh": "/Game/OpticalComponents/Apertures/SM_HV_Aperture_IrisMount_01",
+      "parameters": {
+        "width_m": { "type": "number", "unit": "m", "display_unit": "um", "min_exclusive": 0, "max": 1, "default": 1e-4, "description": "Opening width (horizontal)" },
+        "height_m": { "type": "number", "unit": "m", "display_unit": "mm", "min_exclusive": 0, "max": 1, "default": 0.002, "description": "Opening height (vertical)" }
+      },
+      "assumptions": ["Infinitely thin, perfectly opaque screen (Kirchhoff boundary conditions)"]
+    },
+    {
+      "type_id": "aperture.double_slit",
+      "name": "Double Slit",
+      "category": "Aperture",
+      "description": "Two identical parallel slits for interference studies.",
+      "solvers": ["wave"],
+      "ports": [ { "name": "beam_in", "direction": "in" }, { "name": "beam_out", "direction": "out" } ],
+      "mesh": "/Game/OpticalComponents/Apertures/SM_HV_Aperture_IrisMount_01",
+      "parameters": {
+        "slit_width_m": { "type": "number", "unit": "m", "display_unit": "um", "min_exclusive": 0, "max": 0.1, "default": 5e-5, "description": "Width of each slit" },
+        "slit_separation_m": { "type": "number", "unit": "m", "display_unit": "um", "min_exclusive": 0, "max": 0.1, "default": 2.5e-4, "description": "Centre-to-centre separation" },
+        "slit_height_m": { "type": "number", "unit": "m", "display_unit": "mm", "min_exclusive": 0, "max": 1, "default": 0.002, "description": "Slit height" }
+      },
+      "rules": [ { "rule": "lt", "a": "slit_width_m", "b": "slit_separation_m", "message": "The slit width must be smaller than the slit separation, otherwise the slits overlap." } ],
+      "assumptions": ["Infinitely thin, perfectly opaque screen (Kirchhoff boundary conditions)"]
+    },
+    {
+      "type_id": "splitter.ideal",
+      "name": "Ideal Beam Splitter",
+      "category": "Beam Splitter",
+      "description": "Coefficient-based beam splitter: transmitted fraction T, reflected fraction R, absorbed 1 - T - R.",
+      "solvers": ["ray"],
+      "ports": [ { "name": "beam_in", "direction": "in" }, { "name": "transmitted_out", "direction": "out" }, { "name": "reflected_out", "direction": "out" } ],
+      "mesh": "/Game/OpticalComponents/BeamSplitters/SM_HV_Splitter_CubeMount_01",
+      "parameters": {
+        "transmission": { "type": "number", "unit": "ratio", "min": 0, "max": 1, "default": 0.5, "description": "Transmitted power fraction" },
+        "reflection": { "type": "number", "unit": "ratio", "min": 0, "max": 1, "default": 0.5, "description": "Reflected power fraction" },
+        "aperture_radius_m": { "type": "number", "unit": "m", "display_unit": "mm", "min_exclusive": 0, "max": 1, "default": 0.0127, "description": "Clear aperture radius" }
+      },
+      "rules": [ { "rule": "sum_le", "a": "transmission", "b": "reflection", "value": 1.0, "message": "Energy accounting: transmission + reflection must not exceed 1." } ],
+      "assumptions": ["Polarisation-independent coefficients", "No phase shifts modelled in the ray solver"]
+    },
+    {
+      "type_id": "grating.diffraction",
+      "name": "Diffraction Grating",
+      "category": "Grating",
+      "description": "Transmission grating. Ray solver: grating equation for the requested orders. Wave solver: binary amplitude grating with the given duty cycle.",
+      "solvers": ["wave", "ray"],
+      "ports": [ { "name": "beam_in", "direction": "in" }, { "name": "beam_out", "direction": "out" } ],
+      "mesh": "/Game/OpticalComponents/Gratings/SM_HV_Grating_Holder_01",
+      "parameters": {
+        "period_m": { "type": "number", "unit": "m", "display_unit": "um", "min_exclusive": 0, "max": 0.01, "default": 1e-5, "description": "Grating period" },
+        "duty_cycle": { "type": "number", "unit": "ratio", "min_exclusive": 0, "max_exclusive": 1, "default": 0.5, "description": "Open fraction of each period (wave solver)" },
+        "max_order": { "type": "integer", "min": 0, "max": 10, "default": 1, "description": "Highest diffraction order traced by the ray solver (orders -m..m)" },
+        "aperture_radius_m": { "type": "number", "unit": "m", "display_unit": "mm", "min_exclusive": 0, "max": 1, "default": 0.0127, "description": "Clear aperture radius" }
+      },
+      "assumptions": ["Ray solver: equal power split among propagating orders (idealised efficiency model)", "Wave solver: thin binary amplitude grating"]
+    },
+    {
+      "type_id": "modulator.phase",
+      "name": "Phase-Only SLM (abstraction)",
+      "category": "Modulator",
+      "description": "Virtual phase-only spatial light modulator that displays a hologram phase map. Idealised: no fill-factor, crosstalk or flicker.",
+      "solvers": ["wave"],
+      "ports": [ { "name": "beam_in", "direction": "in" }, { "name": "beam_out", "direction": "out" } ],
+      "mesh": "/Game/OpticalComponents/Modulators/SM_HV_Modulator_SLM_01",
+      "parameters": {
+        "phase_range_rad": { "type": "number", "unit": "rad", "min_exclusive": 0, "max": 100, "default": 6.283185307179586, "description": "Maximum phase modulation" },
+        "pixel_pitch_m": { "type": "number", "unit": "m", "display_unit": "um", "min_exclusive": 0, "max": 0.001, "default": 8e-6, "description": "Pixel pitch" },
+        "pixels_x": { "type": "integer", "min": 1, "max": 8192, "default": 512, "description": "Horizontal pixels" },
+        "pixels_y": { "type": "integer", "min": 1, "max": 8192, "default": 512, "description": "Vertical pixels" },
+        "phase_levels": { "type": "integer", "min": 0, "max": 65536, "default": 256, "description": "Quantisation levels (0 = continuous)" }
+      },
+      "assumptions": ["Ideal pixelated phase modulation", "100% fill factor", "No polarisation dependence"]
+    },
+    {
+      "type_id": "modulator.amplitude",
+      "name": "Amplitude Modulator (abstraction)",
+      "category": "Modulator",
+      "description": "Virtual amplitude-only modulator with transmittance in [0, 1].",
+      "solvers": ["wave"],
+      "ports": [ { "name": "beam_in", "direction": "in" }, { "name": "beam_out", "direction": "out" } ],
+      "mesh": "/Game/OpticalComponents/Modulators/SM_HV_Modulator_SLM_01",
+      "parameters": {
+        "pixel_pitch_m": { "type": "number", "unit": "m", "display_unit": "um", "min_exclusive": 0, "max": 0.001, "default": 8e-6, "description": "Pixel pitch" },
+        "pixels_x": { "type": "integer", "min": 1, "max": 8192, "default": 512, "description": "Horizontal pixels" },
+        "pixels_y": { "type": "integer", "min": 1, "max": 8192, "default": 512, "description": "Vertical pixels" },
+        "levels": { "type": "integer", "min": 0, "max": 65536, "default": 256, "description": "Quantisation levels (0 = continuous)" }
+      },
+      "assumptions": ["Ideal pixelated amplitude modulation", "100% fill factor"]
+    },
+    {
+      "type_id": "sensor.intensity",
+      "name": "Intensity Sensor",
+      "category": "Sensor",
+      "description": "Pixelated detector recording intensity (wave solver) or a ray hit map (ray solver).",
+      "solvers": ["wave", "ray"],
+      "ports": [ { "name": "beam_in", "direction": "in" } ],
+      "mesh": "/Game/OpticalComponents/Sensors/SM_HV_Sensor_Module_01",
+      "parameters": {
+        "width_px": { "type": "integer", "min": 1, "max": 8192, "default": 256, "description": "Horizontal pixels" },
+        "height_px": { "type": "integer", "min": 1, "max": 8192, "default": 256, "description": "Vertical pixels" },
+        "pixel_pitch_m": { "type": "number", "unit": "m", "display_unit": "um", "min_exclusive": 0, "max": 0.01, "default": 2e-5, "description": "Pixel pitch" }
+      },
+      "assumptions": ["Ideal linear response", "No noise model"]
+    },
+    {
+      "type_id": "sensor.complex_field",
+      "name": "Complex-Field Sensor",
+      "category": "Sensor",
+      "description": "Virtual instrument recording the full complex field (amplitude and phase). No physical detector measures phase directly; this is a simulation probe.",
+      "solvers": ["wave"],
+      "ports": [ { "name": "beam_in", "direction": "in" } ],
+      "mesh": "/Game/OpticalComponents/Sensors/SM_HV_Sensor_Module_01",
+      "parameters": {
+        "width_px": { "type": "integer", "min": 1, "max": 8192, "default": 256, "description": "Horizontal samples" },
+        "height_px": { "type": "integer", "min": 1, "max": 8192, "default": 256, "description": "Vertical samples" },
+        "pixel_pitch_m": { "type": "number", "unit": "m", "display_unit": "um", "min_exclusive": 0, "max": 0.01, "default": 2e-5, "description": "Sample pitch" }
+      },
+      "assumptions": ["Simulation probe only: records the computed complex field without measurement noise"]
+    },
+    {
+      "type_id": "plane.observation",
+      "name": "Observation Plane",
+      "category": "Sensor",
+      "description": "Planar region on which the propagated field is sampled for inspection.",
+      "solvers": ["wave", "ray"],
+      "ports": [ { "name": "beam_in", "direction": "in" } ],
+      "mesh": "/Game/OpticalComponents/Sensors/SM_HV_Screen_ObservationTarget_01",
+      "parameters": {
+        "width_m": { "type": "number", "unit": "m", "display_unit": "mm", "min_exclusive": 0, "max": 10, "default": 0.01, "description": "Width" },
+        "height_m": { "type": "number", "unit": "m", "display_unit": "mm", "min_exclusive": 0, "max": 10, "default": 0.01, "description": "Height" }
+      },
+      "assumptions": ["Non-perturbing sampling plane"]
+    }
+  ]
+}

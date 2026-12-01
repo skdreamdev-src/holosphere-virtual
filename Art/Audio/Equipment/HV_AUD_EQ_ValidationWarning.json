@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "HV_AUD_EQ_ValidationWarning",
+  "name": "Validation warning",
+  "category": "equipment",
+  "source_url": "",
+  "creator": "HOLOSPHERE VIRTUAL project (procedural synthesis)",
+  "license_id": "Project-Original",
+  "license_url": "",
+  "attribution_text": "",
+  "date_verified_utc": "2026-12-01T00:00:00Z",
+  "looping": false,
+  "loudness_notes": "Normalised to -25.0 LUFS short-term max (BS.1770-4 / EBU Tech 3341 3 s window, cue zero-padded = reading while the cue plays once in silence). Measured from the 16-bit file: integrated -22.65 LUFS, short-term max -25.00 LUFS, momentary max -18.05 LUFS, true peak -7.39 dBTP (4x oversampled), sample peak -7.40 dBFS, DC -156.8 dBFS. TPDF-dithered.",
+  "caption_or_transcript": "[Warning tone] Validation warning",
+  "local_file": "Art/Audio/Equipment/HV_AUD_EQ_ValidationWarning.wav",
+  "description": "Amber grammar: warm rounded timbre, descending minor third C5-A4, low warm body.",
+  "visual_equivalent": "Amber status strip + amber toast with diagnostic code; Diagnostics entry",
+  "duration_s": 3.196,
+  "channels": 1,
+  "sample_rate": 48000,
+  "bit_depth": 16,
+  "seed": 341955429,
+  "loudness_target": {
+    "measure": "short_term_max",
+    "lufs": -25.0,
+    "tolerance_lu": 0.5,
+    "true_peak_ceiling_dbtp": -3.0
+  },
+  "measurements": {
+    "duration_s": 3.196,
+    "channels": 1,
+    "sample_rate": 48000,
+    "bit_depth": 16,
+    "integrated_lufs": -22.65,
+    "short_term_max_lufs": -25.0,
+    "momentary_max_lufs": -18.05,
+    "true_peak_dbtp": -7.39,
+    "sample_peak_dbfs": -7.4,
+    "dc_offset_dbfs": -156.76,
+    "full_scale_samples": 0,
+    "hf_above_18k_db": -69.61,
+    "spectral_centroid_hz": 547.3,
+    "tail_level_db": -50.01
+  },
+  "gates_passed": true,
+  "intended_mix": {
+    "bus": "Equipment",
+    "default_volume": 1.0,
+    "spatialization": "3D at station (Lab mode); 2D at -3 dB (Desktop mode)",
+    "attenuation_preset": "ATT_HV_StationAlert",
+    "concurrency": "max 1; retrigger >= 2 s"
+  },
+  "wav_sha256": "cb6f820f11e65d75f5fbee9798391a2d7e870f3c687539a7a6cd3841d0901f0a",
+  "provenance": {
+    "source_type": "original",
+    "method": "Deterministic procedural synthesis (additive tones, spectrally shaped noise, synthetic decaying-noise reverb). No recorded, downloaded or third-party audio; no voice.",
+    "generator": {
+      "script": "Tools/Audio/synthesize_audio.py",
+      "script_sha256_lf": "1397030979be31d02e19fe6c7e455f0fafc550fc207e43fe3f720dee5582a895",
+      "generator_version": "1.0.0",
+      "python": "3.12.10",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1"
+    }
+  }
+}

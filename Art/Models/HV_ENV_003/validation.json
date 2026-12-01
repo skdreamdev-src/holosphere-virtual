@@ -1,0 +1,704 @@
+{
+  "asset_id": "HV_ENV_003",
+  "generated_utc": "2026-12-01T10:27:45Z",
+  "passed": true,
+  "blender_version": "5.3.0",
+  "library_version": "1.0.0",
+  "gates": [
+    {
+      "id": "environment",
+      "hard": true,
+      "passed": true,
+      "details": "Blender 5.3.0"
+    },
+    {
+      "id": "names",
+      "hard": true,
+      "passed": true,
+      "details": "all names follow conventions"
+    },
+    {
+      "id": "transforms_applied",
+      "hard": true,
+      "passed": true,
+      "details": "rotation 0, scale 1, origin at declared pivot"
+    },
+    {
+      "id": "normals_outward_consistent",
+      "hard": true,
+      "passed": true,
+      "details": "all closed islands outward, windings consistent"
+    },
+    {
+      "id": "manifold_closed_parts",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "SM_HV_Env_TheatreStage_01": 0,
+        "SM_HV_Env_TheatreSeating_01": 0,
+        "SM_HV_Env_TheatreStage_01_LOD1": 0,
+        "SM_HV_Env_TheatreSeating_01_LOD1": 0,
+        "SM_HV_Env_TheatreStage_01_LOD2": 0,
+        "SM_HV_Env_TheatreSeating_01_LOD2": 0,
+        "UCX_SM_HV_Env_TheatreStage_01_00": 0,
+        "UCX_SM_HV_Env_TheatreStage_01_01": 0,
+        "UCX_SM_HV_Env_TheatreStage_01_02": 0,
+        "UCX_SM_HV_Env_TheatreStage_01_03": 0,
+        "UCX_SM_HV_Env_TheatreSeating_01_00": 0,
+        "UCX_SM_HV_Env_TheatreSeating_01_01": 0,
+        "UCX_SM_HV_Env_TheatreSeating_01_02": 0
+      }
+    },
+    {
+      "id": "degenerate_faces",
+      "hard": false,
+      "passed": true,
+      "details": "none"
+    },
+    {
+      "id": "uvs",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "uv0": "present on all render meshes",
+        "screen_faces_0_1": {
+          "SM_HV_Env_TheatreStage_01": [
+            {
+              "material": "M_HV_Screen",
+              "faces": 1,
+              "size_m": [
+                4.6,
+                2.5875
+              ]
+            }
+          ],
+          "SM_HV_Env_TheatreStage_01_LOD1": [
+            {
+              "material": "M_HV_Screen",
+              "faces": 1,
+              "size_m": [
+                4.6,
+                2.5875
+              ]
+            }
+          ],
+          "SM_HV_Env_TheatreStage_01_LOD2": [
+            {
+              "material": "M_HV_Screen",
+              "faces": 1,
+              "size_m": [
+                4.6,
+                2.5875
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "material_slots",
+      "hard": true,
+      "passed": true,
+      "details": "every slot assigned and used"
+    },
+    {
+      "id": "triangle_budget",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "SM_HV_Env_TheatreStage_01": {
+          "LOD0": 1124,
+          "LOD1": 548,
+          "LOD2": 148,
+          "budget_LOD0": 10000
+        },
+        "SM_HV_Env_TheatreSeating_01": {
+          "LOD0": 4004,
+          "LOD1": 1700,
+          "LOD2": 180,
+          "budget_LOD0": 10000
+        }
+      }
+    },
+    {
+      "id": "lod_reduction_targets",
+      "hard": false,
+      "passed": true,
+      "details": "LOD1 <= 75% LOD0 and LOD2 <= 60% LOD1"
+    },
+    {
+      "id": "dimensions",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "x": {
+          "measured": 8.0,
+          "range": [
+            7.99,
+            8.01
+          ],
+          "ok": true
+        },
+        "y": {
+          "measured": 4.1,
+          "range": [
+            4.05,
+            4.15
+          ],
+          "ok": true
+        },
+        "z": {
+          "measured": 3.8875,
+          "range": [
+            3.85,
+            3.95
+          ],
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "pivot.min_z.SM_HV_Env_TheatreStage_01",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "measured": 0.0,
+        "expected": 0.0,
+        "tol": 0.0005
+      }
+    },
+    {
+      "id": "pivot.bound_min_x.SM_HV_Env_TheatreStage_01",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "measured": -3.0,
+        "expected": -3.0,
+        "tol": 0.001
+      }
+    },
+    {
+      "id": "pivot.bound_max_x.SM_HV_Env_TheatreStage_01",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "measured": 3.0,
+        "expected": 3.0,
+        "tol": 0.001
+      }
+    },
+    {
+      "id": "pivot.min_z.SM_HV_Env_TheatreSeating_01",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "measured": 0.0,
+        "expected": 0.0,
+        "tol": 0.0005
+      }
+    },
+    {
+      "id": "pivot.footprint_center.SM_HV_Env_TheatreSeating_01",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "footprint_center": [
+          0.0,
+          0.0
+        ],
+        "expected": [
+          0.0,
+          0.0
+        ],
+        "tol": 0.0005,
+        "footprint_size": [
+          7.988,
+          3.988
+        ]
+      }
+    },
+    {
+      "id": "lod_bounds_match",
+      "hard": true,
+      "passed": true,
+      "details": "LOD1/LOD2 bounds within max(2 mm, 1%) of LOD0"
+    },
+    {
+      "id": "collision",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "SM_HV_Env_TheatreStage_01": {
+          "count": 4,
+          "convex": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "inside_render_bounds": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "SM_HV_Env_TheatreSeating_01": {
+          "count": 3,
+          "convex": [
+            true,
+            true,
+            true
+          ],
+          "inside_render_bounds": [
+            true,
+            true,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "previews",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "front": {
+          "file": "Art/Models/HV_ENV_003/previews/HV_ENV_003_front.png",
+          "seconds": 7.0
+        },
+        "side": {
+          "file": "Art/Models/HV_ENV_003/previews/HV_ENV_003_side.png",
+          "seconds": 4.9
+        },
+        "top": {
+          "file": "Art/Models/HV_ENV_003/previews/HV_ENV_003_top.png",
+          "seconds": 7.0
+        },
+        "three_quarter": {
+          "file": "Art/Models/HV_ENV_003/previews/HV_ENV_003_three_quarter.png",
+          "seconds": 5.5
+        },
+        "sheet": {
+          "file": "Art/Models/HV_ENV_003/previews/HV_ENV_003_sheet.png"
+        }
+      }
+    },
+    {
+      "id": "exports_exist",
+      "hard": true,
+      "passed": true,
+      "details": "all FBX/GLB/.blend files written"
+    },
+    {
+      "id": "reimport_clean",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "Art/Models/HV_ENV_003/SM_HV_Env_TheatreStage_01.fbx": {
+          "SM_HV_Env_TheatreStage_01": 0.0002,
+          "UCX_SM_HV_Env_TheatreStage_01_00": 0.0001,
+          "UCX_SM_HV_Env_TheatreStage_01_01": 0.0001,
+          "UCX_SM_HV_Env_TheatreStage_01_02": 0.0001,
+          "UCX_SM_HV_Env_TheatreStage_01_03": 0.0002
+        },
+        "Art/Models/HV_ENV_003/SM_HV_Env_TheatreStage_01_LOD1.fbx": {
+          "SM_HV_Env_TheatreStage_01_LOD1": 0.0002
+        },
+        "Art/Models/HV_ENV_003/SM_HV_Env_TheatreStage_01_LOD2.fbx": {
+          "SM_HV_Env_TheatreStage_01_LOD2": 0.0002
+        },
+        "Art/Models/HV_ENV_003/SM_HV_Env_TheatreSeating_01.fbx": {
+          "SM_HV_Env_TheatreSeating_01": 0.0002,
+          "UCX_SM_HV_Env_TheatreSeating_01_00": 0.0001,
+          "UCX_SM_HV_Env_TheatreSeating_01_01": 0.0001,
+          "UCX_SM_HV_Env_TheatreSeating_01_02": 0.0002
+        },
+        "Art/Models/HV_ENV_003/SM_HV_Env_TheatreSeating_01_LOD1.fbx": {
+          "SM_HV_Env_TheatreSeating_01_LOD1": 0.0002
+        },
+        "Art/Models/HV_ENV_003/SM_HV_Env_TheatreSeating_01_LOD2.fbx": {
+          "SM_HV_Env_TheatreSeating_01_LOD2": 0.0002
+        },
+        "Art/Models/HV_ENV_003/HV_ENV_003.glb": 0.0
+      }
+    },
+    {
+      "id": "fbx_units_centimetres",
+      "hard": true,
+      "passed": true,
+      "details": "FBX geometry stored in cm (Blender re-import applies 0.01 to reach metres)"
+    },
+    {
+      "id": "no_local_paths_in_outputs",
+      "hard": true,
+      "passed": true,
+      "details": "no absolute repository path embedded in outputs"
+    }
+  ],
+  "errors": [],
+  "objects": {
+    "SM_HV_Env_TheatreStage_01": {
+      "triangles": 1124,
+      "vertices": 584,
+      "faces": 534,
+      "islands": 11,
+      "closed_islands": 11,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 8.732085126,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_EmissiveCyan",
+        "M_HV_FloorResin",
+        "M_HV_OpticalBlack",
+        "M_HV_Screen"
+      ]
+    },
+    "SM_HV_Env_TheatreSeating_01": {
+      "triangles": 4004,
+      "vertices": 2208,
+      "faces": 2180,
+      "islands": 103,
+      "closed_islands": 103,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 16.390167593,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_FloorResin",
+        "M_HV_Fabric",
+        "M_HV_GraphiteAnodized",
+        "M_HV_EmissiveCyan"
+      ]
+    },
+    "SM_HV_Env_TheatreStage_01_LOD1": {
+      "triangles": 548,
+      "vertices": 296,
+      "faces": 282,
+      "islands": 11,
+      "closed_islands": 11,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 8.730363671,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_EmissiveCyan",
+        "M_HV_FloorResin",
+        "M_HV_OpticalBlack",
+        "M_HV_Screen"
+      ]
+    },
+    "SM_HV_Env_TheatreSeating_01_LOD1": {
+      "triangles": 1700,
+      "vertices": 1056,
+      "faces": 788,
+      "islands": 103,
+      "closed_islands": 103,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 16.443911546,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_FloorResin",
+        "M_HV_Fabric",
+        "M_HV_GraphiteAnodized",
+        "M_HV_EmissiveCyan"
+      ]
+    },
+    "SM_HV_Env_TheatreStage_01_LOD2": {
+      "triangles": 148,
+      "vertices": 96,
+      "faces": 72,
+      "islands": 11,
+      "closed_islands": 11,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 8.734708757,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_EmissiveCyan",
+        "M_HV_FloorResin",
+        "M_HV_OpticalBlack",
+        "M_HV_Screen"
+      ]
+    },
+    "SM_HV_Env_TheatreSeating_01_LOD2": {
+      "triangles": 180,
+      "vertices": 120,
+      "faces": 90,
+      "islands": 15,
+      "closed_islands": 15,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 23.178877739,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_FloorResin",
+        "M_HV_Fabric",
+        "M_HV_EmissiveCyan"
+      ]
+    },
+    "UCX_SM_HV_Env_TheatreStage_01_00": {
+      "triangles": 12,
+      "vertices": 8,
+      "faces": 12,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 7.200000286,
+      "uv_layer": false,
+      "uv_zero_area_faces": 0,
+      "materials": []
+    },
+    "UCX_SM_HV_Env_TheatreStage_01_01": {
+      "triangles": 12,
+      "vertices": 8,
+      "faces": 12,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.128000026,
+      "uv_layer": false,
+      "uv_zero_area_faces": 0,
+      "materials": []
+    },
+    "UCX_SM_HV_Env_TheatreStage_01_02": {
+      "triangles": 12,
+      "vertices": 8,
+      "faces": 12,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.127999986,
+      "uv_layer": false,
+      "uv_zero_area_faces": 0,
+      "materials": []
+    },
+    "UCX_SM_HV_Env_TheatreStage_01_03": {
+      "triangles": 12,
+      "vertices": 8,
+      "faces": 12,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 2.092499574,
+      "uv_layer": false,
+      "uv_zero_area_faces": 0,
+      "materials": []
+    },
+    "UCX_SM_HV_Env_TheatreSeating_01_00": {
+      "triangles": 12,
+      "vertices": 8,
+      "faces": 12,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 2.400000095,
+      "uv_layer": false,
+      "uv_zero_area_faces": 0,
+      "materials": []
+    },
+    "UCX_SM_HV_Env_TheatreSeating_01_01": {
+      "triangles": 12,
+      "vertices": 8,
+      "faces": 12,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 4.800000191,
+      "uv_layer": false,
+      "uv_zero_area_faces": 0,
+      "materials": []
+    },
+    "UCX_SM_HV_Env_TheatreSeating_01_02": {
+      "triangles": 12,
+      "vertices": 8,
+      "faces": 12,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 7.199999809,
+      "uv_layer": false,
+      "uv_zero_area_faces": 0,
+      "materials": []
+    }
+  },
+  "reimport": [
+    {
+      "file": "Art/Models/HV_ENV_003/SM_HV_Env_TheatreStage_01.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Env_TheatreStage_01": 0.0002,
+        "UCX_SM_HV_Env_TheatreStage_01_00": 0.0001,
+        "UCX_SM_HV_Env_TheatreStage_01_01": 0.0001,
+        "UCX_SM_HV_Env_TheatreStage_01_02": 0.0001,
+        "UCX_SM_HV_Env_TheatreStage_01_03": 0.0002
+      },
+      "object_scale": {
+        "SM_HV_Env_TheatreStage_01": 0.01,
+        "UCX_SM_HV_Env_TheatreStage_01_00": 0.01,
+        "UCX_SM_HV_Env_TheatreStage_01_01": 0.01,
+        "UCX_SM_HV_Env_TheatreStage_01_02": 0.01,
+        "UCX_SM_HV_Env_TheatreStage_01_03": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_ENV_003/SM_HV_Env_TheatreStage_01_LOD1.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Env_TheatreStage_01_LOD1": 0.0002
+      },
+      "object_scale": {
+        "SM_HV_Env_TheatreStage_01_LOD1": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_ENV_003/SM_HV_Env_TheatreStage_01_LOD2.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Env_TheatreStage_01_LOD2": 0.0002
+      },
+      "object_scale": {
+        "SM_HV_Env_TheatreStage_01_LOD2": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_ENV_003/SM_HV_Env_TheatreSeating_01.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Env_TheatreSeating_01": 0.0002,
+        "UCX_SM_HV_Env_TheatreSeating_01_00": 0.0001,
+        "UCX_SM_HV_Env_TheatreSeating_01_01": 0.0001,
+        "UCX_SM_HV_Env_TheatreSeating_01_02": 0.0002
+      },
+      "object_scale": {
+        "SM_HV_Env_TheatreSeating_01": 0.01,
+        "UCX_SM_HV_Env_TheatreSeating_01_00": 0.01,
+        "UCX_SM_HV_Env_TheatreSeating_01_01": 0.01,
+        "UCX_SM_HV_Env_TheatreSeating_01_02": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_ENV_003/SM_HV_Env_TheatreSeating_01_LOD1.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Env_TheatreSeating_01_LOD1": 0.0002
+      },
+      "object_scale": {
+        "SM_HV_Env_TheatreSeating_01_LOD1": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_ENV_003/SM_HV_Env_TheatreSeating_01_LOD2.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Env_TheatreSeating_01_LOD2": 0.0002
+      },
+      "object_scale": {
+        "SM_HV_Env_TheatreSeating_01_LOD2": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_ENV_003/HV_ENV_003.glb",
+      "problems": [],
+      "bbox_delta_mm": 0.0,
+      "triangles": 5128,
+      "passed": true
+    }
+  ],
+  "timings_s": {
+    "build_s": 0.6,
+    "export_s": 1.0,
+    "previews_s": 24.7,
+    "reimport_s": 0.8,
+    "total_s": 27.5
+  }
+}

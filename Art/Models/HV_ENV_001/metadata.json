@@ -1,0 +1,648 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "HV_ENV_001",
+  "asset_name": "Modular Research Laboratory Kit",
+  "asset_type": "3d_model",
+  "source_type": "original",
+  "source_url": "",
+  "creator": "HOLOSPHERE VIRTUAL project (procedural Blender script)",
+  "license_id": "Project-Original",
+  "license_url": "",
+  "attribution_required": false,
+  "attribution_text": "",
+  "commercial_use_allowed": true,
+  "modifications": "None. Generated entirely by the generator script below; no external geometry, textures or fonts.",
+  "date_verified_utc": "2026-12-01T10:24:22Z",
+  "date_acquired_utc": "2026-12-01T10:23:43Z",
+  "local_source_file": "Art/Models/HV_ENV_001/HV_ENV_001.blend",
+  "ue_asset_path": "/Game/Environments/ResearchLaboratory/Modular/SM_HV_Env_FloorTile4x4_01",
+  "verification_notes": "Validation PASSED (30/30 gates; see validation.json). Original HOLOSPHERE design; no brand marks or text logos; markings are procedural geometry. UE import test pending (Blender re-import verified).",
+  "description": "Modular 4 m kit: floor tile (16 x 1 m resin tiles), wall panel with recessed soft-light channel and cyan accent, wall panel with door opening, graphite door frame with cyan head light and amber status light, coffered ceiling panel with 2.4 m diffuser, skirting trim with cyan floor-wash line.",
+  "category": "room_kit",
+  "interactive": false,
+  "dimensions_m": {
+    "x": 4.0,
+    "y": 4.0,
+    "z": 4.05
+  },
+  "bounds_m": {
+    "min": [
+      -2.0,
+      -2.0,
+      -0.05
+    ],
+    "max": [
+      2.0,
+      2.0,
+      4.0
+    ]
+  },
+  "optical_axis": null,
+  "optical_axis_height_m": null,
+  "optical_notes": {
+    "grid_m": 4.0,
+    "ceiling_height_m": 4.0,
+    "door_clear_opening_m": [
+      1.4,
+      2.6
+    ],
+    "light_channel_z_m": [
+      2.9,
+      3.0
+    ]
+  },
+  "parts": {
+    "SM_HV_Env_FloorTile4x4_01": {
+      "ue_asset_path": "/Game/Environments/ResearchLaboratory/Modular/SM_HV_Env_FloorTile4x4_01",
+      "pivot_assembly_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pivot": "Centre of the walking surface (top face at z = 0). Grid 4 m.",
+      "bounds_assembly_m": {
+        "min": [
+          -2.0,
+          -2.0,
+          -0.05
+        ],
+        "max": [
+          2.0,
+          2.0,
+          0.0
+        ]
+      },
+      "dimensions_m": {
+        "x": 4.0,
+        "y": 4.0,
+        "z": 0.05
+      },
+      "triangles": {
+        "LOD0": 1740,
+        "LOD1": 716,
+        "LOD2": 12,
+        "budget_LOD0": 10000
+      },
+      "material_slots": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_FloorResin"
+      ],
+      "collision_hulls": 1,
+      "sockets": {},
+      "files": {
+        "LOD0": "SM_HV_Env_FloorTile4x4_01.fbx",
+        "LOD1": "SM_HV_Env_FloorTile4x4_01_LOD1.fbx",
+        "LOD2": "SM_HV_Env_FloorTile4x4_01_LOD2.fbx"
+      },
+      "screen_uv_groups": []
+    },
+    "SM_HV_Env_WallPanel4x4_01": {
+      "ue_asset_path": "/Game/Environments/ResearchLaboratory/Modular/SM_HV_Env_WallPanel4x4_01",
+      "pivot_assembly_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pivot": "Bottom centre of the room face (x = 0 plane, faces +X); panel extends 0.15 m towards -X.",
+      "bounds_assembly_m": {
+        "min": [
+          -0.15,
+          -2.0,
+          0.0
+        ],
+        "max": [
+          0.0,
+          2.0,
+          4.0
+        ]
+      },
+      "dimensions_m": {
+        "x": 0.15,
+        "y": 4.0,
+        "z": 4.0
+      },
+      "triangles": {
+        "LOD0": 900,
+        "LOD1": 388,
+        "LOD2": 48,
+        "budget_LOD0": 10000
+      },
+      "material_slots": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_WallComposite",
+        "M_HV_EmissiveWhite",
+        "M_HV_EmissiveCyan"
+      ],
+      "collision_hulls": 1,
+      "sockets": {},
+      "files": {
+        "LOD0": "SM_HV_Env_WallPanel4x4_01.fbx",
+        "LOD1": "SM_HV_Env_WallPanel4x4_01_LOD1.fbx",
+        "LOD2": "SM_HV_Env_WallPanel4x4_01_LOD2.fbx"
+      },
+      "screen_uv_groups": []
+    },
+    "SM_HV_Env_WallPanelDoor4x4_01": {
+      "ue_asset_path": "/Game/Environments/ResearchLaboratory/Modular/SM_HV_Env_WallPanelDoor4x4_01",
+      "pivot_assembly_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pivot": "As WallPanel4x4; 1.6 x 2.7 m opening centred on the pivot.",
+      "bounds_assembly_m": {
+        "min": [
+          -0.15,
+          -2.0,
+          0.0
+        ],
+        "max": [
+          0.0,
+          2.0,
+          4.0
+        ]
+      },
+      "dimensions_m": {
+        "x": 0.15,
+        "y": 4.0,
+        "z": 4.0
+      },
+      "triangles": {
+        "LOD0": 916,
+        "LOD1": 420,
+        "LOD2": 80,
+        "budget_LOD0": 10000
+      },
+      "material_slots": [
+        "M_HV_WallComposite",
+        "M_HV_EmissiveWhite",
+        "M_HV_EmissiveCyan",
+        "M_HV_GraphiteAnodized"
+      ],
+      "collision_hulls": 3,
+      "sockets": {},
+      "files": {
+        "LOD0": "SM_HV_Env_WallPanelDoor4x4_01.fbx",
+        "LOD1": "SM_HV_Env_WallPanelDoor4x4_01_LOD1.fbx",
+        "LOD2": "SM_HV_Env_WallPanelDoor4x4_01_LOD2.fbx"
+      },
+      "screen_uv_groups": []
+    },
+    "SM_HV_Env_DoorFrame_01": {
+      "ue_asset_path": "/Game/Environments/ResearchLaboratory/Modular/SM_HV_Env_DoorFrame_01",
+      "pivot_assembly_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pivot": "Floor centre of the opening in the room-face plane; place at the door wall's transform.",
+      "bounds_assembly_m": {
+        "min": [
+          -0.17,
+          -0.8,
+          0.0
+        ],
+        "max": [
+          0.02,
+          0.8,
+          2.7
+        ]
+      },
+      "dimensions_m": {
+        "x": 0.19,
+        "y": 1.6,
+        "z": 2.7
+      },
+      "triangles": {
+        "LOD0": 468,
+        "LOD1": 340,
+        "LOD2": 52,
+        "budget_LOD0": 10000
+      },
+      "material_slots": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_EmissiveCyan",
+        "M_HV_EmissiveAmber"
+      ],
+      "collision_hulls": 3,
+      "sockets": {
+        "SOCKET_DoorwayCenter": {
+          "location_rel_pivot_m": [
+            0.0,
+            0.0,
+            1.3
+          ],
+          "rotation_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ]
+        }
+      },
+      "files": {
+        "LOD0": "SM_HV_Env_DoorFrame_01.fbx",
+        "LOD1": "SM_HV_Env_DoorFrame_01_LOD1.fbx",
+        "LOD2": "SM_HV_Env_DoorFrame_01_LOD2.fbx"
+      },
+      "screen_uv_groups": []
+    },
+    "SM_HV_Env_CeilingPanel4x4_01": {
+      "ue_asset_path": "/Game/Environments/ResearchLaboratory/Modular/SM_HV_Env_CeilingPanel4x4_01",
+      "pivot_assembly_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pivot": "Centre of the visible underside (z = 0); panel extends 0.15 m up. Place at z = 4.0 m.",
+      "bounds_assembly_m": {
+        "min": [
+          -2.0,
+          -2.0,
+          0.0
+        ],
+        "max": [
+          2.0,
+          2.0,
+          0.15
+        ]
+      },
+      "dimensions_m": {
+        "x": 4.0,
+        "y": 4.0,
+        "z": 0.15
+      },
+      "triangles": {
+        "LOD0": 552,
+        "LOD1": 232,
+        "LOD2": 72,
+        "budget_LOD0": 10000
+      },
+      "material_slots": [
+        "M_HV_WallComposite",
+        "M_HV_GraphiteAnodized",
+        "M_HV_EmissiveWhite"
+      ],
+      "collision_hulls": 1,
+      "sockets": {},
+      "files": {
+        "LOD0": "SM_HV_Env_CeilingPanel4x4_01.fbx",
+        "LOD1": "SM_HV_Env_CeilingPanel4x4_01_LOD1.fbx",
+        "LOD2": "SM_HV_Env_CeilingPanel4x4_01_LOD2.fbx"
+      },
+      "screen_uv_groups": []
+    },
+    "SM_HV_Env_Trim4m_01": {
+      "ue_asset_path": "/Game/Environments/ResearchLaboratory/Modular/SM_HV_Env_Trim4m_01",
+      "pivot_assembly_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pivot": "Same as the wall panel (room-face bottom centre) so it snaps at identity.",
+      "bounds_assembly_m": {
+        "min": [
+          -0.03,
+          -2.0,
+          0.0
+        ],
+        "max": [
+          0.015,
+          2.0,
+          0.1
+        ]
+      },
+      "dimensions_m": {
+        "x": 0.045,
+        "y": 4.0,
+        "z": 0.1
+      },
+      "triangles": {
+        "LOD0": 244,
+        "LOD1": 176,
+        "LOD2": 28,
+        "budget_LOD0": 10000
+      },
+      "material_slots": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_EmissiveCyan"
+      ],
+      "collision_hulls": 0,
+      "sockets": {},
+      "files": {
+        "LOD0": "SM_HV_Env_Trim4m_01.fbx",
+        "LOD1": "SM_HV_Env_Trim4m_01_LOD1.fbx",
+        "LOD2": "SM_HV_Env_Trim4m_01_LOD2.fbx"
+      },
+      "screen_uv_groups": []
+    }
+  },
+  "triangles": {
+    "SM_HV_Env_FloorTile4x4_01": {
+      "LOD0": 1740,
+      "LOD1": 716,
+      "LOD2": 12,
+      "budget_LOD0": 10000
+    },
+    "SM_HV_Env_WallPanel4x4_01": {
+      "LOD0": 900,
+      "LOD1": 388,
+      "LOD2": 48,
+      "budget_LOD0": 10000
+    },
+    "SM_HV_Env_WallPanelDoor4x4_01": {
+      "LOD0": 916,
+      "LOD1": 420,
+      "LOD2": 80,
+      "budget_LOD0": 10000
+    },
+    "SM_HV_Env_DoorFrame_01": {
+      "LOD0": 468,
+      "LOD1": 340,
+      "LOD2": 52,
+      "budget_LOD0": 10000
+    },
+    "SM_HV_Env_CeilingPanel4x4_01": {
+      "LOD0": 552,
+      "LOD1": 232,
+      "LOD2": 72,
+      "budget_LOD0": 10000
+    },
+    "SM_HV_Env_Trim4m_01": {
+      "LOD0": 244,
+      "LOD1": 176,
+      "LOD2": 28,
+      "budget_LOD0": 10000
+    }
+  },
+  "material_slots": [
+    "M_HV_EmissiveAmber",
+    "M_HV_EmissiveCyan",
+    "M_HV_EmissiveWhite",
+    "M_HV_FloorResin",
+    "M_HV_GraphiteAnodized",
+    "M_HV_WallComposite"
+  ],
+  "material_definitions": {
+    "M_HV_EmissiveAmber": {
+      "color": "#FFB454",
+      "emission": "#FFB454",
+      "strength": 6.0,
+      "roughness": 0.35,
+      "note": "Amber status light (attention / emission active)."
+    },
+    "M_HV_EmissiveCyan": {
+      "color": "#48D8E8",
+      "emission": "#48D8E8",
+      "strength": 6.0,
+      "roughness": 0.35,
+      "note": "Cyan status light (ready/normal)."
+    },
+    "M_HV_EmissiveWhite": {
+      "color": "#EAF2F5",
+      "emission": "#EAF2F5",
+      "strength": 4.0,
+      "roughness": 0.5,
+      "note": "Architectural light diffuser."
+    },
+    "M_HV_FloorResin": {
+      "color": "#1C242C",
+      "metallic": 0.0,
+      "roughness": 0.45,
+      "note": "Dark resin floor."
+    },
+    "M_HV_GraphiteAnodized": {
+      "color": "#1E262F",
+      "metallic": 1.0,
+      "roughness": 0.36,
+      "note": "Dark anodised aluminium. Palette token graphite #111820; PBR base lifted to #1E262F so specular reflectance (~2%) stays plausible for anodised metal."
+    },
+    "M_HV_WallComposite": {
+      "color": "#C9D3D9",
+      "metallic": 0.0,
+      "roughness": 0.65,
+      "note": "Matte architectural composite."
+    }
+  },
+  "collision_hull_count": 9,
+  "pivot_description": {
+    "SM_HV_Env_FloorTile4x4_01": "Centre of the walking surface (top face at z = 0). Grid 4 m.",
+    "SM_HV_Env_WallPanel4x4_01": "Bottom centre of the room face (x = 0 plane, faces +X); panel extends 0.15 m towards -X.",
+    "SM_HV_Env_WallPanelDoor4x4_01": "As WallPanel4x4; 1.6 x 2.7 m opening centred on the pivot.",
+    "SM_HV_Env_DoorFrame_01": "Floor centre of the opening in the room-face plane; place at the door wall's transform.",
+    "SM_HV_Env_CeilingPanel4x4_01": "Centre of the visible underside (z = 0); panel extends 0.15 m up. Place at z = 4.0 m.",
+    "SM_HV_Env_Trim4m_01": "Same as the wall panel (room-face bottom centre) so it snaps at identity."
+  },
+  "lod_strategy": "Authored LODs (ADR-002, no Nanite dependence): LOD1/LOD2 rebuilt by the generator with fewer segments, fewer bevels and no fine details; separate FBX files.",
+  "units_and_axes": "Blender metres, scale 1.0, +Z up, +X forward. FBX stores centimetres (1 m = 100 UE units). UE mapping: (X, -Y, Z) * 100.",
+  "simplifications": [
+    "Kit pieces are untextured PBR colour materials; tiling detail textures can be added in UE.",
+    "Preview shows an exploded layout (ceiling panel flipped beside the floor)."
+  ],
+  "files": [
+    {
+      "path": "Art/Models/HV_ENV_001/HV_ENV_001.blend",
+      "bytes": 215079,
+      "sha256": "0514ee4e89f7ed0eebfa4038395e54c359b24d06f042e0a02179d9c9c24dfa84"
+    },
+    {
+      "path": "Art/Models/HV_ENV_001/HV_ENV_001.glb",
+      "bytes": 189268,
+      "sha256": "f20e836a754c924d461ee502326ceb0b14bc9adea401ef410b09918411f26f07"
+    },
+    {
+      "path": "Art/Models/HV_ENV_001/previews/HV_ENV_001_front.png",
+      "bytes": 273265,
+      "sha256": "0748d6bd4e643caf0ef1a417f7edaba5e1baa89f7adf0a70681dbe92964fe31b"
+    },
+    {
+      "path": "Art/Models/HV_ENV_001/previews/HV_ENV_001_sheet.png",
+      "bytes": 292115,
+      "sha256": "7497f03d12bb6070dc06230cebef9bd9c9e1a45750ae75a68dd6cc9ff0a19012"
+    },
+    {
+      "path": "Art/Models/HV_ENV_001/previews/HV_ENV_001_side.png",
+      "bytes": 292781,
+      "sha256": "5c17afccb7dedf7bc80ddb685da2487980c0c0abf78231f31d493ca85518aa54"
+    },
+    {
+      "path": "Art/Models/HV_ENV_001/previews/HV_ENV_001_three_quarter.png",
+      "bytes": 305764,
+      "sha256": "f078a9aff2b65287913c75aeb10879841aa7537c4eebb60626d15a95fe7b1175"
+    },
+    {
+      "path": "Art/Models/HV_ENV_001/previews/HV_ENV_001_top.png",
+      "bytes": 294913,
+      "sha256": "3a52d651311ed408a7a4859a0a79a1c955b64b1382e7cc8675a6b825c2517a98"
+    },
+    {
+      "path": "Art/Models/HV_ENV_001/SM_HV_Env_CeilingPanel4x4_01.fbx",
+      "bytes": 35788,
+      "sha256": "e6b339a0bfe9299579f2c94fc9cdf8d456fd187eaedfd847f7447aa10c3bc768"
+    },
+    {
+      "path": "Art/Models/HV_ENV_001/SM_HV_Env_CeilingPanel4x4_01_LOD1.fbx",
+      "bytes": 23676,
+      "sha256": "a9621feb72a0ef8ec3979b352992dffeeca1c418b64cf7ec9ea037951e88084b"
+    },
+    {
+      "path": "Art/Models/HV_ENV_001/SM_HV_Env_CeilingPanel4x4_01_LOD2.fbx",
+      "bytes": 19068,
+      "sha256": "ce039d8962fb233ba74596b073c12742c4365896145eba7ee55b51cf8ced481e"
+    },
+    {
+      "path": "Art/Models/HV_ENV_001/SM_HV_Env_DoorFrame_01.fbx",
+      "bytes": 38924,
+      "sha256": "39f55f7b7b5dbd66307f7a28ee8dcfdd6a4069f60f08c27928aeb6fabcb11d31"
+    },
+    {
+      "path": "Art/Models/HV_ENV_001/SM_HV_Env_DoorFrame_01_LOD1.fbx",
+      "bytes": 27580,
+      "sha256": "4eeda29c3a3e12d17a92f072be7f2ac824c2a18681b2d694768492241fd9820c"
+    },
+    {
+      "path": "Art/Models/HV_ENV_001/SM_HV_Env_DoorFrame_01_LOD2.fbx",
+      "bytes": 18700,
+      "sha256": "f8e823c0686dea05e7aec398a7c9756011a0006c0a928c463e153ef20c7c2fe5"
+    },
+    {
+      "path": "Art/Models/HV_ENV_001/SM_HV_Env_FloorTile4x4_01.fbx",
+      "bytes": 68828,
+      "sha256": "43762266510d6da18a521726fa00f27a1a9a7644bf5e53a0d6250dbb6bfe8fbd"
+    },
+    {
+      "path": "Art/Models/HV_ENV_001/SM_HV_Env_FloorTile4x4_01_LOD1.fbx",
+      "bytes": 33356,
+      "sha256": "2e457913a7eda5f862d96198dcdc0184062a01bf1e65a89c93043f615b777c33"
+    },
+    {
+      "path": "Art/Models/HV_ENV_001/SM_HV_Env_FloorTile4x4_01_LOD2.fbx",
+      "bytes": 15452,
+      "sha256": "057d2017cfac6fd6a19e03b80139394c05f761c6a1e4711a29aa1325acc3e809"
+    },
+    {
+      "path": "Art/Models/HV_ENV_001/SM_HV_Env_Trim4m_01.fbx",
+      "bytes": 24796,
+      "sha256": "fdfe35954f8cba1532ffc271962130bca9098d9ac4ab2af1b6222c37e2a5d399"
+    },
+    {
+      "path": "Art/Models/HV_ENV_001/SM_HV_Env_Trim4m_01_LOD1.fbx",
+      "bytes": 22092,
+      "sha256": "e2d8e50b48c15c28f6d83575f3d3d9bb0c12c9a9b9c1ed018fa8b3a0d8241d4c"
+    },
+    {
+      "path": "Art/Models/HV_ENV_001/SM_HV_Env_Trim4m_01_LOD2.fbx",
+      "bytes": 17212,
+      "sha256": "6b7b741133bbf728c7833356468e3886e843ddf4f720ff340c5b84a174956a3c"
+    },
+    {
+      "path": "Art/Models/HV_ENV_001/SM_HV_Env_WallPanel4x4_01.fbx",
+      "bytes": 47452,
+      "sha256": "116373058a1aec6e705c8bea7960e604c8e0194acafeed8cad18a9b1d0cd24f0"
+    },
+    {
+      "path": "Art/Models/HV_ENV_001/SM_HV_Env_WallPanel4x4_01_LOD1.fbx",
+      "bytes": 27996,
+      "sha256": "4a5ff81112b1a5668c43321a06c36b7a57663caa8eb2bd164925850a225dd6ce"
+    },
+    {
+      "path": "Art/Models/HV_ENV_001/SM_HV_Env_WallPanel4x4_01_LOD2.fbx",
+      "bytes": 18476,
+      "sha256": "00cbf46de66fea56fd21aeba77fb00cc9c9a467d9861375c187ae49ca7ca0101"
+    },
+    {
+      "path": "Art/Models/HV_ENV_001/SM_HV_Env_WallPanelDoor4x4_01.fbx",
+      "bytes": 52636,
+      "sha256": "b1423a6fb7104a5aef6ed6ce44a845244154f1bf0a2bd4f50f489b030af2a207"
+    },
+    {
+      "path": "Art/Models/HV_ENV_001/SM_HV_Env_WallPanelDoor4x4_01_LOD1.fbx",
+      "bytes": 29004,
+      "sha256": "6c30926055a2c42fe9027f1e100277c0ce2046cb1fd9edefe984e9a33675d5e2"
+    },
+    {
+      "path": "Art/Models/HV_ENV_001/SM_HV_Env_WallPanelDoor4x4_01_LOD2.fbx",
+      "bytes": 19356,
+      "sha256": "4e16eb668151a9f19f6a27f8fc806bea4071e482290d60da293f622593ff0743"
+    }
+  ],
+  "previews": {
+    "front": {
+      "file": "Art/Models/HV_ENV_001/previews/HV_ENV_001_front.png",
+      "seconds": 7.4
+    },
+    "side": {
+      "file": "Art/Models/HV_ENV_001/previews/HV_ENV_001_side.png",
+      "seconds": 11.2
+    },
+    "top": {
+      "file": "Art/Models/HV_ENV_001/previews/HV_ENV_001_top.png",
+      "seconds": 8.8
+    },
+    "three_quarter": {
+      "file": "Art/Models/HV_ENV_001/previews/HV_ENV_001_three_quarter.png",
+      "seconds": 6.8
+    },
+    "sheet": {
+      "file": "Art/Models/HV_ENV_001/previews/HV_ENV_001_sheet.png"
+    }
+  },
+  "generator": {
+    "script": "Tools/Blender/assets/hv_env_001.py",
+    "library": "Tools/Blender/hv_lib.py",
+    "library_version": "1.0.0",
+    "blender_version": "5.3.0",
+    "script_sha256": "43218dc916e71a181476e15db8ae0a3de6e6fb8b474eac5d8e7d3ca6a983582c",
+    "library_sha256": "9db07a09f87f0171a6080bdcef55120ce1460e49855157c0ed13a3b6ee0b0731",
+    "build_inputs_sha256": "815f14f2a8f44f58283ff27c6c583c1b2f86e67f8268ee74c808d7504b777ee0"
+  },
+  "export_settings": {
+    "fbx": {
+      "use_selection": true,
+      "use_visible": false,
+      "use_active_collection": false,
+      "object_types": [
+        "EMPTY",
+        "MESH"
+      ],
+      "global_scale": 1.0,
+      "apply_unit_scale": true,
+      "apply_scale_options": "FBX_SCALE_NONE",
+      "use_space_transform": true,
+      "bake_space_transform": true,
+      "axis_forward": "-Z",
+      "axis_up": "Y",
+      "use_mesh_modifiers": true,
+      "use_mesh_modifiers_render": true,
+      "mesh_smooth_type": "FACE",
+      "colors_type": "NONE",
+      "use_subsurf": false,
+      "use_mesh_edges": false,
+      "use_tspace": false,
+      "use_triangles": true,
+      "use_custom_props": false,
+      "add_leaf_bones": false,
+      "bake_anim": false,
+      "path_mode": "AUTO",
+      "embed_textures": false,
+      "batch_mode": "OFF",
+      "use_metadata": true
+    },
+    "gltf": {
+      "export_format": "GLB",
+      "use_selection": true,
+      "export_apply": true,
+      "export_yup": true,
+      "export_materials": "EXPORT",
+      "export_cameras": false,
+      "export_lights": false,
+      "export_extras": false,
+      "export_texcoords": true,
+      "export_normals": true,
+      "export_animations": false
+    }
+  },
+  "validation": {
+    "passed": true,
+    "report": "Art/Models/HV_ENV_001/validation.json"
+  }
+}

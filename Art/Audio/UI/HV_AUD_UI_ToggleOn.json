@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "HV_AUD_UI_ToggleOn",
+  "name": "Toggle on",
+  "category": "ui",
+  "source_url": "",
+  "creator": "HOLOSPHERE VIRTUAL project (procedural synthesis)",
+  "license_id": "Project-Original",
+  "license_url": "",
+  "attribution_text": "",
+  "date_verified_utc": "2026-12-01T00:00:00Z",
+  "looping": false,
+  "loudness_notes": "Normalised to -30.0 LUFS short-term max (BS.1770-4 / EBU Tech 3341 3 s window, cue zero-padded = reading while the cue plays once in silence). Measured from the 16-bit file: integrated -23.40 LUFS, short-term max -30.00 LUFS, momentary max -21.25 LUFS, true peak -8.84 dBTP (4x oversampled), sample peak -8.87 dBFS, DC -155.9 dBFS. TPDF-dithered.",
+  "caption_or_transcript": "[Rising tick] On",
+  "local_file": "Art/Audio/UI/HV_AUD_UI_ToggleOn.wav",
+  "description": "A5 -> E6 rising pair, 45 ms apart.",
+  "visual_equivalent": "Switch thumb moves right; label 'On'",
+  "duration_s": 0.517,
+  "channels": 1,
+  "sample_rate": 48000,
+  "bit_depth": 16,
+  "seed": 2027160570,
+  "loudness_target": {
+    "measure": "short_term_max",
+    "lufs": -30.0,
+    "tolerance_lu": 0.5,
+    "true_peak_ceiling_dbtp": -3.0
+  },
+  "measurements": {
+    "duration_s": 0.517,
+    "channels": 1,
+    "sample_rate": 48000,
+    "bit_depth": 16,
+    "integrated_lufs": -23.4,
+    "short_term_max_lufs": -30.0,
+    "momentary_max_lufs": -21.25,
+    "true_peak_dbtp": -8.84,
+    "sample_peak_dbfs": -8.87,
+    "dc_offset_dbfs": -155.92,
+    "full_scale_samples": 0,
+    "hf_above_18k_db": -73.0,
+    "spectral_centroid_hz": 1314.8,
+    "tail_level_db": -47.87
+  },
+  "gates_passed": true,
+  "intended_mix": {
+    "bus": "UI",
+    "default_volume": 1.0,
+    "spatialization": "2D, non-spatialised (both modes)",
+    "attenuation_preset": null,
+    "concurrency": "max 2, stop oldest"
+  },
+  "wav_sha256": "ce2b8003ce00c8a059df4e8312fdd696035a7b7b6df3222fe7812088beeb06d4",
+  "provenance": {
+    "source_type": "original",
+    "method": "Deterministic procedural synthesis (additive tones, spectrally shaped noise, synthetic decaying-noise reverb). No recorded, downloaded or third-party audio; no voice.",
+    "generator": {
+      "script": "Tools/Audio/synthesize_audio.py",
+      "script_sha256_lf": "1397030979be31d02e19fe6c7e455f0fafc550fc207e43fe3f720dee5582a895",
+      "generator_version": "1.0.0",
+      "python": "3.12.10",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1"
+    }
+  }
+}

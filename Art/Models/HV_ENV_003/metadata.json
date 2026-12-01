@@ -1,0 +1,398 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "HV_ENV_003",
+  "asset_name": "Presentation Theatre",
+  "asset_type": "3d_model",
+  "source_type": "original",
+  "source_url": "",
+  "creator": "HOLOSPHERE VIRTUAL project (procedural Blender script)",
+  "license_id": "Project-Original",
+  "license_url": "",
+  "attribution_required": false,
+  "attribution_text": "",
+  "commercial_use_allowed": true,
+  "modifications": "None. Generated entirely by the generator script below; no external geometry, textures or fonts.",
+  "date_verified_utc": "2026-12-01T10:27:45Z",
+  "date_acquired_utc": "2026-12-01T10:27:18Z",
+  "local_source_file": "Art/Models/HV_ENV_003/HV_ENV_003.blend",
+  "ue_asset_path": "/Game/Environments/ResearchLaboratory/Theatre/SM_HV_Env_TheatreStage_01",
+  "verification_notes": "Validation PASSED (23/23 gates; see validation.json). Original HOLOSPHERE design; no brand marks or text logos; markings are procedural geometry. UE import test pending (Blender re-import verified).",
+  "description": "Simplified guided-demonstration zone: 6 x 3 m stage with front light line, side steps and a 4.6 m 16:9 projection display (M_HV_Screen, UV0 0-1) on two blade pylons; four-row tiered seating block (32 upholstered seats) facing +Y with cyan aisle step lights.",
+  "category": "room_kit",
+  "interactive": false,
+  "dimensions_m": {
+    "x": 8.0,
+    "y": 4.1,
+    "z": 3.8875
+  },
+  "bounds_m": {
+    "min": [
+      -4.0,
+      -2.1,
+      0.0
+    ],
+    "max": [
+      4.0,
+      2.0,
+      3.8875
+    ]
+  },
+  "optical_axis": null,
+  "optical_axis_height_m": null,
+  "optical_notes": {
+    "screen_m": [
+      4.6,
+      2.5875
+    ],
+    "seats": 32,
+    "dimensions_note": "dimensions_m is the bounding box of both meshes at identity (they overlap); see parts.* for each mesh."
+  },
+  "parts": {
+    "SM_HV_Env_TheatreStage_01": {
+      "ue_asset_path": "/Game/Environments/ResearchLaboratory/Theatre/SM_HV_Env_TheatreStage_01",
+      "pivot_assembly_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pivot": "Floor centre of the 6 x 3 m stage footprint (steps extend 0.6 m towards -Y). Screen faces -Y.",
+      "bounds_assembly_m": {
+        "min": [
+          -3.0,
+          -2.1,
+          0.0
+        ],
+        "max": [
+          3.0,
+          1.5,
+          3.8875
+        ]
+      },
+      "dimensions_m": {
+        "x": 6.0,
+        "y": 3.6,
+        "z": 3.8875
+      },
+      "triangles": {
+        "LOD0": 1124,
+        "LOD1": 548,
+        "LOD2": 148,
+        "budget_LOD0": 10000
+      },
+      "material_slots": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_EmissiveCyan",
+        "M_HV_FloorResin",
+        "M_HV_OpticalBlack",
+        "M_HV_Screen"
+      ],
+      "collision_hulls": 4,
+      "sockets": {
+        "SOCKET_ScreenCenter": {
+          "location_rel_pivot_m": [
+            0.0,
+            1.0485,
+            2.34375
+          ],
+          "rotation_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ]
+        },
+        "SOCKET_PresenterMark": {
+          "location_rel_pivot_m": [
+            0.0,
+            -0.6,
+            0.4
+          ],
+          "rotation_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ]
+        }
+      },
+      "files": {
+        "LOD0": "SM_HV_Env_TheatreStage_01.fbx",
+        "LOD1": "SM_HV_Env_TheatreStage_01_LOD1.fbx",
+        "LOD2": "SM_HV_Env_TheatreStage_01_LOD2.fbx"
+      },
+      "screen_uv_groups": [
+        {
+          "material": "M_HV_Screen",
+          "faces": 1,
+          "size_m": [
+            4.6,
+            2.5875
+          ]
+        }
+      ]
+    },
+    "SM_HV_Env_TheatreSeating_01": {
+      "ue_asset_path": "/Game/Environments/ResearchLaboratory/Theatre/SM_HV_Env_TheatreSeating_01",
+      "pivot_assembly_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pivot": "Floor centre of the 8 x 4 m seating footprint; audience faces +Y. Place ~6 m in front of the stage.",
+      "bounds_assembly_m": {
+        "min": [
+          -4.0,
+          -2.0,
+          0.0
+        ],
+        "max": [
+          4.0,
+          2.0,
+          1.785
+        ]
+      },
+      "dimensions_m": {
+        "x": 8.0,
+        "y": 4.0,
+        "z": 1.785
+      },
+      "triangles": {
+        "LOD0": 4004,
+        "LOD1": 1700,
+        "LOD2": 180,
+        "budget_LOD0": 10000
+      },
+      "material_slots": [
+        "M_HV_FloorResin",
+        "M_HV_Fabric",
+        "M_HV_GraphiteAnodized",
+        "M_HV_EmissiveCyan"
+      ],
+      "collision_hulls": 3,
+      "sockets": {},
+      "files": {
+        "LOD0": "SM_HV_Env_TheatreSeating_01.fbx",
+        "LOD1": "SM_HV_Env_TheatreSeating_01_LOD1.fbx",
+        "LOD2": "SM_HV_Env_TheatreSeating_01_LOD2.fbx"
+      },
+      "screen_uv_groups": []
+    }
+  },
+  "triangles": {
+    "SM_HV_Env_TheatreStage_01": {
+      "LOD0": 1124,
+      "LOD1": 548,
+      "LOD2": 148,
+      "budget_LOD0": 10000
+    },
+    "SM_HV_Env_TheatreSeating_01": {
+      "LOD0": 4004,
+      "LOD1": 1700,
+      "LOD2": 180,
+      "budget_LOD0": 10000
+    }
+  },
+  "material_slots": [
+    "M_HV_EmissiveCyan",
+    "M_HV_Fabric",
+    "M_HV_FloorResin",
+    "M_HV_GraphiteAnodized",
+    "M_HV_OpticalBlack",
+    "M_HV_Screen"
+  ],
+  "material_definitions": {
+    "M_HV_EmissiveCyan": {
+      "color": "#48D8E8",
+      "emission": "#48D8E8",
+      "strength": 6.0,
+      "roughness": 0.35,
+      "note": "Cyan status light (ready/normal)."
+    },
+    "M_HV_Fabric": {
+      "color": "#22303D",
+      "metallic": 0.0,
+      "roughness": 0.95,
+      "note": "Seat upholstery."
+    },
+    "M_HV_FloorResin": {
+      "color": "#1C242C",
+      "metallic": 0.0,
+      "roughness": 0.45,
+      "note": "Dark resin floor."
+    },
+    "M_HV_GraphiteAnodized": {
+      "color": "#1E262F",
+      "metallic": 1.0,
+      "roughness": 0.36,
+      "note": "Dark anodised aluminium. Palette token graphite #111820; PBR base lifted to #1E262F so specular reflectance (~2%) stays plausible for anodised metal."
+    },
+    "M_HV_OpticalBlack": {
+      "color": "#050608",
+      "metallic": 0.0,
+      "roughness": 0.95,
+      "note": "Light-absorbing interior finish."
+    },
+    "M_HV_Screen": {
+      "color": "#0B1724",
+      "metallic": 0.0,
+      "roughness": 0.06,
+      "note": "Display face. UV0 spans 0-1 per screen for a UI render target."
+    }
+  },
+  "collision_hull_count": 7,
+  "pivot_description": {
+    "SM_HV_Env_TheatreStage_01": "Floor centre of the 6 x 3 m stage footprint (steps extend 0.6 m towards -Y). Screen faces -Y.",
+    "SM_HV_Env_TheatreSeating_01": "Floor centre of the 8 x 4 m seating footprint; audience faces +Y. Place ~6 m in front of the stage."
+  },
+  "lod_strategy": "Authored LODs (ADR-002, no Nanite dependence): LOD1/LOD2 rebuilt by the generator with fewer segments, fewer bevels and no fine details; separate FBX files.",
+  "units_and_axes": "Blender metres, scale 1.0, +Z up, +X forward. FBX stores centimetres (1 m = 100 UE units). UE mapping: (X, -Y, Z) * 100.",
+  "simplifications": [
+    "Low-priority simplified asset: block seating with simple cushions, no armrests or aisle rails.",
+    "Stage lighting rig not modelled."
+  ],
+  "files": [
+    {
+      "path": "Art/Models/HV_ENV_003/HV_ENV_003.blend",
+      "bytes": 229271,
+      "sha256": "d62f28a6c879b2fcad9c43ae99f1857b49655113dc11ee4229cc9020aa2dccd3"
+    },
+    {
+      "path": "Art/Models/HV_ENV_003/HV_ENV_003.glb",
+      "bytes": 322396,
+      "sha256": "0de6270ca1b0244a2efe52aea78c41449d0b2de01276a36146913f8b72e2dc7d"
+    },
+    {
+      "path": "Art/Models/HV_ENV_003/previews/HV_ENV_003_front.png",
+      "bytes": 279856,
+      "sha256": "90b88588a445f98ad648739eb245ad80e2e62b98f7dd3ab22b8c53ec91d68ff7"
+    },
+    {
+      "path": "Art/Models/HV_ENV_003/previews/HV_ENV_003_sheet.png",
+      "bytes": 262268,
+      "sha256": "fea637c9773f6712c6865f16265f18cd12e123c0c90c9c51cf5a2a2bc3db0f64"
+    },
+    {
+      "path": "Art/Models/HV_ENV_003/previews/HV_ENV_003_side.png",
+      "bytes": 260769,
+      "sha256": "1e3d415e5b1c7f2b9c1e44740f9335f45736682ee506abd10c1c1bd783b54daa"
+    },
+    {
+      "path": "Art/Models/HV_ENV_003/previews/HV_ENV_003_three_quarter.png",
+      "bytes": 317056,
+      "sha256": "fbc0fcf413477f22d4dffd19a34f5525f9a5f6375e885c9b763ddf9b743b490d"
+    },
+    {
+      "path": "Art/Models/HV_ENV_003/previews/HV_ENV_003_top.png",
+      "bytes": 297819,
+      "sha256": "ee57227df9b8f8a564ce70077e0eb7801e5ce1edb4f5ad85eb0b727c66909fb9"
+    },
+    {
+      "path": "Art/Models/HV_ENV_003/SM_HV_Env_TheatreSeating_01.fbx",
+      "bytes": 121516,
+      "sha256": "923a5b8ac8f60894908ff8bac028566f86e68d5483ba8617e68c81a41725f0b5"
+    },
+    {
+      "path": "Art/Models/HV_ENV_003/SM_HV_Env_TheatreSeating_01_LOD1.fbx",
+      "bytes": 60876,
+      "sha256": "9f533da893dc4edb992e174578e8199192982ac46e36beb4d1b7c95e7e5fb3a9"
+    },
+    {
+      "path": "Art/Models/HV_ENV_003/SM_HV_Env_TheatreSeating_01_LOD2.fbx",
+      "bytes": 22012,
+      "sha256": "b228ab30b9deec2748127bd550e6b39764851e068522615abfed5b3606acadaf"
+    },
+    {
+      "path": "Art/Models/HV_ENV_003/SM_HV_Env_TheatreStage_01.fbx",
+      "bytes": 65356,
+      "sha256": "6b81cc9cbde3e328239a71b6fa3f5690aada4fcfe0cab7289e0f0086b8b10c90"
+    },
+    {
+      "path": "Art/Models/HV_ENV_003/SM_HV_Env_TheatreStage_01_LOD1.fbx",
+      "bytes": 35068,
+      "sha256": "49f58d3b84dce7a6e44d34559352fbb0aa5cbf7dc4c54cfd9046e66fcfd87ec5"
+    },
+    {
+      "path": "Art/Models/HV_ENV_003/SM_HV_Env_TheatreStage_01_LOD2.fbx",
+      "bytes": 23500,
+      "sha256": "e74947964e1c9f7704b303cc1691add111a270e26c4ffc4d9b2819070f9a8be0"
+    }
+  ],
+  "previews": {
+    "front": {
+      "file": "Art/Models/HV_ENV_003/previews/HV_ENV_003_front.png",
+      "seconds": 7.0
+    },
+    "side": {
+      "file": "Art/Models/HV_ENV_003/previews/HV_ENV_003_side.png",
+      "seconds": 4.9
+    },
+    "top": {
+      "file": "Art/Models/HV_ENV_003/previews/HV_ENV_003_top.png",
+      "seconds": 7.0
+    },
+    "three_quarter": {
+      "file": "Art/Models/HV_ENV_003/previews/HV_ENV_003_three_quarter.png",
+      "seconds": 5.5
+    },
+    "sheet": {
+      "file": "Art/Models/HV_ENV_003/previews/HV_ENV_003_sheet.png"
+    }
+  },
+  "generator": {
+    "script": "Tools/Blender/assets/hv_env_003.py",
+    "library": "Tools/Blender/hv_lib.py",
+    "library_version": "1.0.0",
+    "blender_version": "5.3.0",
+    "script_sha256": "bb42534eaef2770c8e05b35afe69274359f6ae498ec6f187d40012ee7549f713",
+    "library_sha256": "9db07a09f87f0171a6080bdcef55120ce1460e49855157c0ed13a3b6ee0b0731",
+    "build_inputs_sha256": "1ec1fd3d7d3c5b4b8ca7fdef71417200a8fc18f32daeb92fe08b59f1054faabc"
+  },
+  "export_settings": {
+    "fbx": {
+      "use_selection": true,
+      "use_visible": false,
+      "use_active_collection": false,
+      "object_types": [
+        "EMPTY",
+        "MESH"
+      ],
+      "global_scale": 1.0,
+      "apply_unit_scale": true,
+      "apply_scale_options": "FBX_SCALE_NONE",
+      "use_space_transform": true,
+      "bake_space_transform": true,
+      "axis_forward": "-Z",
+      "axis_up": "Y",
+      "use_mesh_modifiers": true,
+      "use_mesh_modifiers_render": true,
+      "mesh_smooth_type": "FACE",
+      "colors_type": "NONE",
+      "use_subsurf": false,
+      "use_mesh_edges": false,
+      "use_tspace": false,
+      "use_triangles": true,
+      "use_custom_props": false,
+      "add_leaf_bones": false,
+      "bake_anim": false,
+      "path_mode": "AUTO",
+      "embed_textures": false,
+      "batch_mode": "OFF",
+      "use_metadata": true
+    },
+    "gltf": {
+      "export_format": "GLB",
+      "use_selection": true,
+      "export_apply": true,
+      "export_yup": true,
+      "export_materials": "EXPORT",
+      "export_cameras": false,
+      "export_lights": false,
+      "export_extras": false,
+      "export_texcoords": true,
+      "export_normals": true,
+      "export_animations": false
+    }
+  },
+  "validation": {
+    "passed": true,
+    "report": "Art/Models/HV_ENV_003/validation.json"
+  }
+}

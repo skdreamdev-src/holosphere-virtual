@@ -1,0 +1,27 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0.0",
+	"FriendlyName": "HoloSphere",
+	"Description": "HOLOSPHERE VIRTUAL core: project model, geometric and scalar wave optics, CGH, experiments, visualization, desktop UI and virtual laboratory.",
+	"Category": "Simulation",
+	"CreatedBy": "HOLOSPHERE VIRTUAL project",
+	"CanContainContent": true,
+	"IsBetaVersion": false,
+	"Installed": false,
+	"Modules": [
+		{ "Name": "HoloCore", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "HoloOptics", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "HoloWaveOptics", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "HoloCGH", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "HoloDisplayResearch", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "HoloDeviceDesigner", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "HoloExperiments", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "HoloServices", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "HoloVisualization", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "HoloUI", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "HoloAudio", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "HoloLaboratory", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "HoloTests", "Type": "DeveloperTool", "LoadingPhase": "Default" }
+	]
+}

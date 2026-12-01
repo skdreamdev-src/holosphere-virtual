@@ -1,0 +1,69 @@
+# Architecture Decision Records
+
+Status key: **Accepted** = in force; **Superseded** = replaced by a later ADR.
+ADR-001 to ADR-009 were proposed in the Milestone 00 audit (§8) and accepted on 2026-12-01 when the owner instructed "go end to end" (see ADR-012).
+
+| ADR | Title | Status |
+|---|---|---|
+| 001 | Engine: UE 5.8.3 launcher build, Win64, MSVC 14.44, Windows SDK 10.0.22621 | Accepted |
+| 002 | Rendering baseline SM5, no Nanite dependence, low-effects profile | Accepted |
+| 003 | Units and axes: SI metres in solvers, one conversion boundary to UE centimetres | Accepted |
+| 004 | Persistence: canonical versioned JSON + binary sidecars with SHA-256 | Accepted |
+| 005 | FFT: in-house double-precision radix-2 + Bluestein, verified against naive DFT | Accepted |
+| 006 | Complex layout: `std::complex<double>` on CPU, explicit `float2` conversion for GPU | Accepted |
+| 007 | Async: worker tasks with cancellation tokens, immutable result snapshots | Accepted |
+| 008 | Two test runners, one test source | Accepted (amended by 010) |
+| 009 | Public repository: original or CC0/CC-BY assets only | Accepted |
+| 010 | Engine-agnostic science layer | Accepted |
+| 011 | Precise floating-point semantics in every target | Accepted |
+| 012 | Resolution of the audit's blocking questions (Q1–Q3) | Accepted |
+| 013 | UI technology: Slate in C++, shared by desktop and lab | Accepted |
+| 014 | Laboratory built procedurally from data at runtime | Accepted |
+
+---
+
+## ADR-001 Engine
+UE 5.8.3 launcher (installed) build at `C:\Program Files\Epic Games\UE_5.8`, Win64, MSVC 14.44.35229 (VS 2022 Build Tools), Windows SDK 10.0.22621.0. No engine source build. Installed-engine constraint: targets use the shared build environment, so module-level settings (not target-level) are used where needed (see ADR-011).
+
+## ADR-002 Rendering baseline
+The development GPU (Intel UHD 630 over RDP) runs D3D12 at SM5 without 64-bit atomics, so Nanite and hardware ray tracing are unavailable. Content must look correct at SM5: authored LODs, no Nanite dependence, dynamic GI off by default (`r.DynamicGlobalIlluminationMethod=0`), a "low effects" toggle. Packaging targets `PCD3D_SM5` (engine default), which also runs on SM6 hardware.
+
+## ADR-003 Units and axes
+Solvers use SI units in double precision. Solver frame: right-handed, **+X is the default optical axis**, +Z up. Component orientation is stored as `rotation_deg = (roll, pitch, yaw)` applied as `R = Rz(yaw)·Ry(pitch)·Rx(roll)` (right-hand rule; yaw +90° turns +X into +Y; pitch +90° turns +X into −Z). The only conversion to UE's left-handed centimetre frame lives in `HoloVisualization` (`UE = (X, −Y, Z) × 100`, orientation converted through the axis/up vectors, never through Euler angles). Blender exports metres with +X as the optical axis (see `Documentation/Assets/BLENDER_PIPELINE.md`).
+
+## ADR-004 Persistence
+The canonical project is `<name>.holo.json` (UTF-8 JSON, semver `schema_version`, currently 1.1.0). Rules: unknown major versions are refused; older versions are migrated (1.0.0 = the draft in `ARCHITECTURE/PROJECT_FILE_FORMAT.md`); newer minor versions open read-only. Saves are atomic (temporary file + rename) and keep one `.bak`. Large arrays (complex fields) go in binary sidecars (`HOLOFLD1` header, float64 payload) referenced by relative, path-checked names with SHA-256. A UE `USaveGame` is used **only** for user preferences (UI, accessibility, audio, comfort), never for project data, so there is one source of truth (resolves audit finding 6.6).
+
+## ADR-005 FFT
+CPU reference FFT is implemented in-house (iterative radix-2 for powers of two, Bluestein for other sizes) in double precision, avoiding third-party licence and compatibility questions. Verified against a naive DFT, Parseval's theorem and analytic transforms. GPU FFT is decided in Milestone 06.
+
+## ADR-006 Complex layout
+CPU: `std::complex<double>` (the standard guarantees `{re, im}` array layout). GPU buffers are filled by explicit conversion to `float2`; CPU structs are never `memcpy`'d to shader buffers.
+
+## ADR-007 Async execution
+Solvers run on `UE::Tasks` worker threads with a `holo::CancellationToken` and a thread-safe progress value. Inputs are immutable copies made before launch; results are published on the game thread as `TSharedPtr<const ...>` snapshots that visualisation reads but never mutates.
+
+## ADR-008 Tests
+One test source, two runners. Engine-agnostic science tests (`HOLO_TEST`) run in seconds through `Tools/Build/run_standalone_tests.ps1` and, unchanged, as UE automation tests (`HoloSphere.Science.*`). UE-dependent tests (persistence, services, UI, lab parity) are UE automation tests run headless with `-nullrhi`; GPU comparisons run with `-RenderOffscreen`. Entry point: `Tools/Build/build_and_test.ps1`. (The audit proposed UE LowLevelTests/Catch2 for tier (a); the standalone MSVC runner gives the same speed without depending on the installed engine's LowLevelTests support.)
+
+## ADR-009 Assets in a public repository
+Only original (Blender-script or synthesis-script generated) assets, or CC0/CC-BY assets with verified provenance, are committed. No Fab/Megascans/marketplace source files. Every asset has a manifest entry (`Art/**/metadata.json`, `Art/Audio/**.json`).
+
+## ADR-010 Engine-agnostic science layer
+Numerical code (`Plugins/HoloSphere/Source/*/Public|Private/Science/`) is plain C++20 with no Unreal headers, in namespace `holo`. Modules that host it depend only on `Core` (for the module boilerplate) and each other. This enforces the rule "solvers must not depend on Actors, Widgets, Materials or Niagara" at compile time, allows standalone testing, and keeps numerical truth independent of rendering. Rules: no exceptions, no iostreams, explicit export macros, unity-build-safe helper namespaces (see `Documentation/Engineering/CODING_CONVENTIONS.md`).
+
+## ADR-011 Precise floating point
+UBT compiles game targets with `/fp:fast` by default (editor targets use `/fp:precise`). That would make packaged builds produce different numbers from editor runs and from the reference tests. Every science module and HoloTests sets `FPSemantics = FPSemanticsMode.Precise` in its `Build.cs` (a module-level setting, compatible with the installed engine). Recorded in every result as part of the precision string.
+
+## ADR-012 Resolution of the audit's blocking questions
+On 2026-12-01 the owner instructed "go end to end" without answering Q1–Q3. The audit's stated defaults are therefore adopted, each chosen as the conservative option:
+- **Q1 GPU →** SM5 baseline (ADR-002). Milestone 06 implements a GPU backend that runs on the available SM5 iGPU and is validated against the CPU reference; performance claims are limited to measurements on this hardware.
+- **Q2 Laboratory mode →** desktop first-person (keyboard/mouse, optional teleport and snap-turn comfort settings). XR/VR is deferred; the interaction layer is kept input-agnostic so an XR pawn can be added later.
+- **Q3 Package edits →** the handoff package is **not** edited (preserve existing work). Corrected canonical data lives in `Plugins/HoloSphere/Resources/Data/`; every correction is listed in `Documentation/Architecture/DATA_ERRATA.md`. The malformed SVG is reported there and a corrected copy is provided in `Documentation/Design/`.
+The owner can overturn any of these; each is isolated (shader formats in config, pawn class, data directory).
+
+## ADR-013 UI technology
+The desktop shell and all in-world lab panels are Slate widgets written in C++ (`HoloUI`). Reasons: reviewable and diffable source (no binary UMG assets), testable headless, identical widgets in both modes (lab panels host the same Slate widgets through `UWidgetComponent::SetSlateWidget`), which enforces desktop/lab data parity. Styling uses the VISUAL_DIRECTION palette tokens; scaling, high-contrast and colour-blind-safe maps come from user settings.
+
+## ADR-014 Procedural laboratory
+The laboratory level is assembled at runtime from a data description (zones, stations, mesh asset paths) by `HoloLaboratory`, with engine basic shapes as placeholders when an imported mesh is missing. The map asset is a minimal shell. This keeps layout changes in reviewable source/data and lets the same description drive tests (zone/station counts, navigation reachability).

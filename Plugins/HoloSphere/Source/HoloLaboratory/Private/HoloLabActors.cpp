@@ -1,0 +1,212 @@
+#include "HoloLabActors.h"
+
+#include "Components/StaticMeshComponent.h"
+#include "Components/TextRenderComponent.h"
+#include "Components/WidgetComponent.h"
+#include "Engine/StaticMesh.h"
+#include "HoloComponentCatalog.h"
+#include "HoloUIStyle.h"
+#include "HoloWidgets.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "Widgets/Layout/SBorder.h"
+#include "Widgets/SBoxPanel.h"
+
+UStaticMesh* HoloLab::LoadMesh(const FString& PackagePath)
+{
+	if (PackagePath.IsEmpty()) { return nullptr; }
+	const FString Name = FPackageName::GetShortName(PackagePath);
+	return LoadObject<UStaticMesh>(nullptr, *(PackagePath + TEXT(".") + Name), nullptr, LOAD_NoWarn | LOAD_Quiet);
+}
+
+UStaticMesh* HoloLab::BasicShape(const TCHAR* Name)
+{
+	return LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Engine/BasicShapes/%s.%s"), Name, Name));
+}
+
+UMaterialInterface* HoloLab::Tint(UObject* Outer, const FLinearColor& Color)
+{
+	UMaterialInterface* Base = LoadObject<UMaterialInterface>(nullptr, TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
+	if (!Base) { return nullptr; }
+	UMaterialInstanceDynamic* M = UMaterialInstanceDynamic::Create(Base, Outer);
+	M->SetVectorParameterValue(TEXT("Color"), Color);
+	return M;
+}
+
+// --- bench component ---------------------------------------------------------------------------------------------
+
+AHoloBenchComponentActor::AHoloBenchComponentActor()
+{
+	PrimaryActorTick.bCanEverTick = false;
+	Mesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Mesh"));
+	Mesh->SetMobility(EComponentMobility::Movable);
+	Mesh->SetCollisionProfileName(TEXT("BlockAll"));
+	RootComponent = Mesh;
+	Text = CreateDefaultSubobject<UTextRenderComponent>(TEXT("Label"));
+	Text->SetupAttachment(Mesh);
+	Text->SetRelativeLocation(FVector(0, 0, 26));
+	Text->SetHorizontalAlignment(EHTA_Center);
+	Text->SetWorldSize(2.2f);
+	Text->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+}
+
+void AHoloBenchComponentActor::Configure(const FHoloComponent& Component, bool bSelected)
+{
+	ComponentId = Component.Id;
+	Label = Component.Label;
+	const FHoloComponentType* T = FHoloComponentCatalog::Get().Find(Component.TypeId);
+	UStaticMesh* M = T ? HoloLab::LoadMesh(T->Mesh) : nullptr;
+	if (M)
+	{
+		Mesh->SetStaticMesh(M);
+		Mesh->SetRelativeScale3D(FVector::OneVector);
+	}
+	else
+	{
+		// Fallback: a 4 x 6 x 17 cm block tinted by category (asset pipeline not imported yet).
+		Mesh->SetStaticMesh(HoloLab::BasicShape(TEXT("Cube")));
+		Mesh->SetRelativeScale3D(FVector(0.04, 0.06, 0.17));
+		const FString Cat = T ? T->Category : FString();
+		const FLinearColor C = Cat == TEXT("Source") ? FHoloUIStyle::Amber : Cat == TEXT("Sensor") ? FHoloUIStyle::Teal : FHoloUIStyle::InstrumentGray;
+		Mesh->SetMaterial(0, HoloLab::Tint(this, C));
+	}
+	Text->SetText(FText::FromString(Component.Label + (Component.bEnabled ? TEXT("") : TEXT(" (off)"))));
+	Text->SetTextRenderColor(bSelected ? FColor(0x48, 0xD8, 0xE8) : FColor(0xEA, 0xF2, 0xF5));
+	Text->SetWorldSize(bSelected ? 2.8f : 2.2f);
+	SetActorHiddenInGame(false);
+}
+
+// --- station ----------------------------------------------------------------------------------------------------
+
+AHoloStationActor::AHoloStationActor()
+{
+	PrimaryActorTick.bCanEverTick = false;
+	USceneComponent* Root = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
+	RootComponent = Root;
+	Console = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Console"));
+	Console->SetupAttachment(Root);
+	Console->SetMobility(EComponentMobility::Movable);
+	Screen = CreateDefaultSubobject<UWidgetComponent>(TEXT("Screen"));
+	Screen->SetupAttachment(Root);
+	Screen->SetWidgetSpace(EWidgetSpace::World);
+	Screen->SetDrawSize(FVector2D(1600, 1000));
+	Screen->SetPivot(FVector2D(0.5, 0.5));
+	Screen->SetTwoSided(true);
+	Screen->SetBlendMode(EWidgetBlendMode::Opaque);
+	Screen->SetCollisionProfileName(TEXT("BlockAll"));
+	NamePlate = CreateDefaultSubobject<UTextRenderComponent>(TEXT("NamePlate"));
+	NamePlate->SetupAttachment(Root);
+	NamePlate->SetHorizontalAlignment(EHTA_Center);
+	NamePlate->SetWorldSize(9.0f);
+	NamePlate->SetTextRenderColor(FColor(0x48, 0xD8, 0xE8));
+}
+
+void AHoloStationActor::Configure(EHoloStation InStation, FHoloUIContextRef Context, const FString& ConsoleMesh, float ScreenYawDeg, float RedrawSeconds)
+{
+	Station = InStation;
+	const FRotator Facing(0, ScreenYawDeg, 0);
+	if (UStaticMesh* M = HoloLab::LoadMesh(ConsoleMesh))
+	{
+		Console->SetStaticMesh(M);
+		Console->SetRelativeRotation(Facing + FRotator(0, 180, 0));
+	}
+	else
+	{
+		Console->SetStaticMesh(HoloLab::BasicShape(TEXT("Cube")));
+		Console->SetRelativeScale3D(FVector(0.7, 1.6, 0.9));
+		Console->SetRelativeLocation(FVector(0, 0, 45));
+		Console->SetRelativeRotation(Facing);
+		Console->SetMaterial(0, HoloLab::Tint(this, FHoloUIStyle::Graphite));
+	}
+	// Screen 2.0 m x 1.25 m, 1.65 m above the floor, facing ScreenYawDeg.
+	Screen->SetRelativeLocation(FVector(0, 0, 175) - Facing.Vector() * 20.0f);
+	Screen->SetRelativeRotation(Facing);
+	Screen->SetRelativeScale3D(FVector(1.0, 0.125, 0.125));
+	Screen->SetSlateWidget(MakeStationWidget(Station, Context, false));
+	Screen->SetRedrawTime(RedrawSeconds);
+	NamePlate->SetText(FText::FromString(GetStationName(Station)));
+	NamePlate->SetRelativeLocation(FVector(0, 0, 262) - Facing.Vector() * 20.0f);
+	NamePlate->SetRelativeRotation(Facing);
+}
+
+// --- chamber display ----------------------------------------------------------------------------------------------
+
+AHoloChamberDisplayActor::AHoloChamberDisplayActor()
+{
+	PrimaryActorTick.bCanEverTick = true;
+	PrimaryActorTick.TickInterval = 1.0f / 30.0f;
+	Pivot = CreateDefaultSubobject<USceneComponent>(TEXT("Pivot"));
+	RootComponent = Pivot;
+	Caption = CreateDefaultSubobject<UTextRenderComponent>(TEXT("Caption"));
+	Caption->SetupAttachment(Pivot);
+	Caption->SetHorizontalAlignment(EHTA_Center);
+	Caption->SetWorldSize(6.0f);
+	Caption->SetTextRenderColor(FColor(0xFF, 0xB4, 0x54));
+}
+
+void AHoloChamberDisplayActor::Configure(FHoloUIContextRef Context, float DisplayHeightCm)
+{
+	Ctx = Context;
+	const int32 NumSlices = 6;
+	for (int32 I = 0; I < NumSlices; ++I)
+	{
+		UWidgetComponent* W = NewObject<UWidgetComponent>(this, *FString::Printf(TEXT("Slice%d"), I));
+		W->SetupAttachment(Pivot);
+		W->SetWidgetSpace(EWidgetSpace::World);
+		W->SetDrawSize(FVector2D(512, 560));
+		W->SetPivot(FVector2D(0.5, 0.5));
+		W->SetTwoSided(true);
+		W->SetBlendMode(I == 0 ? EWidgetBlendMode::Opaque : EWidgetBlendMode::Transparent);
+		W->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		W->SetRelativeLocation(FVector(0, 0, DisplayHeightCm + I * 6.0f));
+		W->SetRelativeScale3D(FVector(1.0, 0.25, 0.25));
+		W->SetRedrawTime(0.5f);
+		TSharedPtr<SHoloImageView> View;
+		W->SetSlateWidget(SNew(SBorder).BorderImage(FHoloUIStyle::White()).BorderBackgroundColor(FLinearColor(0.02f, 0.05f, 0.08f, I == 0 ? 1.0f : 0.25f))[SAssignNew(View, SHoloImageView).ImageSize(440.0f).MaxDisplaySize(256)]);
+		W->RegisterComponent();
+		Slices.Add(W);
+		Views.Add(View);
+	}
+	Caption->SetRelativeLocation(FVector(0, 0, DisplayHeightCm + 100.0f));
+	Ctx->Experiments->OnActiveResultChanged.AddUObject(this, &AHoloChamberDisplayActor::Refresh);
+	Ctx->Presentation->OnChanged.AddUObject(this, &AHoloChamberDisplayActor::Refresh);
+	Refresh();
+}
+
+int32 AHoloChamberDisplayActor::GetNumVisibleSlices() const
+{
+	int32 N = 0;
+	for (const TObjectPtr<UWidgetComponent>& W : Slices) { N += (W && W->IsVisible()) ? 1 : 0; }
+	return N;
+}
+
+void AHoloChamberDisplayActor::Refresh()
+{
+	if (!Ctx.IsValid()) { return; }
+	// Prefer the newest hologram reconstruction (the chamber's purpose); otherwise the active result's first image.
+	TSharedPtr<const FHoloRunResult> R = Ctx->Experiments->GetLatestOfKind(EHoloRunKind::CghGeneration);
+	if (!R.IsValid()) { R = Ctx->Experiments->GetLatestOfKind(EHoloRunKind::MultiPlaneCgh); }
+	if (!R.IsValid()) { R = Ctx->Experiments->GetActiveResult(); }
+	const FHoloImageProduct* P = R.IsValid() ? (R->FindImage(TEXT("reconstruction")) ? R->FindImage(TEXT("reconstruction")) : (R->Images.Num() > 0 ? &R->Images[0] : nullptr)) : nullptr;
+	const UHoloUserSettings* S = Ctx->GetSettings();
+	const bool bCinematic = Ctx->Presentation->Mode == EHoloPresentation::Cinematic && !(S && S->bLowEffects);
+	bAnimate = bCinematic && !(S && S->bReducedMotion);
+	for (int32 I = 0; I < Slices.Num(); ++I)
+	{
+		const bool bVisible = I == 0 || bCinematic;
+		Slices[I]->SetVisibility(bVisible);
+		if (bVisible) { Views[I]->SetProduct(P, Ctx->GetColormap(), holo::viz::EScale::Linear); }
+	}
+	if (!bCinematic) { Pivot->SetRelativeRotation(FRotator::ZeroRotator); }
+	Caption->SetText(FText::FromString(bCinematic
+		? TEXT("Illustrative view of the numerical result (cinematic). Not a physical hologram; data unchanged.")
+		: (P ? FString::Printf(TEXT("%s - scientific view"), *P->Title) : FString(TEXT("Run a simulation to display its result here")))));
+}
+
+void AHoloChamberDisplayActor::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+	if (bAnimate)
+	{
+		Pivot->AddRelativeRotation(FRotator(0, 8.0f * DeltaSeconds, 0));
+	}
+}

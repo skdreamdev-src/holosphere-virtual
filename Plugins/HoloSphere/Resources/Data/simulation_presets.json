@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.1.0",
+  "notes": "Canonical presets. Two package presets violated their solver's sampling limits; they are corrected here and the originals are kept as 'diagnostic examples' (see Documentation/Architecture/DATA_ERRATA.md).",
+  "presets": [
+    {
+      "id": "preset_plane_wave_demo",
+      "name": "Plane Wave Demonstration",
+      "solver": "wave.angular_spectrum",
+      "wavelength_m": 5.32e-07,
+      "grid": { "width": 512, "height": 512, "sample_pitch_m": 8e-06 },
+      "propagation_distance_m": 0.05,
+      "padding_factor": 1,
+      "precision": "float64_cpu_reference",
+      "notes": "Within the unpadded angular-spectrum limit z <= N dx^2 / lambda = 0.0616 m."
+    },
+    {
+      "id": "preset_double_slit",
+      "name": "Double Slit Demonstration",
+      "solver": "wave.fresnel_single_fft",
+      "wavelength_m": 5.32e-07,
+      "grid": { "width": 1024, "height": 1024, "sample_pitch_m": 5e-06 },
+      "propagation_distance_m": 0.5,
+      "padding_factor": 1,
+      "precision": "float64_cpu_reference",
+      "notes": "Corrected: the transfer-function Fresnel method requires dx >= lambda z / L = 52 um here. The single-FFT (impulse-response) form is valid at this distance; its output pitch is lambda z / (N dx) = 52 um."
+    },
+    {
+      "id": "preset_gaussian_beam",
+      "name": "Gaussian Beam Demonstration",
+      "solver": "wave.band_limited_angular_spectrum",
+      "wavelength_m": 6.33e-07,
+      "grid": { "width": 512, "height": 512, "sample_pitch_m": 1e-05 },
+      "propagation_distance_m": 0.1,
+      "padding_factor": 2,
+      "precision": "float64_cpu_reference",
+      "notes": "Corrected: unpadded angular spectrum is alias-free only for z <= 0.081 m; band-limited ASM with 2x padding is used. Compare against the analytical Gaussian beam."
+    },
+    {
+      "id": "diagnostic_double_slit_tf_aliased",
+      "name": "Diagnostic example: aliased transfer-function Fresnel",
+      "solver": "wave.fresnel_transfer_function",
+      "wavelength_m": 5.32e-07,
+      "grid": { "width": 1024, "height": 1024, "sample_pitch_m": 5e-06 },
+      "propagation_distance_m": 0.5,
+      "padding_factor": 1,
+      "precision": "float64_cpu_reference",
+      "notes": "The original package preset. Kept to demonstrate the sampling diagnostics: it must be flagged as aliased."
+    },
+    {
+      "id": "diagnostic_gaussian_asm_unpadded",
+      "name": "Diagnostic example: unpadded angular spectrum beyond its limit",
+      "solver": "wave.angular_spectrum",
+      "wavelength_m": 6.33e-07,
+      "grid": { "width": 512, "height": 512, "sample_pitch_m": 1e-05 },
+      "propagation_distance_m": 0.1,
+      "padding_factor": 1,
+      "precision": "float64_cpu_reference",
+      "notes": "The original package preset. Kept to demonstrate the sampling diagnostics: it must be flagged."
+    }
+  ]
+}

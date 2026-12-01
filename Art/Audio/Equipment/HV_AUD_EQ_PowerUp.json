@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "HV_AUD_EQ_PowerUp",
+  "name": "Device power-up",
+  "category": "equipment",
+  "source_url": "",
+  "creator": "HOLOSPHERE VIRTUAL project (procedural synthesis)",
+  "license_id": "Project-Original",
+  "license_url": "",
+  "attribution_text": "",
+  "date_verified_utc": "2026-12-01T00:00:00Z",
+  "looping": false,
+  "loudness_notes": "Normalised to -26.0 LUFS short-term max (BS.1770-4 / EBU Tech 3341 3 s window, cue zero-padded = reading while the cue plays once in silence). Measured from the 16-bit file: integrated -24.36 LUFS, short-term max -26.00 LUFS, momentary max -21.74 LUFS, true peak -14.43 dBTP (4x oversampled), sample peak -14.43 dBFS, DC -164.0 dBFS. TPDF-dithered.",
+  "caption_or_transcript": "[Power-up tone] Device online",
+  "local_file": "Art/Audio/Equipment/HV_AUD_EQ_PowerUp.wav",
+  "description": "Rising two-octave additive tone with brightening, soft low bloom, noise swell, A5+E6 ready chime.",
+  "visual_equivalent": "Device status strip animates to cyan 'Online'; diagnostics log entry",
+  "duration_s": 3.645,
+  "channels": 1,
+  "sample_rate": 48000,
+  "bit_depth": 16,
+  "seed": 2983149068,
+  "loudness_target": {
+    "measure": "short_term_max",
+    "lufs": -26.0,
+    "tolerance_lu": 0.5,
+    "true_peak_ceiling_dbtp": -3.0
+  },
+  "measurements": {
+    "duration_s": 3.645,
+    "channels": 1,
+    "sample_rate": 48000,
+    "bit_depth": 16,
+    "integrated_lufs": -24.36,
+    "short_term_max_lufs": -26.0,
+    "momentary_max_lufs": -21.74,
+    "true_peak_dbtp": -14.43,
+    "sample_peak_dbfs": -14.43,
+    "dc_offset_dbfs": -164.04,
+    "full_scale_samples": 0,
+    "hf_above_18k_db": -76.99,
+    "spectral_centroid_hz": 519.4,
+    "tail_level_db": -49.99
+  },
+  "gates_passed": true,
+  "intended_mix": {
+    "bus": "Equipment",
+    "default_volume": 0.9,
+    "spatialization": "3D at station (Lab mode); 2D at -3 dB (Desktop mode)",
+    "attenuation_preset": "ATT_HV_Station",
+    "concurrency": "max 2, stop oldest"
+  },
+  "wav_sha256": "cff427eaa74df111e99eae93b60119dac3657a75e1b0e8a74fa9c39210871de2",
+  "provenance": {
+    "source_type": "original",
+    "method": "Deterministic procedural synthesis (additive tones, spectrally shaped noise, synthetic decaying-noise reverb). No recorded, downloaded or third-party audio; no voice.",
+    "generator": {
+      "script": "Tools/Audio/synthesize_audio.py",
+      "script_sha256_lf": "1397030979be31d02e19fe6c7e455f0fafc550fc207e43fe3f720dee5582a895",
+      "generator_version": "1.0.0",
+      "python": "3.12.10",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1"
+    }
+  }
+}

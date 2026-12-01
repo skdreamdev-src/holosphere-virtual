@@ -1,0 +1,343 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "HV_OPT_004",
+  "asset_name": "Plane Mirror Mount",
+  "asset_type": "3d_model",
+  "source_type": "original",
+  "source_url": "",
+  "creator": "HOLOSPHERE VIRTUAL project (procedural Blender script)",
+  "license_id": "Project-Original",
+  "license_url": "",
+  "attribution_required": false,
+  "attribution_text": "",
+  "commercial_use_allowed": true,
+  "modifications": "None. Generated entirely by the generator script below; no external geometry, textures or fonts.",
+  "date_verified_utc": "2026-12-01T10:24:53Z",
+  "date_acquired_utc": "2026-12-01T10:24:24Z",
+  "local_source_file": "Art/Models/HV_OPT_004/HV_OPT_004.blend",
+  "ue_asset_path": "/Game/OpticalComponents/Mirrors/SM_HV_Mirror_PlaneMount_01",
+  "verification_notes": "Validation PASSED (21/21 gates; see validation.json). Original HOLOSPHERE design; no brand marks or text logos; markings are procedural geometry. UE import test pending (Blender re-import verified).",
+  "description": "Adjustable plane-mirror mount: 50.8 mm front-surface mirror in a round cell on three kinematic balls, fixed rear disc on the family blade upright, two rear adjuster drums with engraved 20-division scales and knurled knobs. Reflecting surface in the x = 0 plane, normal -X.",
+  "category": "bench_instrument",
+  "interactive": true,
+  "dimensions_m": {
+    "x": 0.08,
+    "y": 0.1,
+    "z": 0.167
+  },
+  "bounds_m": {
+    "min": [
+      -0.04,
+      -0.05,
+      0.0
+    ],
+    "max": [
+      0.04,
+      0.05,
+      0.167
+    ]
+  },
+  "optical_axis": "+X (beam travels +X), +Z up",
+  "optical_axis_height_m": 0.125,
+  "optical_notes": {
+    "component_types": [
+      "mirror.plane"
+    ],
+    "optical_surface": "Front-surface coating, diameter 50 mm, plane x = 0, normal -X (rotate the component about Z to fold the beam).",
+    "scientific_note": "Reflectivity is a solver parameter; the adjuster scales are decorative."
+  },
+  "parts": {
+    "SM_HV_Mirror_PlaneMount_01": {
+      "ue_asset_path": "/Game/OpticalComponents/Mirrors/SM_HV_Mirror_PlaneMount_01",
+      "pivot_assembly_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pivot": "Bottom-centre of the carriage base. Mirror surface centre at (0, 0, 0.125) m, normal -X.",
+      "bounds_assembly_m": {
+        "min": [
+          -0.04,
+          -0.05,
+          0.0
+        ],
+        "max": [
+          0.04,
+          0.05,
+          0.167
+        ]
+      },
+      "dimensions_m": {
+        "x": 0.08,
+        "y": 0.1,
+        "z": 0.167
+      },
+      "triangles": {
+        "LOD0": 6412,
+        "LOD1": 2096,
+        "LOD2": 696,
+        "budget_LOD0": 20000
+      },
+      "material_slots": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_MarkingWhite",
+        "M_HV_InstrumentGray",
+        "M_HV_OpticalBlack",
+        "M_HV_EmissiveCyan",
+        "M_HV_CoatedGlass",
+        "M_HV_MirrorCoating",
+        "M_HV_MarkingDark",
+        "M_HV_MattePolymer",
+        "M_HV_MarkingAmber"
+      ],
+      "collision_hulls": 4,
+      "sockets": {
+        "SOCKET_OpticalSurface": {
+          "location_rel_pivot_m": [
+            0.0,
+            0.0,
+            0.125
+          ],
+          "rotation_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ]
+        }
+      },
+      "files": {
+        "LOD0": "SM_HV_Mirror_PlaneMount_01.fbx",
+        "LOD1": "SM_HV_Mirror_PlaneMount_01_LOD1.fbx",
+        "LOD2": "SM_HV_Mirror_PlaneMount_01_LOD2.fbx"
+      },
+      "screen_uv_groups": []
+    }
+  },
+  "triangles": {
+    "SM_HV_Mirror_PlaneMount_01": {
+      "LOD0": 6412,
+      "LOD1": 2096,
+      "LOD2": 696,
+      "budget_LOD0": 20000
+    }
+  },
+  "material_slots": [
+    "M_HV_CoatedGlass",
+    "M_HV_EmissiveCyan",
+    "M_HV_GraphiteAnodized",
+    "M_HV_InstrumentGray",
+    "M_HV_MarkingAmber",
+    "M_HV_MarkingDark",
+    "M_HV_MarkingWhite",
+    "M_HV_MattePolymer",
+    "M_HV_MirrorCoating",
+    "M_HV_OpticalBlack"
+  ],
+  "material_definitions": {
+    "M_HV_CoatedGlass": {
+      "color": "#F4FAFC",
+      "metallic": 0.0,
+      "roughness": 0.02,
+      "ior": 1.517,
+      "transmission": 1.0,
+      "note": "Optical glass, n_d=1.517, AR-coated. Preview only; author the UE material."
+    },
+    "M_HV_EmissiveCyan": {
+      "color": "#48D8E8",
+      "emission": "#48D8E8",
+      "strength": 6.0,
+      "roughness": 0.35,
+      "note": "Cyan status light (ready/normal)."
+    },
+    "M_HV_GraphiteAnodized": {
+      "color": "#1E262F",
+      "metallic": 1.0,
+      "roughness": 0.36,
+      "note": "Dark anodised aluminium. Palette token graphite #111820; PBR base lifted to #1E262F so specular reflectance (~2%) stays plausible for anodised metal."
+    },
+    "M_HV_InstrumentGray": {
+      "color": "#66727D",
+      "metallic": 1.0,
+      "roughness": 0.42,
+      "note": "Bead-blasted anodised aluminium (palette instrument gray)."
+    },
+    "M_HV_MarkingAmber": {
+      "color": "#FFB454",
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "note": "Amber index paint (non-emissive)."
+    },
+    "M_HV_MarkingDark": {
+      "color": "#0B1724",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "note": "Paint fill of engraved marks on light parts."
+    },
+    "M_HV_MarkingWhite": {
+      "color": "#EAF2F5",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "note": "Paint fill of engraved marks on dark parts."
+    },
+    "M_HV_MattePolymer": {
+      "color": "#1B232C",
+      "metallic": 0.0,
+      "roughness": 0.7,
+      "note": "Matte engineering polymer."
+    },
+    "M_HV_MirrorCoating": {
+      "color": "#E8EEF2",
+      "metallic": 1.0,
+      "roughness": 0.03,
+      "note": "Front-surface metallic mirror coating."
+    },
+    "M_HV_OpticalBlack": {
+      "color": "#050608",
+      "metallic": 0.0,
+      "roughness": 0.95,
+      "note": "Light-absorbing interior finish."
+    }
+  },
+  "collision_hull_count": 4,
+  "pivot_description": {
+    "SM_HV_Mirror_PlaneMount_01": "Bottom-centre of the carriage base. Mirror surface centre at (0, 0, 0.125) m, normal -X."
+  },
+  "lod_strategy": "Authored LODs (ADR-002, no Nanite dependence): LOD1/LOD2 rebuilt by the generator with fewer segments, fewer bevels and no fine details; separate FBX files.",
+  "units_and_axes": "Blender metres, scale 1.0, +Z up, +X forward. FBX stores centimetres (1 m = 100 UE units). UE mapping: (X, -Y, Z) * 100.",
+  "simplifications": [
+    "Tip/tilt adjusters are static geometry; tilt the component in UE.",
+    "No springs modelled."
+  ],
+  "files": [
+    {
+      "path": "Art/Models/HV_OPT_004/HV_OPT_004.blend",
+      "bytes": 277117,
+      "sha256": "ffff23962cd43e0bb4a6439aeea1b72295d01a52acb34ee84a383cfba04f0f74"
+    },
+    {
+      "path": "Art/Models/HV_OPT_004/HV_OPT_004.glb",
+      "bytes": 286712,
+      "sha256": "c7cfa77c0a8a00b04b6dcb983f0b57da089360c733379cc69d03ca97dbf4d22f"
+    },
+    {
+      "path": "Art/Models/HV_OPT_004/previews/HV_OPT_004_front.png",
+      "bytes": 267738,
+      "sha256": "63f713a24688c5e038be6f54d95b43724502e7bd08ea32dbadf30d23f72c4cef"
+    },
+    {
+      "path": "Art/Models/HV_OPT_004/previews/HV_OPT_004_sheet.png",
+      "bytes": 259490,
+      "sha256": "32ef5458710b83e7b24036d8b8e60c497735d264cff8d0cd2abe3be1e84b18eb"
+    },
+    {
+      "path": "Art/Models/HV_OPT_004/previews/HV_OPT_004_side.png",
+      "bytes": 279900,
+      "sha256": "351398402f6ec73ced3200c07a9ab6bafd50b6fd32ac8d79b9620d365485b587"
+    },
+    {
+      "path": "Art/Models/HV_OPT_004/previews/HV_OPT_004_three_quarter.png",
+      "bytes": 287703,
+      "sha256": "d5eddf320261780f8add7bf2e98f129e6c4352293b1850c59707b61edda1db5f"
+    },
+    {
+      "path": "Art/Models/HV_OPT_004/previews/HV_OPT_004_top.png",
+      "bytes": 306345,
+      "sha256": "42aca3f2008d817f9fc9caf229ef19f39ecb79c06128c79c2ae2a04c565b6b25"
+    },
+    {
+      "path": "Art/Models/HV_OPT_004/SM_HV_Mirror_PlaneMount_01.fbx",
+      "bytes": 241132,
+      "sha256": "f8d571d23cee64a629aeea70bae1efb1393fd6da749d4947fbb628a8dd316a48"
+    },
+    {
+      "path": "Art/Models/HV_OPT_004/SM_HV_Mirror_PlaneMount_01_LOD1.fbx",
+      "bytes": 86972,
+      "sha256": "9396744c28f7d9d84f043a31e310f6416d4454d10b0acc29a0755401cbc19c7d"
+    },
+    {
+      "path": "Art/Models/HV_OPT_004/SM_HV_Mirror_PlaneMount_01_LOD2.fbx",
+      "bytes": 41948,
+      "sha256": "aa10b1cb137ae05fbb18eea2427876f9a165775e1be1bbf402ccb54225b0fdba"
+    }
+  ],
+  "previews": {
+    "front": {
+      "file": "Art/Models/HV_OPT_004/previews/HV_OPT_004_front.png",
+      "seconds": 5.4
+    },
+    "side": {
+      "file": "Art/Models/HV_OPT_004/previews/HV_OPT_004_side.png",
+      "seconds": 6.0
+    },
+    "top": {
+      "file": "Art/Models/HV_OPT_004/previews/HV_OPT_004_top.png",
+      "seconds": 8.7
+    },
+    "three_quarter": {
+      "file": "Art/Models/HV_OPT_004/previews/HV_OPT_004_three_quarter.png",
+      "seconds": 6.0
+    },
+    "sheet": {
+      "file": "Art/Models/HV_OPT_004/previews/HV_OPT_004_sheet.png"
+    }
+  },
+  "generator": {
+    "script": "Tools/Blender/assets/hv_opt_004.py",
+    "library": "Tools/Blender/hv_lib.py",
+    "library_version": "1.0.0",
+    "blender_version": "5.3.0",
+    "script_sha256": "43a968150b0ee47a555f94b16c6e79834bca3f65fdb347f3d560dadc075413a1",
+    "library_sha256": "9db07a09f87f0171a6080bdcef55120ce1460e49855157c0ed13a3b6ee0b0731",
+    "build_inputs_sha256": "2c471ae28816d274b1db4345a0e2400570ca6f6d333a6c8a0bab864239d2b113"
+  },
+  "export_settings": {
+    "fbx": {
+      "use_selection": true,
+      "use_visible": false,
+      "use_active_collection": false,
+      "object_types": [
+        "EMPTY",
+        "MESH"
+      ],
+      "global_scale": 1.0,
+      "apply_unit_scale": true,
+      "apply_scale_options": "FBX_SCALE_NONE",
+      "use_space_transform": true,
+      "bake_space_transform": true,
+      "axis_forward": "-Z",
+      "axis_up": "Y",
+      "use_mesh_modifiers": true,
+      "use_mesh_modifiers_render": true,
+      "mesh_smooth_type": "FACE",
+      "colors_type": "NONE",
+      "use_subsurf": false,
+      "use_mesh_edges": false,
+      "use_tspace": false,
+      "use_triangles": true,
+      "use_custom_props": false,
+      "add_leaf_bones": false,
+      "bake_anim": false,
+      "path_mode": "AUTO",
+      "embed_textures": false,
+      "batch_mode": "OFF",
+      "use_metadata": true
+    },
+    "gltf": {
+      "export_format": "GLB",
+      "use_selection": true,
+      "export_apply": true,
+      "export_yup": true,
+      "export_materials": "EXPORT",
+      "export_cameras": false,
+      "export_lights": false,
+      "export_extras": false,
+      "export_texcoords": true,
+      "export_normals": true,
+      "export_animations": false
+    }
+  },
+  "validation": {
+    "passed": true,
+    "report": "Art/Models/HV_OPT_004/validation.json"
+  }
+}
