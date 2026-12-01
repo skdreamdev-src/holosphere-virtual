@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   Commit and push this repository, plus redacted Claude Code session transcripts, to GitHub.
 
@@ -9,7 +9,9 @@
        string listed in .git/info/sync-redactions.txt (local only, never pushed) with [REDACTED];
     2. commits all changes (if any) with the repository-local identity;
     3. creates the public GitHub repository on first run (if the owner account is logged in to gh);
-    4. pushes, using the owner's gh token for this one command only (never written to disk/config).
+    4. pushes, using the owner's gh token for this one command only (never written to disk/config), or,
+       when gh has no session for the owner, the owner's Git Credential Manager sign-in (VS Code / git
+       sign-in; non-interactive, so an expired sign-in is reported instead of prompting).
 
   It never blocks Claude: it always exits 0 and reports problems as a Stop-hook systemMessage.
 #>
@@ -116,32 +118,51 @@ if ($script:GitExit -ne 0) {
 
 # --- 3. GitHub repository + remote --------------------------------------------------------------
 $token = (& gh auth token --hostname github.com --user $Owner 2>$null | Select-Object -First 1)
-if ($LASTEXITCODE -ne 0 -or -not $token) {
-  $Messages.Add("PENDING - committed locally, not pushed: gh is not logged in as '$Owner'. Run: gh auth login -h github.com -p https -w   (sign in as $Owner)")
-  Finish
+if ($LASTEXITCODE -ne 0) { $token = $null }
+$useGcm = $false
+if (-not $token) {
+  # Fallback: the owner's sign-in stored by Git Credential Manager (git / VS Code sign-in).
+  $gcmAccounts = & git credential-manager github list 2>$null | ForEach-Object { "$_".Trim() }
+  if ($LASTEXITCODE -eq 0 -and ($gcmAccounts -contains $Owner)) { $useGcm = $true }
+  else {
+    $Messages.Add("PENDING - committed locally, not pushed: no GitHub sign-in for '$Owner' (gh or Git Credential Manager). Run: gh auth login -h github.com -p https -w   (sign in as $Owner)")
+    Finish
+  }
 }
+$gcmArgs = @('-c', 'credential.helper=', '-c', 'credential.helper=manager', '-c', "credential.https://github.com.username=$Owner")
 
 $remote = Invoke-Git remote get-url origin
 if ($script:GitExit -ne 0) {
-  $env:GH_TOKEN = $token
-  try {
-    & gh repo view "$Owner/$RepoName" --json name 2>$null | Out-Null
-    if ($LASTEXITCODE -ne 0) {
-      $out = & gh repo create "$Owner/$RepoName" --public --description $Description 2>&1 | ForEach-Object { "$_" }
-      if ($LASTEXITCODE -ne 0) { $Messages.Add("could not create $Owner/${RepoName}: $($out -join ' ')"); Finish }
-      $Messages.Add("created public repo https://github.com/$Owner/$RepoName")
-    }
-  } finally { Remove-Item Env:\GH_TOKEN -ErrorAction SilentlyContinue }
+  if ($useGcm) {
+    # gh is needed to create the repository; with only a Git Credential Manager sign-in it must already exist.
+    $null = Invoke-Git @gcmArgs ls-remote "https://github.com/$Owner/$RepoName.git"
+    if ($script:GitExit -ne 0) { $Messages.Add("PENDING - $Owner/$RepoName does not exist yet; create it (public, empty) or sign in with gh: gh auth login -h github.com -p https -w"); Finish }
+  } else {
+    $env:GH_TOKEN = $token
+    try {
+      & gh repo view "$Owner/$RepoName" --json name 2>$null | Out-Null
+      if ($LASTEXITCODE -ne 0) {
+        $out = & gh repo create "$Owner/$RepoName" --public --description $Description 2>&1 | ForEach-Object { "$_" }
+        if ($LASTEXITCODE -ne 0) { $Messages.Add("could not create $Owner/${RepoName}: $($out -join ' ')"); Finish }
+        $Messages.Add("created public repo https://github.com/$Owner/$RepoName")
+      }
+    } finally { Remove-Item Env:\GH_TOKEN -ErrorAction SilentlyContinue }
+  }
   Invoke-Git remote add origin "https://github.com/$Owner/$RepoName.git" | Out-Null
 }
 
-# --- 4. push (token supplied via env for this command only; system credential helpers bypassed) --
-$env:GH_SYNC_TOKEN = $token
-try {
-  $helper = '!f() { test $1 = get && echo username=x-access-token && echo password=$GH_SYNC_TOKEN; }; f'
-  $out = Invoke-Git -c credential.helper= -c "credential.helper=$helper" push -u origin $Branch
+# --- 4. push (gh token via env for this command only, or the owner's GCM sign-in; other helpers bypassed) --
+if ($useGcm) {
+  $out = Invoke-Git @gcmArgs push -u origin $Branch
   $pushExit = $script:GitExit
-} finally { Remove-Item Env:\GH_SYNC_TOKEN -ErrorAction SilentlyContinue }
+} else {
+  $env:GH_SYNC_TOKEN = $token
+  try {
+    $helper = '!f() { test $1 = get && echo username=x-access-token && echo password=$GH_SYNC_TOKEN; }; f'
+    $out = Invoke-Git -c credential.helper= -c "credential.helper=$helper" push -u origin $Branch
+    $pushExit = $script:GitExit
+  } finally { Remove-Item Env:\GH_SYNC_TOKEN -ErrorAction SilentlyContinue }
+}
 
 if ($pushExit -ne 0) {
   $Messages.Add("push failed: $($out -replace '\s+', ' ')")
