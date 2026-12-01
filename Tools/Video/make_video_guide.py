@@ -37,6 +37,7 @@ PHASE_IMG, RECON_IMG = (394, 556, 920, 776), (928, 556, 1380, 776)
 SAVE_FIELD = (648, 518, 1270, 545)
 LENS_AREA, LENS = (528, 384, 1248, 492), (893, 427)
 SETTINGS_LIST = (4, 820, 700, 1075)
+HELP, HELP_DIALOG = (1725, 22), (640, 388, 1282, 702)
 CAM_RESULT, CAM_INSPECTOR, CAM_DIALOG = (285, 47, 1385, 666), (1020, 77, 1920, 583), (410, 231, 1510, 850)
 CAM_LENS, CAM_SETTINGS, CAM_HOLO = (388, 157, 1388, 719), (0, 697, 680, 1080), (287, 329, 1487, 1004)
 
@@ -96,9 +97,11 @@ BEATS = [
     dict(img="g17_tour_step1", keys=[("P", "guided tour")], say="The easiest way to learn the lab is the guided tour. Press P, and a voice takes you to every station."),
     dict(img="g18_tour_step2", keys=[("P", "stop the tour"), ("F2", "back to the desktop")], say="Captions are always shown. Press P again to stop, and F 2 to return to the desktop.",
          cap="Captions are always shown. Press P again to stop, and F2 to return to the desktop."),
-    dict(card=("Remember", "Templates… to start  ·  Run (F5) to calculate  ·  F2 for the lab  ·  Ctrl+Z to undo  ·  P for the guided tour"),
-         say="That's all you need to start. Templates to begin, Run to calculate, F 2 for the lab, and Control Z to undo. Enjoy exploring.",
-         cap="Templates… to begin, Run (F5) to calculate, F2 for the lab, Ctrl+Z to undo. Enjoy exploring!"),
+    dict(img="g19_back_desktop", cur=HELP, click=True, say="Whenever you need help, click Help at the top right, or press F 1.", cap="Whenever you need help, click Help (F1) at the top right."),
+    dict(img="g20_help", hl=HELP_DIALOG, say="It opens this video, the illustrated guide, your first experiment, and the dinosaur hologram, each with one click."),
+    dict(card=("Remember", "Templates… to start  ·  Run (F5) to calculate  ·  F2 for the lab  ·  Ctrl+Z to undo  ·  F1 for help"),
+         say="That's all you need to start. Templates to begin, Run to calculate, F 2 for the lab, Control Z to undo, and F 1 for help. Enjoy exploring.",
+         cap="Templates… to begin, Run (F5) to calculate, F2 for the lab, Ctrl+Z to undo, F1 for help. Enjoy exploring!"),
 ]
 GAP = 0.45  # silence after each line, seconds
 

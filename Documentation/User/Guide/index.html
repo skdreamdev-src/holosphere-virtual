@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HoloSphere Beginner's Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: learning to use a program, calm and exact
+   IDEA the quick-start card packed with a lab instrument: front-panel map, numbered procedures, key legend
+   PICTURE the program's real main screen with six numbered zones, large, in the instrument-navy band
+   COLOUR navy #0b1724 band (the program's own colour), white or night page, instrument cyan/teal, amber markers
+   TYPE Space Grotesk 600 + IBM Plex Sans
+   LAYOUT laptop: title row, screenshot two thirds + zone list one third; phone: title, screenshot, list */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a111c);--ink:light-dark(#0b1724,#e6eef6);--muted:light-dark(#465667,#9fb0c1);--teal:light-dark(#08707e,#5fdcea);--panel:light-dark(#f0f5f8,#111c2a);--rule:light-dark(#d5dfe7,#25344a);--amber:#ffb454;--navy:#0b1724}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:"Space Grotesk","IBM Plex Sans",sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0}
+h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:10px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 12px}
+a{color:var(--teal)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--navy);color:#e8f1f8;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.4rem)}
+.hero h1{font-size:clamp(34px,5vw,52px);max-width:16ch}
+.lead{font-size:18px;max-width:62ch;color:#c9d8e6;margin:14px 0 24px}
+.video{margin:0 0 34px;max-width:1100px}
+.video video{display:block;width:100%;aspect-ratio:16/9;background:#000;border:1px solid #2a4360;border-radius:8px}
+.video p{font-size:14px;color:#9fb6cb;margin:8px 0 0}
+.map{display:grid;gap:22px}
+.map img,.shot img{display:block;width:100%;height:auto;border:1px solid #2a4360;border-radius:6px}
+figcaption{font-size:14px;color:#9fb6cb;margin-top:8px}
+.shot figcaption{color:var(--muted)}
+.zones{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.zones li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}
+.badge{width:30px;height:30px;border-radius:50%;background:var(--amber);color:var(--navy);font:600 16px/30px "Space Grotesk",sans-serif;text-align:center}
+.zones b{display:block;color:#ffffff}
+.zones span{color:#bcd0e2;font-size:15px}
+@media(min-width:1000px){.map{grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);align-items:start}}
+.intro{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
+.intro div{background:var(--panel);border-radius:8px;padding:16px 18px}
+.intro b{display:block;font-family:"Space Grotesk",sans-serif;font-size:18px;margin-bottom:4px}
+.two{display:grid;gap:28px}
+@media(min-width:960px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}.two .shot{position:sticky;top:16px}}
+ol.steps{list-style:none;counter-reset:s;margin:16px 0;padding:0;display:grid;gap:14px}
+ol.steps>li{counter-increment:s;display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px}
+ol.steps>li::before{content:counter(s);width:32px;height:32px;border-radius:50%;border:2px solid var(--teal);color:var(--teal);font:600 16px/28px "Space Grotesk",sans-serif;text-align:center}
+ol.steps b{display:block}
+kbd{font:600 14px/1.2 ui-monospace,Consolas,monospace;border:1px solid var(--rule);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--panel);white-space:nowrap}
+.btn{font-weight:600;white-space:nowrap;border-radius:4px;padding:0 5px;background:var(--panel);border:1px solid var(--rule)}
+.note{background:var(--panel);border-radius:8px;padding:14px 18px;margin:16px 0}
+.note b{color:var(--teal)}
+.strip{overflow-x:auto;margin:14px 0 4px;border:1px solid var(--rule);border-radius:6px;background:#141e2b}
+.strip img{display:block;min-width:760px;width:100%;height:auto}
+.pair{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));margin:16px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--rule)}
+th{font-weight:600;color:var(--muted)}
+td:first-child{white-space:nowrap}
+.cols{display:grid;gap:28px}
+@media(min-width:900px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.alt{background:var(--panel)}
+.alt .note,.alt .intro div,.alt kbd,.alt .btn{background:var(--bg)}
+dl{display:grid;gap:4px 24px;margin:12px 0 0}
+dt{font-weight:600}
+dd{margin:0 0 10px;color:var(--muted)}
+@media(min-width:760px){dl{grid-template-columns:max-content minmax(0,1fr)}dd{margin:0;padding-bottom:10px}}
+.foot{font-size:14px;color:var(--muted);border-top:1px solid var(--rule)}
+@media(max-width:600px){table{font-size:14px}th,td{padding:7px 5px}td:first-child{white-space:normal}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:2px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--muted)}}
+</style>
+
+</head>
+<body>
+<header class="band hero">
+  <div class="wrap">
+    <h1>HoloSphere Beginner's Guide</h1>
+    <p class="lead">HOLOSPHERE VIRTUAL is a virtual optics lab. You line up light sources, slits and lenses, press <b>Run</b>, and the computer works out what the light does. Watch the 3-minute video first, then use the written steps below at your own pace.</p>
+    <div class="video">
+      <video controls preload="metadata" playsinline poster="video/poster.jpg" src="video/holosphere_video_guide_720p.mp4"></video>
+      <p>Video guide, 3 min 26 s, spoken narration with captions: the main screen, your first experiment, the dinosaur hologram and saving, the 3D laboratory, and where to find help. Every screen is the real program.</p>
+    </div>
+    <div class="map">
+      <figure style="margin:0">
+        <img src="img/main_map.jpg" alt="The main screen of HOLOSPHERE VIRTUAL with six numbered zones: 1 top bar, 2 parts list, 3 parts library, 4 workspace with tabs and result picture, 5 Inspector panel, 6 history and settings">
+        <figcaption>The main screen (desktop view). The numbers match the list.</figcaption>
+      </figure>
+      <ol class="zones">
+        <li><span class="badge">1</span><div><b>Top bar</b><span>Start a project, pick a ready-made experiment (<em>Templates…</em>), save, and press <em>Run (F5)</em> to calculate. <em>Enter Laboratory (F2)</em> opens the 3D lab.</span></div></li>
+        <li><span class="badge">2</span><div><b>Parts in your experiment</b><span>Everything on your virtual bench, in order. Click a name to select it; untick it to switch it off.</span></div></li>
+        <li><span class="badge">3</span><div><b>Parts you can add</b><span>Click any “+” button to put that part on the bench after the last one.</span></div></li>
+        <li><span class="badge">4</span><div><b>Workspace</b><span>Four tabs: <em>Optical Layout</em> (the bench seen from above), <em>Results</em> (the picture the calculation made), <em>Hologram Studio</em> and <em>Research</em>.</span></div></li>
+        <li><span class="badge">5</span><div><b>Settings of the selected part</b><span><em>Inspector</em> shows the numbers of the part you clicked. <em>Simulation</em> holds the calculation settings; <em>Diagnostics</em> says what is missing before a run.</span></div></li>
+        <li><span class="badge">6</span><div><b>History and Settings</b><span>Every run you made, <em>Export report</em>, and the <em>Settings</em> tab (text size, sound, VR).</span></div></li>
+      </ol>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap intro">
+    <div><b>Two views, one project</b>The desktop view (above) is where you build and calculate. The 3D lab shows the same project as a room you can walk through. <kbd>F2</kbd> switches between them.</div>
+    <div><b>Nothing can break</b>Everything is calculated on your computer; no real device is involved. <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes any change, and <em>Templates…</em> always gives you a fresh start.</div>
+    <div><b>Every run is kept</b>Each calculation is stored in History with all its settings, so you can go back, compare two runs or export a report.</div>
+  </div>
+</section>
+
+<section class="band alt" id="first">
+  <div class="wrap two">
+    <div>
+      <h2>Your first experiment: light through two slits</h2>
+      <p>Light passing two narrow slits spreads out, the two beams overlap, and a row of bright and dark stripes appears on a screen. You will make that pattern, then move the slits apart and watch the stripes change.</p>
+      <ol class="steps">
+        <li><div><b>Open a ready-made experiment</b>Click <span class="btn">Templates…</span> in the top bar. Under <em>Double-Slit Interference</em> click <span class="btn">Create</span>. Three parts appear in the list on the left (zone 2): a green light source, the double slit and a screen.</div></li>
+        <li><div><b>Run it</b>Click <span class="btn">Run (F5)</span> or press <kbd>F5</kbd>. After about a second you hear a chime and see “Simulation complete” at the bottom of the window.</div></li>
+        <li><div><b>Read the result</b>The <em>Results</em> tab opens (zone 4). The striped band is the pattern on the screen: bright where the two waves add up, dark where they cancel. The green line <em>Validation: WITHIN TOLERANCE</em> means the result agrees with the textbook formula.</div></li>
+        <li><div><b>Change the slits</b>In the left list click <em>Double slit</em>. Its numbers appear in the Inspector on the right (zone 5). Find the slit separation (the distance between the two slits, 250 µm at the start), type <kbd>0.5 mm</kbd> and press <kbd>Enter</kbd>. A value that is not allowed is refused, and the reason appears under the field.</div></li>
+        <li><div><b>Run again and compare</b>Press <kbd>F5</kbd>. The stripes are now closer together: twice the separation gives half the stripe spacing. In History (zone 6) press <span class="btn">A</span> on one run and <span class="btn">B</span> on the other to compare them.</div></li>
+        <li><div><b>Save your work</b>Click <span class="btn">Save As…</span>, type a name and confirm. Projects go to <em>Documents › HOLOSPHERE VIRTUAL › Projects</em>; next time use <span class="btn">Open…</span>.</div></li>
+      </ol>
+    </div>
+    <figure class="shot" style="margin:0">
+      <div class="strip"><img src="img/topbar.jpg" alt="The top bar buttons: New, Templates, Open, Save, Save As, Undo, Redo, Run (F5), Cancel, View: Scientific, Enter Laboratory (F2)"></div>
+      <figcaption>The top bar. <em>Templates…</em> and <em>Run (F5)</em> are the two buttons you need most; <em>Cancel</em> (or <kbd>Esc</kbd>) stops a long run.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="hologram">
+  <div class="wrap two">
+    <div>
+      <h2>Make a hologram</h2>
+      <p>Here a hologram is a pattern calculated so that light passing through it forms a picture you chose, for example a wild world full of dinosaurs.</p>
+      <ol class="steps">
+        <li><div><b>Open the studio</b>Click the <em>Hologram Studio</em> tab (zone 4).</div></li>
+        <li><div><b>Choose a picture</b>Next to <em>Picture</em> pick <em>Wild world (dinosaurs)</em> (already selected), <em>T. rex</em> or <em>Wild animals (savanna)</em>. The <em>Pattern</em> row has simple test shapes: 'HOLO' letters, point grid, ring and checkerboard.</div></li>
+        <li><div><b>Generate</b>Click <span class="btn">Generate hologram</span>. The left image is the hologram itself, the “phase map”; it looks like coloured noise. The right image is what the computer rebuilds from it: the sauropod, the T. rex, the triceratops, flying pterosaurs and a smoking volcano appear.</div></li>
+        <li><div><b>See it in 3D</b>Press <kbd>F2</kbd> and walk to the central chamber, or press <kbd>P</kbd> for the guided tour. Your hologram floats inside the glass sphere. <kbd>C</kbd> switches to the cinematic view, which stacks it in depth (decoration only).</div></li>
+        <li><div><b>Keep the pictures</b><span class="btn">Export phase map (PNG)</span> saves both images in <em>Documents › HOLOSPHERE VIRTUAL › Exports</em>.</div></li>
+      </ol>
+      <p class="note"><b>Good to know.</b> The rebuilt picture is calculated, not photographed. A clean result here does not prove that a real device would work the same way, and the program says so next to the numbers.</p>
+    </div>
+    <div class="shot">
+      <figure style="margin:0 0 16px"><img src="img/holo.jpg" alt="Hologram Studio tab: picture and pattern buttons, the noisy-looking phase map on the left and the rebuilt dinosaur world on the right"><figcaption>Hologram Studio: the phase map (left) and the rebuilt dinosaur world (right).</figcaption></figure>
+      <figure style="margin:0"><img src="img/chamber_cinematic.jpg" alt="The central chamber in cinematic view: the dinosaur hologram stacked in depth inside the glass sphere"><figcaption>The same hologram in the lab's glass sphere, cinematic view.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="lens">
+  <div class="wrap two">
+    <div>
+      <h2>Another experiment: focusing with a lens</h2>
+      <ol class="steps">
+        <li><div><b>Load it</b><span class="btn">Templates…</span> → <em>Thin-Lens Focusing</em> → <span class="btn">Create</span>.</div></li>
+        <li><div><b>Look from above</b>Click the <em>Optical Layout</em> tab. Yellow rays come from the left, pass the lens and meet at the sensor on the right.</div></li>
+        <li><div><b>Run it</b>Press <kbd>F5</kbd>. <em>Results</em> reports where the rays focus.</div></li>
+        <li><div><b>Move things</b>Back in <em>Optical Layout</em>, drag the lens with the mouse and run again. Click <span class="btn">+ Thin Lens</span> in the library (zone 3) to add a second lens.</div></li>
+      </ol>
+      <p>In the layout: mouse wheel zooms, right-drag moves the view, <kbd>F</kbd> fits everything in view, arrow keys nudge the selected part (<kbd>Shift</kbd> for ten times more), <kbd>R</kbd> rotates, <kbd>Delete</kbd> removes. <span class="btn">Align to source axis</span> puts every part back on the beam line.</p>
+    </div>
+    <figure class="shot" style="margin:0"><img src="img/layout.jpg" alt="Optical Layout tab: a bundle of yellow rays from the left passes a lens and converges on a sensor on the right"><figcaption>Optical Layout: ray bundle, 100 mm lens and the sensor where the rays meet.</figcaption></figure>
+  </div>
+</section>
+
+<section class="band" id="lab">
+  <div class="wrap">
+    <h2>Walk through the 3D laboratory</h2>
+    <p style="max-width:70ch">Click <span class="btn">Enter Laboratory (F2)</span>. The same project now stands in a 3D research lab: your parts are on the optical bench, and each station shows a result on its screen. The easiest start is the guided tour: press <kbd>P</kbd> and a voice walks you through all eight stations, with captions on screen.</p>
+    <div class="pair">
+      <figure class="shot" style="margin:0"><img src="img/bench.jpg" alt="The optical bench station: a large screen showing the rays, and the parts standing on a breadboard table"><figcaption>The optical bench: your parts at true size.</figcaption></figure>
+      <figure class="shot" style="margin:0"><img src="img/chamber.jpg" alt="The central chamber: a glass sphere on a glowing base showing the dinosaur hologram"><figcaption>The central chamber shows your latest hologram, here the dinosaur world.</figcaption></figure>
+    </div>
+    <div class="cols">
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Key</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> + mouse</td><td>walk and look around</td></tr>
+            <tr><td><kbd>E</kbd></td><td>use what you look at: open a station, select a part on the bench</td></tr>
+            <tr><td><kbd>Space</kbd></td><td>jump (teleport) to the floor spot you look at</td></tr>
+            <tr><td><kbd>Z</kbd> / <kbd>X</kbd></td><td>turn left / right in steps</td></tr>
+            <tr><td><kbd>[</kbd> / <kbd>]</kbd></td><td>move the selected part along the bench</td></tr>
+            <tr><td><kbd>P</kbd></td><td>start or stop the guided tour</td></tr>
+            <tr><td><kbd>C</kbd></td><td>scientific or cinematic view (cinematic effects are decoration; the data stay the same)</td></tr>
+            <tr><td><kbd>H</kbd></td><td>help on screen</td></tr>
+            <tr><td><kbd>Esc</kbd></td><td>close a station panel</td></tr>
+            <tr><td><kbd>F2</kbd> or <kbd>Tab</kbd></td><td>back to the desktop view</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <p class="note"><b>Feeling dizzy?</b> Open <em>Settings</em> (bottom panel) and set <em>Locomotion</em> to <em>TELEPORT</em>: you then move only by jumping with <kbd>Space</kbd>. Snap turning and a wider field of view also help.</p>
+        <p class="note"><b>Keys do nothing?</b> Click once inside the window so it has the keyboard focus.</p>
+        <p class="note"><b>Have a VR headset?</b> Start its software (for example SteamVR) before the program, then use <em>Settings › Virtual reality › Enter VR</em>. Without a headset this section only explains why it is not available.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="settings">
+  <div class="wrap cols">
+    <div>
+      <h2>Settings worth knowing</h2>
+      <p>Bottom panel → <em>Settings</em> tab. Changes apply at once.</p>
+      <table><tbody>
+        <tr><td>UI scale</td><td>bigger or smaller text and buttons</td></tr>
+        <tr><td>High-contrast mode</td><td>black background, white text, yellow highlights</td></tr>
+        <tr><td>Colour map</td><td><em>Cividis</em> is easier with colour-vision deficiency</td></tr>
+        <tr><td>Low effects</td><td>faster on a slow or integrated graphics card</td></tr>
+        <tr><td>Captions</td><td>text for every sound and spoken line</td></tr>
+        <tr><td>Bundled narration voice</td><td>the tour voice on or off</td></tr>
+        <tr><td>Mute all and volumes</td><td>sound is never needed for the science</td></tr>
+        <tr><td>Locomotion, snap turn, speed</td><td>comfort in the 3D lab</td></tr>
+      </tbody></table>
+    </div>
+    <div>
+      <h2>Desktop keys</h2>
+      <div class="scroll"><table><tbody>
+        <tr><td><kbd>F5</kbd></td><td>run the calculation</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>cancel a running calculation</td></tr>
+        <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>undo / redo</td></tr>
+        <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>save</td></tr>
+        <tr><td><kbd>F2</kbd></td><td>go to the 3D lab</td></tr>
+        <tr><td><kbd>Tab</kbd></td><td>select the next part (in Optical Layout)</td></tr>
+        <tr><td><kbd>R</kbd> / <kbd>Delete</kbd></td><td>rotate / remove the selected part</td></tr>
+        <tr><td><kbd>F</kbd></td><td>fit the whole layout in view</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="files">
+  <div class="wrap cols">
+    <div>
+      <h2>Where your files go</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>What</th><th>Folder</th></tr></thead>
+        <tbody>
+          <tr><td>Projects (Save As…)</td><td>Documents › HOLOSPHERE VIRTUAL › Projects</td></tr>
+          <tr><td>Autosaves, every 2 minutes</td><td>listed in <em>Open…</em></td></tr>
+          <tr><td>Reports (Export report)</td><td>Documents › HOLOSPHERE VIRTUAL › Reports</td></tr>
+          <tr><td>Hologram pictures</td><td>Documents › HOLOSPHERE VIRTUAL › Exports</td></tr>
+          <tr><td>Your own voice recordings</td><td>Documents › HOLOSPHERE VIRTUAL › Narration</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div>
+      <h2>Words you will see</h2>
+      <dl>
+        <dt>Wavelength</dt><dd>the colour of light, given as a length; green is about 532 nm</dd>
+        <dt>Interference fringes</dt><dd>bright and dark stripes where light waves add up or cancel</dd>
+        <dt>Focal length</dt><dd>how far behind a lens parallel light meets</dd>
+        <dt>Hologram (CGH)</dt><dd>computer-generated hologram: a pattern calculated to rebuild a picture</dd>
+        <dt>Phase map</dt><dd>the hologram pattern itself; each colour is how much it delays the light</dd>
+        <dt>Within tolerance</dt><dd>the result agrees with a known formula</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="help">
+  <div class="wrap">
+    <h2>If something goes wrong</h2>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>What you see</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr><td data-l="What you see">Run (F5) is grey or nothing happens</td><td data-l="What to do">A run may still be going (watch the top bar), or a part is missing. Open the <em>Diagnostics</em> tab on the right; it says what the next run needs.</td></tr>
+        <tr><td data-l="What you see">A number is refused</td><td data-l="What to do">It is outside the allowed range or has no unit. Read the reason under the field and type the unit, for example <kbd>532 nm</kbd> or <kbd>0.25 mm</kbd>.</td></tr>
+        <tr><td data-l="What you see">A warning about sampling or aliasing</td><td data-l="What to do">The calculation grid is too coarse for that distance. Follow the suggestion in the warning, or choose <em>Auto</em> as the method in the <em>Simulation</em> tab.</td></tr>
+        <tr><td data-l="What you see">The 3D lab is slow</td><td data-l="What to do">Settings → <em>Low effects</em>.</td></tr>
+        <tr><td data-l="What you see">No sound</td><td data-l="What to do">Settings → check <em>Mute all</em> and the volume sliders. Everything also has captions.</td></tr>
+        <tr><td data-l="What you see">The program closed before I saved</td><td data-l="What to do">Click <em>Open…</em>: autosaves are listed there. Open one, then <em>Save As…</em>.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">Offline copy shipped with the program (Documentation/User/Guide). Full reference: <em>USER_GUIDE.md</em> and <em>TROUBLESHOOTING.md</em> in the program folder; in the program press <b>Help (F1)</b>. Everything in HOLOSPHERE VIRTUAL is simulated; it does not describe or control any real hardware.</div>
+</footer>
+
+</body>
+</html>

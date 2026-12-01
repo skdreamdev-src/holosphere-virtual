@@ -570,7 +570,12 @@ void AHoloLabPlayerController::TickScreenshotTour(float DeltaTime)
 			{ 56.0f, [Shot]() { Shot(TEXT("g18_tour_step2")); } },
 			{ 57.0f, [this]() { StopGuidedDemonstration(); SetLabMode(false); Shell->SelectCenterTab(0); } },
 			{ 59.0f, [Shot]() { Shot(TEXT("g19_back_desktop")); } },
-			{ 60.0f, []() { FPlatformMisc::RequestExit(false, TEXT("HoloGuideCapture finished")); } } };
+			{ 59.5f, [this]() { Shell->OpenDialog(SHoloDesktopShell::EDialog::Help); } },
+			{ 61.0f, [Shot]() { Shot(TEXT("g20_help")); } },
+			{ 61.5f, [this]() { Shell->OpenDialog(SHoloDesktopShell::EDialog::Welcome); } },
+			{ 63.0f, [Shot]() { Shot(TEXT("g21_welcome")); } },
+			{ 63.5f, [this]() { Shell->OpenDialog(SHoloDesktopShell::EDialog::None); } },
+			{ 64.0f, []() { FPlatformMisc::RequestExit(false, TEXT("HoloGuideCapture finished")); } } };
 	}
 	static TArray<FStep> TourSteps;
 	TArray<FStep>& Steps = bGuideCapture ? GuideSteps : TourSteps;

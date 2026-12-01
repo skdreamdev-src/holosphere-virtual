@@ -8,13 +8,13 @@ Environment for every result below: UE 5.8.3 launcher build, MSVC 14.44.35229, W
 
 | Check | Command | Result |
 |---|---|---|
-| Standalone science tests | `Tools/Build/run_standalone_tests.ps1` | **88 tests, 0 failed, 8,908 checks, 4.3 s** (includes real Blender exports in `Tests/Fixtures/Models`) |
+| Standalone science tests | `Tools/Build/run_standalone_tests.ps1` | **90 tests, 0 failed, 8,932 checks, 4.3 s** (includes real Blender exports in `Tests/Fixtures/Models` and the picture holograms) |
 | Editor build | `Tools/Build/build_and_test.ps1` (UBT HoloSphereVirtualEditor Win64 Development) | **Succeeded** |
-| UE automation, headless | `-nullrhi`, filter `HoloSphere` | **119 passed, 0 failed** (the GPU test reports SKIPPED without an RHI) |
+| UE automation, headless | `-nullrhi`, filter `HoloSphere` | **122 passed, 0 failed** (the GPU test reports SKIPPED without an RHI) |
 | UE automation, real GPU | `-RenderOffscreen`, filter `HoloSphere.GPU+HoloSphere.Lab+HoloSphere.Laboratory` | **3 passed** (GPU vs CPU angular spectrum; desktop/lab parity; VR rig, input and fallback) |
-| Shipping package | `Tools/Build/package.ps1 -Config Shipping` (with `-prereqs`; waits for other UBT/UAT instances on this shared PC) | **Succeeded**, 407 MB, 262 s (textures, voice, OpenXR) |
-| Dependency audit | `Tools/Build/audit_package.ps1 -Config Shipping` | **PASS**: 18 binaries (now including the OpenXR loader), 129 imports (119 Windows, 6 packaged, 4 VC++ runtime); `vc_redist.x64.exe` staged (`Documentation/Release/DEPENDENCY_AUDIT_SHIPPING.txt`) |
-| Packaged smoke test | Shipping package copied to `C:\HoloInstallTest`, launcher `HoloSphereVirtual.exe -HoloScreenshotTour` | **exit 0 in 70 s**: wave run, CGH generation and ray trace executed, laboratory walkthrough with textured materials, guided demonstration start/stop, 10 screenshots (`Documentation/Media/Screenshots/PackagedShipping`); bundled narration files staged under `HoloSphereVirtual/Art/Audio/Voice` |
+| Shipping package | `Tools/Build/package.ps1 -Config Shipping` (with `-prereqs`; waits for other UBT/UAT instances on this shared PC) | **Succeeded**, 418 MB (offline guide and video guide included) |
+| Dependency audit | `Tools/Build/audit_package.ps1 -Config Shipping` | **PASS**: 18 binaries (including the OpenXR loader), 129 imports (119 Windows, 6 packaged, 4 VC++ runtime); `vc_redist.x64.exe` staged (`Documentation/Release/DEPENDENCY_AUDIT_SHIPPING.txt`) |
+| Installer round trip | `Tools/Build/make_installer.ps1` → `Install HOLOSPHERE VIRTUAL.cmd -Quiet -NoLaunch` | **PASS**: per-user install (program, guide, voice, uninstaller), Desktop + 4 Start-menu shortcuts, Settings › Apps entry; installed copy ran `-HoloScreenshotTour` (exit 0, 10 screenshots, dinosaur hologram in the chamber); uninstall removed files, shortcuts and entry and kept the projects; reinstall OK. Download ZIP 280 MB |
 | Screenshot tour (editor, `-game -RenderOffscreen`) | `UnrealEditor.exe … -game -HoloScreenshotTour` | 10 screenshots in `Documentation/Media/Screenshots`; the log shows the bundled voice `Art/Audio/Voice/tour_step_1.wav` playing (6.23 s) and step 1 lasting 7.00 s |
 
 Test reports are written to `Saved/TestReports/<timestamp>/` (build log, automation log, JSON summary).
@@ -218,4 +218,28 @@ In-app model import (added 2026-12-01): the inspector's "Custom 3D model" sectio
 - Screenshots 02, 06a, 06b and 08 now show the dinosaur hologram, and the video guide was re-recorded with it.
 
 **Known issues:** single-plane holograms of flat pictures; the depth effect in the chamber is cinematic only.
+
+---
+## Beginner help and installer (2026-12-01, "complete this project end to end")
+**Objective:** let a first-time user install, start and learn the program without outside help.
+
+**Delivered:**
+- **Help panel:** a Help (F1) button at the top right and a first-start welcome panel, which is skipped in unattended runs. It offers:
+  - the bundled video guide, which opens in the default player;
+  - the offline illustrated guide (`Documentation/User/Guide`, staged with the program), which opens in the browser;
+  - "Start my first experiment", which loads the double slit and runs it;
+  - "Show me the dinosaur hologram", which uses the CGH template with the SLM at 512 × 512 and the wild-world picture.
+- **Video guide:** re-recorded from real captures with the Help panel; 3 min 26 s, narrated by the bundled voice, with captions.
+- **Per-user installer:**
+  - `Tools/Build/make_installer.ps1` builds the setup folder and ZIP from Tools/Installer;
+  - the install script handles shortcuts, the Apps entry and the VC++ runtime check;
+  - the uninstaller keeps the user's projects and deletes only a folder that holds the program;
+  - `package.ps1` waits for the engine-wide UBT/UAT locks on this shared PC.
+
+**Tests / evidence:** `HoloSphere.UI.HelpWelcomeAndGuide` covers the bundled files, the help actions and the 512² dinosaur hologram (correlation > 0.8). The full suites, package, audit and an installer round trip (install, run, uninstall, install) are listed in the verification summary.
+
+**Known issues:**
+- A genuinely clean PC is still untested (Windows Sandbox needs administrator rights and a reboot; `Tools/Build/sandbox_install_test.ps1` is ready).
+- VR is not verified in a headset.
+- The voice is English only and has had no human listening pass.
 

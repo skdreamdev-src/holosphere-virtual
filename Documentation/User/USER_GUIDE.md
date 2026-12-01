@@ -4,7 +4,16 @@ HOLOSPHERE VIRTUAL is a virtual optics laboratory: you arrange simulated optical
 
 New to the program? Watch the 3-minute video guide first: `Documentation/Media/Video/HOLOSPHERE_Video_Guide.mp4` (narrated, with captions).
 
-## 1. Starting
+## 1. Installing and starting
+**Install:** unpack the download and double-click `Install HOLOSPHERE VIRTUAL.cmd`.
+- It installs the program for your Windows user, so you need no administrator rights.
+- It adds shortcuts on the Desktop and in the Start menu: the program, the video guide, the beginner's guide, and an uninstaller.
+- It also installs the Microsoft Visual C++ runtime if it is missing; Windows asks for permission first.
+
+**Uninstall:** use Start menu › HOLOSPHERE VIRTUAL › Uninstall, or Settings › Apps. Your projects are kept.
+
+**Help:** the first start shows a welcome panel with the video guide, the illustrated guide, a one-click first experiment and the dinosaur hologram. **Help (F1)**, at the top right, opens the same panel at any time.
+
 Run `HoloSphereVirtual.exe`. The application opens on the **desktop** view. Press **F2** (or the *Enter Laboratory* button) to walk through the **laboratory**; press **F2** or **Tab** there to return. Both views show the same project and the same results.
 
 ## 2. Your first experiment (about two minutes)

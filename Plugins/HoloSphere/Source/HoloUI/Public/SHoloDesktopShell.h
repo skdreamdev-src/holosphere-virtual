@@ -24,7 +24,7 @@ public:
 	/** Shows a caption line for a few seconds (audio cues and narration always have a text equivalent). */
 	void ShowCaption(const FString& Text);
 
-	enum class EDialog : uint8 { None, Open, SaveAs, Templates };
+	enum class EDialog : uint8 { None, Open, SaveAs, Templates, Help, Welcome };
 	void OpenDialog(EDialog Which);
 	void SelectCenterTab(int32 Index) { CenterTab = Index; }
 	void SelectRightTab(int32 Index) { RightTab = Index; }   // 0 Inspector, 1 Simulation, 2 Diagnostics, 3 Assumptions
@@ -32,6 +32,15 @@ public:
 
 	virtual FReply OnPreviewKeyDown(const FGeometry& MyGeometry, const FKeyEvent& InKeyEvent) override;
 	virtual bool SupportsKeyboardFocus() const override { return true; }
+
+	/** Bundled beginner material (Documentation/User/Guide, staged with the application). */
+	static FString GetGuideDir();
+	/** Opens a file of the bundled guide (index.html, video/...) in the system's default application; false with a reason. */
+	static bool OpenGuideFile(const FString& RelativePath, FString& OutError);
+	/** Replaces the project with an experiment template and prepares the matching run request. */
+	bool CreateFromTemplate(const FString& TemplateId);
+	/** Loads the hologram template at 512 x 512 and generates the "Wild world (dinosaurs)" picture hologram. */
+	void ShowDinosaurHologram();
 
 	/** Draws the captions on top of whatever is visible (also used by the laboratory HUD). */
 	static TSharedRef<SWidget> MakeCaptionOverlay(TSharedRef<TArray<TPair<double, FString>>> Captions, TSharedPtr<FHoloUIContext> Ctx);

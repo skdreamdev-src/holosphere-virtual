@@ -22,6 +22,7 @@ You are the senior UE5 architect, C++ and scientific-computing engineer, technic
 - Spec: package folder updated to the owner's complete edition (adds a generated concept board, mood reference only); conflicts recorded in `Documentation/Architecture/DATA_ERRATA.md`.
 - Lab restyled to the concept board (ADR-015): navy room, fixed +0.5 EV exposure, halo ring + projection base + 1 m glass sphere around the chamber display.
 - Closed 2026-12-01 (second pass, "complete without any condition"): in-app glTF 2.0/binary FBX import with own readers + DEFLATE (ADR-017, fixtures in `Tests/Fixtures/Models`), bundled synthetic narration voice (Piper, CC0-trained `en_US-mike-medium`, ADR-018, `Art/Audio/Voice`), procedural world-aligned textures (ADR-019, `Tools/Textures`), OpenXR VR mode (ADR-016).
+- Closed 2026-12-01 (third pass): dinosaur/savanna picture holograms (default CGH target `wild_world`), in-app Help (F1) + first-start welcome, bundled offline guide + video guide (`Tools/Video/make_video_guide.py`, frames from `-HoloGuideCapture`), per-user installer (`Tools/Build/make_installer.ps1`).
 - Open items: install on a clean machine (none available here; dependency audit passes), VR verified only without a headset (no OpenXR runtime here), no human listening pass of the voice, narration in English only.
 - Shared PC: other sessions run UE builds here. UBT allows one instance per engine, so use `-WaitMutex`; `package.ps1` pre-builds with it and retries BuildCookRun. Never stop processes that belong to other projects.
 

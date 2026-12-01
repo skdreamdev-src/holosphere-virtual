@@ -13,10 +13,14 @@ presented through a professional desktop interface and an immersive first-person
 ![Laboratory chamber](Documentation/Media/Screenshots/06a_lab_chamber_scientific.png)
 
 ## Status
-Milestones M00–M11 are implemented: see [`Documentation/Milestones/MILESTONE_REPORTS.md`](Documentation/Milestones/MILESTONE_REPORTS.md) and the [QA checklist status](Documentation/Milestones/QA_STATUS.md). Final verification: 88 standalone science tests, 119 Unreal automation tests (headless) plus the GPU-vs-CPU, lab-parity and VR-rig tests on a real GPU, Shipping package built with prerequisites, dependency audit passed, packaged tour run from a separate folder. Known limitations: [`LIMITATIONS_REGISTER.md`](Documentation/Science/LIMITATIONS_REGISTER.md). Also included: model import in the application (OBJ, glTF 2.0, binary FBX), a bundled synthetic narration voice, procedural world-aligned surface textures and an OpenXR VR mode (not yet verified on a headset).
+Milestones M00–M11 are implemented: see [`Documentation/Milestones/MILESTONE_REPORTS.md`](Documentation/Milestones/MILESTONE_REPORTS.md) and the [QA checklist status](Documentation/Milestones/QA_STATUS.md). Final verification: 90 standalone science tests, 122 Unreal automation tests (headless) plus the GPU-vs-CPU, lab-parity and VR-rig tests on a real GPU, Shipping package built with prerequisites, dependency audit passed, packaged tour run from a separate folder. Known limitations: [`LIMITATIONS_REGISTER.md`](Documentation/Science/LIMITATIONS_REGISTER.md). Also included: model import in the application (OBJ, glTF 2.0, binary FBX), a bundled synthetic narration voice, procedural world-aligned surface textures and an OpenXR VR mode (not yet verified on a headset).
 
 ## Using it
-- [Video guide](Documentation/Media/Video/HOLOSPHERE_Video_Guide.mp4) (3 min, narrated, captions; [subtitles](Documentation/Media/Video/HOLOSPHERE_Video_Guide.srt); regenerate with `Tools/Video/make_video_guide.py`)
+- **Install:**
+  - `Tools/Build/package.ps1 -Config Shipping`, then `Tools/Build/make_installer.ps1`, gives `Saved/Packages/Installer/HOLOSPHERE_VIRTUAL_Setup_<version>.zip`.
+  - End users unpack it and double-click `Install HOLOSPHERE VIRTUAL.cmd`. It is a per-user install with Desktop and Start-menu shortcuts and an Apps entry; no administrator rights are needed.
+- **In the program:** **Help (F1)** opens the video guide, the illustrated guide (bundled offline in `Documentation/User/Guide`) and one-click starters.
+- [Video guide](Documentation/Media/Video/HOLOSPHERE_Video_Guide.mp4) (3½ min, narrated, captions; [subtitles](Documentation/Media/Video/HOLOSPHERE_Video_Guide.srt); regenerate with `Tools/Video/make_video_guide.py`)
 - [User guide](Documentation/User/USER_GUIDE.md) · [Troubleshooting](Documentation/User/TROUBLESHOOTING.md)
 
 ## Building

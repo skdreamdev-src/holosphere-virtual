@@ -175,6 +175,14 @@ The easiest way to learn the lab is the guided tour. Press P, and a voice takes 
 Captions are always shown. Press P again to stop, and F2 to return to the desktop.
 
 45
-00:03:05,071 --> 00:03:13,687
-Templates… to begin, Run (F5) to calculate, F2 for the lab, Ctrl+Z to undo. Enjoy exploring!
+00:03:05,071 --> 00:03:09,096
+Whenever you need help, click Help (F1) at the top right.
+
+46
+00:03:09,196 --> 00:03:15,919
+It opens this video, the illustrated guide, your first experiment, and the dinosaur hologram, each with one click.
+
+47
+00:03:16,019 --> 00:03:25,354
+Templates… to begin, Run (F5) to calculate, F2 for the lab, Ctrl+Z to undo, F1 for help. Enjoy exploring!
 

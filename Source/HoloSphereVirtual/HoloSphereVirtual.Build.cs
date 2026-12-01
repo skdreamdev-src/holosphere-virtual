@@ -16,5 +16,9 @@ public class HoloSphereVirtual : ModuleRules
 		// Bundled narration voice (synthetic, Piper + CC0 voice model; provenance in voice_provenance.json), read as plain WAV files.
 		RuntimeDependencies.Add("$(ProjectDir)/Art/Audio/Voice/*.wav", StagedFileType.NonUFS);
 		RuntimeDependencies.Add("$(ProjectDir)/Art/Audio/Voice/voice_provenance.json", StagedFileType.NonUFS);
+		// Offline beginner guide and video guide, opened from Help (F1) and the first-start welcome panel.
+		RuntimeDependencies.Add("$(ProjectDir)/Documentation/User/Guide/index.html", StagedFileType.NonUFS);
+		RuntimeDependencies.Add("$(ProjectDir)/Documentation/User/Guide/img/*.jpg", StagedFileType.NonUFS);
+		RuntimeDependencies.Add("$(ProjectDir)/Documentation/User/Guide/video/*", StagedFileType.NonUFS);
 	}
 }
