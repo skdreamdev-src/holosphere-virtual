@@ -40,6 +40,21 @@ public:
 	/** Ducks music by 6 dB while narration captions are shown (MUSIC_AND_VOICE: duck music under narration). */
 	void SetNarrationActive(bool bActive);
 
+	/**
+	 * Plays a user-supplied narration recording (16-bit PCM WAV, mono or stereo) on the voice bus and ducks music while
+	 * it plays (AUDIO/MUSIC_AND_VOICE: prefer local/user-provided audio; the user is responsible for the rights).
+	 */
+	bool PlayUserNarration(const FString& WavPath, FString& OutError, float* OutSeconds = nullptr);
+
+	/** Stops a playing user narration (guided demonstration stopped, or the next step starts). */
+	void StopUserNarration();
+
+	/** Folder for optional narration files: <Documents>/HOLOSPHERE VIRTUAL/Narration (tour_step_<n>.wav). */
+	static FString GetNarrationDir();
+
+	/** Minimal RIFF/WAVE PCM16 parser (exposed for tests). */
+	static bool ParseWavPcm16(const TArray<uint8>& Bytes, int32& OutChannels, int32& OutSampleRate, TArray<uint8>& OutPcm, FString& OutError);
+
 	/** Re-applies bus volumes from user settings to every active sound. */
 	void ApplySettings();
 
@@ -65,6 +80,7 @@ private:
 	UPROPERTY() TMap<FString, TObjectPtr<USoundBase>> Cache;
 	UPROPERTY() TArray<TObjectPtr<USoundAttenuation>> Attenuations;
 	UPROPERTY() TObjectPtr<UAudioComponent> Music;
+	UPROPERTY() TObjectPtr<UAudioComponent> Narration;
 	FString MusicId;
 	bool bNarration = false;
 	FDelegateHandle SettingsHandle;

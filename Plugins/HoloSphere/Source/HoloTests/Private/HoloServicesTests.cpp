@@ -3,11 +3,13 @@
 #include "CoreMinimal.h"
 #include "HAL/FileManager.h"
 #include "HoloAssetRegistry.h"
+#include "HoloCoreModule.h"
 #include "HoloComponentCatalog.h"
 #include "HoloProjectService.h"
 #include "HoloTemplates.h"
 #include "HoloUserSettings.h"
 #include "Misc/AutomationTest.h"
+#include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 
 #if WITH_AUTOMATION_TESTS
@@ -172,6 +174,17 @@ bool FHoloAssetPolicyTest::RunTest(const FString&)
 	FHoloAssetRecord Cc0 = Ext; Cc0.SourceUrl = TEXT("https://example.org/asset");
 	TestTrue(TEXT("CC0 import accepted"), Reg.RegisterExternal(Cc0, RR2));
 	TestTrue(TEXT("notices list it"), Reg.BuildThirdPartyNotices().Contains(TEXT("HV_TEST_001")));
+
+	// The shipped registry (Tools/Validation/build_asset_registry.py) loads and every record passes the in-app policy.
+	FString Json;
+	TestTrue(TEXT("shipped registry readable"), FFileHelper::LoadFileToString(Json, *FPaths::Combine(FHoloCoreModule::GetPluginDataDir(), TEXT("asset_registry.json"))));
+	FHoloAssetRegistry Shipped;
+	holo::ValidationReport SR;
+	const bool bLoaded = Shipped.LoadFromJson(Json, SR);
+	TestTrue(*FString::Printf(TEXT("shipped registry passes the policy: %s"), UTF8_TO_TCHAR(SR.ToText().c_str())), bLoaded && !SR.HasErrors());
+	TestTrue(TEXT("models, materials, sounds and data recorded"), Shipped.GetRecords().Num() >= 75);
+	TestNotNull(TEXT("material library recorded"), Shipped.FindByUePath(TEXT("/Game/Materials/MI_HV_InstrumentGray")));
+	TestNotNull(TEXT("master material recorded"), Shipped.FindByUePath(TEXT("/Game/Materials/M_HV_Master_Opaque")));
 	return true;
 }
 

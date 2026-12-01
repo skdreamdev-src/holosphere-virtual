@@ -10,19 +10,81 @@
 	"IsBetaVersion": false,
 	"Installed": false,
 	"Modules": [
-		{ "Name": "HoloCore", "Type": "Runtime", "LoadingPhase": "Default" },
-		{ "Name": "HoloOptics", "Type": "Runtime", "LoadingPhase": "Default" },
-		{ "Name": "HoloWaveOptics", "Type": "Runtime", "LoadingPhase": "Default" },
-		{ "Name": "HoloCGH", "Type": "Runtime", "LoadingPhase": "Default" },
-		{ "Name": "HoloDisplayResearch", "Type": "Runtime", "LoadingPhase": "Default" },
-		{ "Name": "HoloCompute", "Type": "Runtime", "LoadingPhase": "PostConfigInit" },
-		{ "Name": "HoloDeviceDesigner", "Type": "Runtime", "LoadingPhase": "Default" },
-		{ "Name": "HoloExperiments", "Type": "Runtime", "LoadingPhase": "Default" },
-		{ "Name": "HoloServices", "Type": "Runtime", "LoadingPhase": "Default" },
-		{ "Name": "HoloVisualization", "Type": "Runtime", "LoadingPhase": "Default" },
-		{ "Name": "HoloUI", "Type": "Runtime", "LoadingPhase": "Default" },
-		{ "Name": "HoloAudio", "Type": "Runtime", "LoadingPhase": "Default" },
-		{ "Name": "HoloLaboratory", "Type": "Runtime", "LoadingPhase": "Default" },
-		{ "Name": "HoloTests", "Type": "DeveloperTool", "LoadingPhase": "Default" }
+		{
+			"Name": "HoloCore",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "HoloOptics",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "HoloWaveOptics",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "HoloCGH",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "HoloDisplayResearch",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "HoloCompute",
+			"Type": "Runtime",
+			"LoadingPhase": "PostConfigInit"
+		},
+		{
+			"Name": "HoloDeviceDesigner",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "HoloExperiments",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "HoloServices",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "HoloVisualization",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "HoloUI",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "HoloAudio",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "HoloLaboratory",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "HoloTests",
+			"Type": "DeveloperTool",
+			"LoadingPhase": "Default"
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "ProceduralMeshComponent",
+			"Enabled": true
+		}
 	]
 }

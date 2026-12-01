@@ -18,7 +18,8 @@ You are the senior UE5 architect, C++ and scientific-computing engineer, technic
 - Science code is engine-agnostic (`Plugins/HoloSphere/Source/*/Public|Private/Science`, ADR-010) and tested by `Tools/Build/run_standalone_tests.ps1` and as UE automation `HoloSphere.Science.*`.
 - Content pipeline: `Tools/Blender/build_assets.ps1` -> `Art/Models`; `Tools/Audio/synthesize_audio.py` -> `Art/Audio`; `Tools/Unreal/import_content.py` (commandlet) + `finalize_meshes.py` (full editor, `-ExecutePythonScript`); `Tools/Validation/build_asset_registry.py` (licence audit + ThirdPartyNotices).
 - Visual evidence: `UnrealEditor.exe HoloSphereVirtual.uproject -game -RenderOffscreen -HoloScreenshotTour` -> `Saved/HoloSphere/Screenshots`.
-- Open items: clean-machine install test, VR, voice narration, authored master materials, runtime user-mesh import.
+- Closed 2026-12-01: material library (2 masters, 24 MIs), in-app OBJ model import with licence checks, user-supplied narration, `-prereqs` packaging + `Tools/Build/audit_package.ps1`.
+- Open items: install on a clean machine (none available here; dependency audit passes), VR, bundled voice (needs a licensed voice), textured materials, FBX/glTF import inside the app.
 
 ## Environment (verified 2026-11-30)
 - UE 5.8.3 launcher build: `C:\Program Files\Epic Games\UE_5.8`. MSVC 14.44.35229 (VS 2022 Build Tools), Windows SDK 10.0.22621.0.

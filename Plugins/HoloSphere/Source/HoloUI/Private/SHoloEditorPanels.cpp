@@ -4,6 +4,7 @@
 #include "HoloComponentCatalog.h"
 #include "HoloExperimentRunner.h"
 #include "HoloLayout.h"
+#include "HoloModelImport.h"
 #include "HoloUIStyle.h"
 #include "HoloUnits.h"
 #include "HoloVersion.h"
@@ -339,6 +340,70 @@ void SHoloInspector::Rebuild()
 		Content->AddSlot().AutoHeight()[HoloUI::Label(T(Ports), true, 9)];
 		Content->AddSlot().AutoHeight()[HoloUI::BulletList(T(TEXT("Model assumptions")), Type->Assumptions)];
 	}
+	AddModelSection(Id);
+}
+
+void SHoloInspector::AddModelSection(const FGuid& Id)
+{
+	using namespace HoloEditorPanelsDetail;
+	const FHoloComponent* C = Ctx->Project->GetProject().FindComponent(Id);
+	if (!C) { return; }
+	Content->AddSlot().AutoHeight().Padding(0, 10, 0, 2)[HoloUI::Label(T(TEXT("Custom 3D model (laboratory visual only)")), false, 10, true)];
+	if (const FString* Current = C->Metadata.Find(FHoloModelImport::MetadataKey()))
+	{
+		const FString* AssetId = C->Metadata.Find(FHoloModelImport::MetadataAssetKey());
+		const FHoloAssetRef* Ref = AssetId ? Ctx->Project->GetProject().AssetRefs.FindByPredicate([AssetId](const FHoloAssetRef& A) { return A.AssetId == *AssetId; }) : nullptr;
+		Content->AddSlot().AutoHeight()[HoloUI::Label(T(FString::Printf(TEXT("%s\nLicence %s, creator %s"), **Current, Ref ? *Ref->LicenseId : TEXT("?"), Ref ? *Ref->Creator : TEXT("?"))), true, 8)];
+		holo::ValidationReport FileCheck;
+		if (!FHoloModelImport::LoadCached(*Current, &FileCheck).IsValid())
+		{
+			// e.g. the project was moved to another machine: the lab shows the catalogue mesh until the file is back.
+			Content->AddSlot().AutoHeight().Padding(0, 2)[HoloUI::Label(T(FHoloUIStyle::SeverityTag(TEXT("warning")) +
+				TEXT(" The model file is not available or no longer valid; the laboratory shows the catalogue mesh.\n") + HoloToFString(FileCheck.ToText())), false, 8)];
+		}
+		Content->AddSlot().AutoHeight().HAlign(HAlign_Left)[HoloUI::Button(T(TEXT("Remove custom model")), T(TEXT("Show the catalogue model again (the provenance record is kept)")), [this, Id]()
+		{
+			holo::ValidationReport R;
+			FHoloModelImport::Detach(*Ctx->Project, Id, R);
+			Report(Ctx, R, TEXT("Remove model"));
+		})];
+		return;
+	}
+	Content->AddSlot().AutoHeight()[HoloUI::Label(T(TEXT("Wavefront OBJ in metres; origin at the mount base, +X = optical axis, +Z up. The solver model is not changed.")), true, 8)];
+	auto Field = [this](const TCHAR* Hint, FString* Value)
+	{
+		Content->AddSlot().AutoHeight().Padding(0, 1)
+		[
+			SNew(SEditableTextBox).HintText(T(Hint)).Text(T(*Value)).OnTextCommitted_Lambda([Value](const FText& V, ETextCommit::Type) { *Value = V.ToString().TrimStartAndEnd().TrimQuotes(); })
+		];
+	};
+	Field(TEXT("Full path of the .obj file"), &ModelPath);
+	TSharedRef<SWrapBox> Licences = SNew(SWrapBox).UseAllottedSize(true);
+	for (const TPair<FString, FString>& L : TArray<TPair<FString, FString>>{ { TEXT("own"), TEXT("My own work") }, { TEXT("CC0-1.0"), TEXT("CC0-1.0") }, { TEXT("CC-BY-4.0"), TEXT("CC-BY-4.0") } })
+	{
+		const FString Key = L.Key;
+		Licences->AddSlot().Padding(1)[HoloUI::Button(T((ModelLicence == Key ? TEXT("[x] ") : TEXT("")) + L.Value), T(TEXT("Licence of the model. NonCommercial and NoDerivatives licences are not accepted.")), [this, Key]() { ModelLicence = Key; Rebuild(); })];
+	}
+	Content->AddSlot().AutoHeight()[Licences];
+	Field(TEXT("Creator"), &ModelCreator);
+	Field(TEXT("Source URL where the licence was verified (external models)"), &ModelSourceUrl);
+	Field(TEXT("Attribution text (required for CC BY)"), &ModelAttribution);
+	Content->AddSlot().AutoHeight().HAlign(HAlign_Left).Padding(0, 2)[HoloUI::Button(T(TEXT("Attach model")), T(TEXT("Validate licence and geometry, then show the model on the laboratory bench")), [this, Id]()
+	{
+		FHoloModelLicence L;
+		L.bOwnWork = ModelLicence == TEXT("own");
+		L.LicenseId = L.bOwnWork ? FString() : ModelLicence;
+		L.Creator = ModelCreator;
+		L.SourceUrl = ModelSourceUrl;
+		L.AttributionText = ModelAttribution;
+		holo::ValidationReport R;
+		const bool bOk = FHoloModelImport::AttachObj(*Ctx->Project, Id, ModelPath, L, R);
+		ModelStatus.Reset();
+		for (const holo::Diagnostic& D : R.Items) { if (D.Severity != holo::ESeverity::Info || bOk) { ModelStatus += UTF8_TO_TCHAR(D.Message.c_str()); ModelStatus += TEXT(" "); } }
+		Report(Ctx, R, TEXT("Attach model"));
+		Rebuild();
+	})];
+	if (!ModelStatus.IsEmpty()) { Content->AddSlot().AutoHeight()[HoloUI::Label(T(ModelStatus), true, 8)]; }
 }
 
 // --- diagnostics --------------------------------------------------------------------------------------------------

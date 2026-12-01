@@ -8,13 +8,14 @@ Environment for every result below: UE 5.8.3 launcher build, MSVC 14.44.35229, W
 
 | Check | Command | Result |
 |---|---|---|
-| Standalone science tests | `Tools/Build/run_standalone_tests.ps1` | **77 tests, 0 failed, 8,791 checks, 2.3 s** |
+| Standalone science tests | `Tools/Build/run_standalone_tests.ps1` | **79 tests, 0 failed, 8,809 checks, 2.5 s** |
 | Editor build | `Tools/Build/build_and_test.ps1` (UBT HoloSphereVirtualEditor Win64 Development) | **Succeeded** |
-| UE automation, headless | same script, `-nullrhi`, filter `HoloSphere` | **104 passed, 0 failed** (the GPU test reports SKIPPED without an RHI) |
-| UE automation, real GPU | `build_and_test.ps1 -RenderOffscreen -Filter HoloSphere.GPU` | **1 passed** (GPU vs CPU relative L2 2.0e-7 to 2.3e-7) |
-| Shipping package | `Tools/Build/package.ps1 -Config Shipping` | **Succeeded**, 359 MB, 210 s |
-| Packaged smoke test | Shipping package copied to `C:\HoloInstallTest`, `HoloSphereVirtual.exe -HoloScreenshotTour -RenderOffscreen` | **exit 0 in 66 s**: double-slit wave run, CGH generation and lens ray trace executed, laboratory walkthrough, 10 screenshots (`Documentation/Media/Screenshots/PackagedShipping`), autosave written to `%LOCALAPPDATA%/HoloSphereVirtual/Saved` |
-| Screenshot tour (editor, `-game -RenderOffscreen`) | `UnrealEditor.exe … -game -HoloScreenshotTour` | 10 screenshots in `Documentation/Media/Screenshots` |
+| UE automation, headless | same script, `-nullrhi`, filter `HoloSphere` | **108 passed, 0 failed** (the GPU test reports SKIPPED without an RHI) |
+| UE automation, real GPU | `build_and_test.ps1 -RenderOffscreen -Filter HoloSphere.Gpu+HoloSphere.Lab` | **2 passed** (GPU vs CPU relative L2 2.0e-7 to 2.3e-7; desktop/lab parity) |
+| Shipping package | `Tools/Build/package.ps1 -Config Shipping` (with `-prereqs`) | **Succeeded**, 386 MB, 271 s |
+| Dependency audit | `Tools/Build/audit_package.ps1 -Config Shipping` | **PASS**: 17 binaries, 129 imports (119 Windows, 6 packaged, 4 VC++ runtime); `vc_redist.x64.exe` staged (`Documentation/Release/DEPENDENCY_AUDIT_SHIPPING.txt`) |
+| Packaged smoke test | Shipping package copied to `C:\HoloInstallTest`, launcher `HoloSphereVirtual.exe -HoloScreenshotTour` | **exit 0 in 72 s**: double-slit wave run, CGH generation and lens ray trace executed, laboratory walkthrough with materials, guided demonstration start/stop, 10 screenshots (`Documentation/Media/Screenshots/PackagedShipping`), autosave written to `%LOCALAPPDATA%/HoloSphereVirtual/Saved` |
+| Screenshot tour (editor, `-game -RenderOffscreen`) | `UnrealEditor.exe … -game -HoloScreenshotTour` | 10 screenshots in `Documentation/Media/Screenshots`; with a test `tour_step_1.wav` the log shows the narration playing (10.00 s) and step 1 lasting 10.50 s |
 
 Test reports are written to `Saved/TestReports/<timestamp>/` (build log, automation log, JSON summary).
 
@@ -101,9 +102,11 @@ Test reports are written to `Saved/TestReports/<timestamp>/` (build log, automat
 
 **Delivered:** `HoloDeviceDesigner` (layout validation per solver domain, coaxial wave-chain builder, snapping, duplicate, align to axis, distribute, groups, port-checked connect, auto-connect, presets `*.holopreset.json`); desktop layout editor (drag with snap, keyboard nudge/rotate/delete/cycle/fit); lab bench actors with true-scale Blender meshes; model import = licence-checked registration in the asset registry (`FHoloAssetRegistry::RegisterExternal`) plus the headless Unreal import pipeline (`Tools/Unreal/import_content.py`, `finalize_meshes.py`).
 
-**Tests:** `HoloSphere.DeviceDesigner.*` (wave chain from connections or geometry, off-axis/backwards/branching/tilt/unsupported rejected, editing ops, presets round trip with validation).
+In-app model import (added 2026-12-01): the inspector's "Custom 3D model" section attaches a Wavefront OBJ (metres) to the selected component as its laboratory visual. `holo::mesh::ParseObj` (engine-agnostic; triangles, quads/polygons, negative indices, limits of 64 MB, 500 000 triangles and 2 m extent), `FHoloModelImport` (licence checked by the same policy as the asset registry before anything changes: own work, CC0 or CC BY with attribution; creator and source URL required for external models; NonCommercial/NoDerivatives refused), provenance (licence, creator, source, SHA-256) saved in the project's asset references, undoable, and shown on the lab bench as a procedural mesh. The solver model of the component is not changed by a custom visual.
 
-**Known issues:** runtime import of arbitrary user meshes (FBX/glTF at runtime) is not implemented; external models are imported in the editor pipeline after licence registration.
+**Tests:** `HoloSphere.DeviceDesigner.*` (wave chain from connections or geometry, off-axis/backwards/branching/tilt/unsupported rejected, editing ops, presets round trip with validation); `HoloSphere.Science.Designer.Obj*` (parsing, malformed/unsafe input); `HoloSphere.DeviceDesigner.ModelImportLicenceAndLab` (NC, CC BY without attribution, missing source and non-OBJ refused with nothing changed; own work accepted; provenance survives save/load; bench shows the model; undo restores the catalogue mesh).
+
+**Known issues:** in the application only OBJ is accepted (no materials/textures: the model uses the instrument finish). FBX/glTF models go through the editor pipeline (`Tools/Unreal/import_content.py`) after licence registration. The model file stays at its original path; a project moved to another machine shows the catalogue mesh and a warning until the file is available.
 
 ## M09 Advanced display
 **Objective:** scope-labelled light-field and volumetric research demonstrations.
@@ -128,12 +131,14 @@ Test reports are written to `Saved/TestReports/<timestamp>/` (build log, automat
 - Audio: 32 original synthesised sounds (`Tools/Audio/synthesize_audio.py`; BS.1770-4 loudness gates, true peak ≤ −3 dBTP, seamless loops; `Documentation/Audio/AUDIO_SET.md`), imported as Unreal assets; `UHoloAudioSubsystem` (bus volumes + mute live, spatial ambience zones per station, music with −6 dB ducking during narration captions). Every cue has a caption/visual equivalent; scientific work is fully usable muted.
 - Accessibility: UI scale 0.75–2×, high contrast, colour-blind-safe maps, reduced motion, low effects, captions, keyboard navigation in the layout editor, severity shown as text as well as colour.
 - 3D assets: 15 original Blender assets (25 meshes, 3 LODs each, box collision) — `Documentation/Assets/BLENDER_PIPELINE.md`, `ASSET_PROVENANCE.md`.
-- Licence audit: `Tools/Validation/build_asset_registry.py` → `asset_registry.json` (49 records, 0 policy violations) and `ThirdPartyNotices.md`.
-- Packaging: `Tools/Build/package.ps1` (Shipping, SM5, IoStore); data files staged via `RuntimeDependencies`.
+- Licence audit: `Tools/Validation/build_asset_registry.py` → `asset_registry.json` (75 records: 15 models, 26 materials, 32 sounds, 2 embedded data sets; 0 policy violations) and `ThirdPartyNotices.md`.
+- Packaging: `Tools/Build/package.ps1` (Shipping, SM5, IoStore, `-prereqs`); data files and user documentation staged via `RuntimeDependencies`. The launcher `HoloSphereVirtual.exe` offers to install the staged `Engine\Extras\Redist\en-us\vc_redist.x64.exe` when the VC++ runtime is missing.
+- Materials (added 2026-12-01): `Tools/Unreal/build_materials.py` builds 2 master materials (`M_HV_Master_Opaque`, `M_HV_Master_Glass`) and 24 instances from the Blender palette, and assigns them to all 144 mesh material slots (duplicates created by the importer removed by `cleanup_materials.py`).
+- Narration (added 2026-12-01): optional user-supplied recordings `Documents/HOLOSPHERE VIRTUAL/Narration/tour_step_<n>.wav` (16-bit PCM) play on the voice bus with music ducking; each step waits for its recording (≤ 2 min); stopping the demonstration stops the recording. Script: `Documentation/User/NARRATION_SCRIPT.md`. Verified in a `-game` run with a 10 s test tone on the remote audio device: step 1 extended from 7.0 s to 10.5 s. No voice is bundled.
 - Docs: `Documentation/User/USER_GUIDE.md`, `TROUBLESHOOTING.md`, `Documentation/Science/LIMITATIONS_REGISTER.md`, `Documentation/Milestones/QA_STATUS.md`.
 
 **Known issues / not done**
-- A clean second machine or VM was not available: the packaged Shipping build was tested from a separate folder (`C:\HoloInstallTest`) on the development machine, where it ran the full scripted tour successfully. Prerequisites (VC++ runtime, DirectX) were therefore already present.
-- No voice narration (no licensed voice); the guided demonstration is caption-only.
-- No human listening pass of the audio; materials are basic PBR colours from Blender (no authored master materials).
+- A clean second machine or VM was not available (no Windows Sandbox or Hyper-V on the development machine). In its place: (1) `Tools/Build/audit_package.ps1` lists every DLL the 17 packaged binaries import; all 129 are packaged, part of Windows, or the VC++ runtime installed by the staged prerequisite (`Documentation/Release/DEPENDENCY_AUDIT_SHIPPING.txt`); Media Foundation is only delay-loaded, so Windows N editions can start the game. (2) The final Shipping package was copied to `C:\HoloInstallTest` and ran the full scripted tour through the end-user launcher (exit 0, 10 screenshots in `Documentation/Media/Screenshots/PackagedShipping`). The prerequisite installer itself has not been run on a machine without the VC++ runtime.
+- No voice ships with the product: narration audio is user-supplied; captions are always shown.
+- No human listening pass of the audio. Materials are flat PBR instances (no textures or decals).
 - Performance budgets are measured on one integrated GPU only.

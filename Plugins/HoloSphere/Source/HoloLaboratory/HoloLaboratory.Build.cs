@@ -10,7 +10,7 @@ public class HoloLaboratory : ModuleRules
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 		PublicDependencyModuleNames.AddRange(new string[] {
 			"Core", "CoreUObject", "Engine", "InputCore", "Slate", "SlateCore", "UMG", "Json",
-			"HoloCore", "HoloServices", "HoloVisualization", "HoloUI", "HoloAudio"
+			"HoloCore", "HoloServices", "HoloVisualization", "HoloUI", "HoloAudio", "ProceduralMeshComponent"
 		});
 	}
 }

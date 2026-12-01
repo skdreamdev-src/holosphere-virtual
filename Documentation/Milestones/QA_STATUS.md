@@ -12,12 +12,14 @@
 | Async task cancellation and error handling | Done | `Experiments.Service.AsyncRunRecordsAndSnapshots`, cancellation tests in optics/runner; failed runs are recorded |
 | Desktop/lab data parity | Done | `HoloSphere.Laboratory.DesktopLabParityAndPresentationSeparation` |
 | Scientific/cinematic data separation | Done | same test + `Visualization.ImageProductAndPresentationSeparation` |
-| Asset provenance audit | Done | `Tools/Validation/build_asset_registry.py`: 49 records, 0 violations; `ThirdPartyNotices.md` |
+| Asset provenance audit | Done | `Tools/Validation/build_asset_registry.py`: 75 records (models, materials, sounds, embedded data), 0 violations; `ThirdPartyNotices.md` |
 | Blender source files retained | Done | `Art/Models/*/*.blend` (Git LFS) + generator scripts |
 | UE asset import and collision checks | Done | `Saved/HoloSphere/import_report.json` (sizes match metadata in cm), `finalize_report.json` (3 LODs, box collision) |
+| Surface materials | Done | `Tools/Unreal/build_materials.py`: 2 master materials (opaque, glass), 24 instances from the Blender palette assigned to all 144 mesh slots; screenshots in `Documentation/Media/Screenshots` |
+| User model import (licence + geometry) | Done | `HoloSphere.DeviceDesigner.ModelImportLicenceAndLab`, `HoloSphere.Science.Designer.Obj*` |
 | Audio mix controls and mute | Done | Settings panel; `UHoloAudioSubsystem::ApplySettings`; live volume changes |
-| Captions/transcripts | Done | Every cue has a caption in its manifest; on-screen captions; guided demonstration is caption-only |
+| Captions/transcripts | Done | Every cue has a caption in its manifest; on-screen captions; the guided demonstration always shows captions, optional user narration files play on the voice bus (`HoloSphere.Audio.UserNarrationWavParsing`; script in `Documentation/User/NARRATION_SCRIPT.md`) |
 | Performance and memory profiling | Partial | CPU timings and GPU comparison recorded (M06); resource estimates enforced before allocation; no frame-time budget study across hardware |
 | Accessibility options | Done | UI scale, high contrast, CVD-safe maps, reduced motion, low effects, captions, keyboard layout editing |
-| Clean packaging/install test | Partial | Shipping package runs from a separate folder on the development machine; no clean second machine/VM was available |
+| Clean packaging/install test | Partial (no clean machine available) | Prerequisites staged (`-prereqs`); dependency audit PASS (`Documentation/Release/DEPENDENCY_AUDIT_SHIPPING.txt`); final Shipping package runs the full tour from `C:\HoloInstallTest` via the launcher. Not yet run on a machine without the VC++ runtime |
 | Documentation and known limitations | Done | User guide, troubleshooting, limitations register, milestone reports, ADRs, science implementation docs |

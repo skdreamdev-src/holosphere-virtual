@@ -45,8 +45,16 @@ public:
 	void Construct(const FArguments& InArgs, FHoloUIContextRef InContext);
 protected:
 	virtual void Rebuild() override;
+	void AddModelSection(const FGuid& Id);
 	TMap<FString, FString> FieldErrors;
 	FGuid ErrorsFor;
+	// Custom model import form (kept while the inspector rebuilds).
+	FString ModelPath;
+	FString ModelLicence = TEXT("own");
+	FString ModelCreator;
+	FString ModelSourceUrl;
+	FString ModelAttribution;
+	FString ModelStatus;
 };
 
 /** Live layout validation for the selected run kind + last edit and run diagnostics. */

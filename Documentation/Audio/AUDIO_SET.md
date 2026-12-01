@@ -19,7 +19,7 @@ Governing requirements: `PROJECT_RULES.md` #8 (polished, safe-loudness audio wit
 - Melodic material is limited to generic intervals and triad arpeggios in D major (cyan cues), a descending minor third (amber cues) and tritone dyads (error cues). The cues were not modelled on any product's system sounds, any broadcast or brand jingle, or any game or film score.
 - Each manifest follows `DATA/audio_manifest_template.json` (category, creator *"HOLOSPHERE VIRTUAL project (procedural synthesis)"*, `license_id` `Project-Original`, empty `source_url` and `attribution_text`, `date_verified_utc`, looping, loudness notes, caption, `local_file`). Extra fields: `duration_s`, channels, sample rate, bit depth, seed, measurements, gate result, intended mix, WAV SHA-256 and generator provenance.
 - `date_verified_utc` is a fixed constant in the script (`PROVENANCE_DATE_UTC`), so regeneration stays idempotent. Update it deliberately when the licence status is re-verified.
-- Voice: none. Narration remains caption-only until a licensed voice asset or an opt-in, terms-checked TTS route exists (`AUDIO/MUSIC_AND_VOICE.md`).
+- Voice: none shipped. The guided demonstration plays optional **user-supplied** recordings (`Documents/HOLOSPHERE VIRTUAL/Narration/tour_step_<n>.wav`, 16-bit PCM) on the voice bus; the user is responsible for their rights. No voice is bundled and no TTS service is called (`AUDIO/MUSIC_AND_VOICE.md`: prefer local/user-provided audio).
 
 ## 2. Sonic grammar (mirrors the visual status colours)
 
@@ -139,7 +139,7 @@ Hierarchy: `SC_HV_Master` → `SC_HV_Ambience`, `SC_HV_Equipment`, `SC_HV_UI`, `
 | Equipment | 90 % | |
 | UI | 70 % | Compensates for the high momentary level of short cues |
 | Music | **Low = 35 %** (-9 dB) | Settings offer Off (0 %), Low (35 %) and Medium (60 %, -4.4 dB), as `AUDIO/MUSIC_AND_VOICE.md` requires. A free slider is optional |
-| Voice | 100 % | No voice assets yet; narration is caption-only |
+| Voice | 100 % | No voice assets shipped; applies to user-supplied narration files |
 
 Each cue also has a per-asset default volume multiplier, listed in the mix table below. Expected levels at default settings, before distance attenuation:
 
@@ -156,7 +156,7 @@ Each cue also has a per-asset default volume multiplier, listed in the mix table
 Alerts therefore stay 15 LU or more above music at Medium, and about 20 LU above it at Low. These figures are planning numbers; they must be confirmed in engine.
 
 ### Ducking
-- **`SCM_HV_NarrationDuck`** (Sound Class Mix): Music -6 dB, plus optionally Ambience -3 dB. Fade in 0.3 s, fade out 1.0 s. It is pushed while a narration line plays **or while a narration caption is on screen**. In v1 narration is caption-only, so ducking is driven by the caption system and not by an audio side-chain.
+- **`SCM_HV_NarrationDuck`** (Sound Class Mix): Music -6 dB, plus optionally Ambience -3 dB. Fade in 0.3 s, fade out 1.0 s. It is pushed while a narration line plays **or while a narration caption is on screen**. Ducking is driven by the guided demonstration (captions and any user narration file), not by an audio side-chain.
 - **`SCM_HV_AlertDuck`**: Music -3 dB and Ambience -2 dB for 1.5 s whenever `HV_AUD_EQ_ValidationWarning`, `HV_AUD_EQ_Failure`, `HV_AUD_UI_Error` or `HV_AUD_UI_Warning` plays, so music never masks alarms.
 
 ### Spatialisation and attenuation (lab scale: stations about 6-10 m apart; UE units are cm)
@@ -228,7 +228,7 @@ The per-cue limits are listed in the mix table. In particular:
 - **Persistent alerts.** Warnings and failures stay on screen (amber or red status strip, Diagnostics entry with code and remedy) until they are acknowledged; the sound is only a prompt.
 - **Captions for sounds.** An optional "Caption sound effects" setting shows the bracketed `caption_or_transcript` text for equipment and UI cues, e.g. *[Warning tone] Validation warning*. Hover, progress tick, ambience and music captions are hidden by default because they would be noise, but every cue still has a text equivalent in its manifest and can be shown in a 'caption all sounds' mode.
 - **Loudness.** True peak is at most -3 dBTP everywhere, the loudest momentary level is about -18 LUFS before bus gain, and there are no sudden peaks: every attack is a raised-cosine ramp of at least 2.5 ms, and loops are seam-verified.
-- **Narration.** Narration is caption-only in v1. When voice is added, captions or transcripts remain mandatory.
+- **Narration.** Captions are always shown; user-supplied recordings are optional. The script is `Documentation/User/NARRATION_SCRIPT.md`.
 
 ## 7. Engine import notes (for the M02 audio foundation)
 
@@ -245,7 +245,7 @@ The per-cue limits are listed in the mix table. In particular:
 5. **Stylised, not realistic.** The sounds are abstract procedural sounds, not recordings of real HVAC, servos or lasers. This is deliberate for a virtual instrument lab, but it is not a physically measured acoustic simulation.
 6. **Mono beds.** Ambience beds are mono, so their spatial impression depends on engine placement and reverb.
 7. **Limited music.** There are two short ambient themes (64 s and 72 s loops). Long sessions will notice the repetition; offer Off or Low, and add themes later if needed.
-8. **No voice.** No voice assets exist.
+8. **No bundled voice.** No voice assets ship with the project; narration is user-supplied.
 
 ## 9. Regeneration
 

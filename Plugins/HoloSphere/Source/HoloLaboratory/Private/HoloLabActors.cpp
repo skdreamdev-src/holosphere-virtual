@@ -1,6 +1,8 @@
 #include "HoloLabActors.h"
 
 #include "Components/StaticMeshComponent.h"
+#include "HoloModelImport.h"
+#include "ProceduralMeshComponent.h"
 #include "Components/TextRenderComponent.h"
 #include "Components/WidgetComponent.h"
 #include "Engine/StaticMesh.h"
@@ -41,6 +43,10 @@ AHoloBenchComponentActor::AHoloBenchComponentActor()
 	Mesh->SetMobility(EComponentMobility::Movable);
 	Mesh->SetCollisionProfileName(TEXT("BlockAll"));
 	RootComponent = Mesh;
+	CustomMesh = CreateDefaultSubobject<UProceduralMeshComponent>(TEXT("CustomMesh"));
+	CustomMesh->SetupAttachment(Mesh);
+	CustomMesh->SetVisibility(false);
+	CustomMesh->bUseComplexAsSimpleCollision = true;
 	Text = CreateDefaultSubobject<UTextRenderComponent>(TEXT("Label"));
 	Text->SetupAttachment(Mesh);
 	Text->SetRelativeLocation(FVector(0, 0, 26));
@@ -49,10 +55,49 @@ AHoloBenchComponentActor::AHoloBenchComponentActor()
 	Text->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 }
 
+bool AHoloBenchComponentActor::ApplyCustomModel(const FString& Path)
+{
+	if (bCustomModel && Path == CustomModelPath) { return true; }
+	const TSharedPtr<const holo::mesh::MeshData> M = FHoloModelImport::LoadCached(Path);
+	if (!M.IsValid()) { return false; }
+	// OBJ frame = component frame (metres, +X optical axis, +Z up, origin at the mount base) -> UE local cm, Y mirrored;
+	// the mirror flips handedness, so triangle winding is reversed.
+	TArray<FVector> V;
+	TArray<FVector> N;
+	TArray<FVector2D> UV;
+	TArray<int32> Tri;
+	V.Reserve(M->Positions.size());
+	for (size_t I = 0; I < M->Positions.size(); ++I)
+	{
+		V.Add(FVector(M->Positions[I].X, -M->Positions[I].Y, M->Positions[I].Z) * 100.0);
+		N.Add(FVector(M->Normals[I].X, -M->Normals[I].Y, M->Normals[I].Z));
+		UV.Add(FVector2D(M->U[I], M->V[I]));
+	}
+	Tri.Reserve(M->Indices.size());
+	for (size_t I = 0; I + 2 < M->Indices.size(); I += 3)
+	{
+		Tri.Add(static_cast<int32>(M->Indices[I]));
+		Tri.Add(static_cast<int32>(M->Indices[I + 2]));
+		Tri.Add(static_cast<int32>(M->Indices[I + 1]));
+	}
+	CustomMesh->ClearAllMeshSections();
+	CustomMesh->CreateMeshSection(0, V, Tri, N, UV, TArray<FColor>(), TArray<FProcMeshTangent>(), /*bCreateCollision*/ true);
+	if (UMaterialInterface* Mat = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Materials/MI_HV_InstrumentGray.MI_HV_InstrumentGray"), nullptr, LOAD_NoWarn | LOAD_Quiet))
+	{
+		CustomMesh->SetMaterial(0, Mat);
+	}
+	CustomModelPath = Path;
+	return true;
+}
+
 void AHoloBenchComponentActor::Configure(const FHoloComponent& Component, bool bSelected)
 {
 	ComponentId = Component.Id;
 	Label = Component.Label;
+	const FString* Custom = Component.Metadata.Find(FHoloModelImport::MetadataKey());
+	bCustomModel = Custom && ApplyCustomModel(*Custom);
+	CustomMesh->SetVisibility(bCustomModel);
+	CustomMesh->SetCollisionEnabled(bCustomModel ? ECollisionEnabled::QueryAndPhysics : ECollisionEnabled::NoCollision);
 	const FHoloComponentType* T = FHoloComponentCatalog::Get().Find(Component.TypeId);
 	UStaticMesh* M = T ? HoloLab::LoadMesh(T->Mesh) : nullptr;
 	if (M)
@@ -68,6 +113,18 @@ void AHoloBenchComponentActor::Configure(const FHoloComponent& Component, bool b
 		const FString Cat = T ? T->Category : FString();
 		const FLinearColor C = Cat == TEXT("Source") ? FHoloUIStyle::Amber : Cat == TEXT("Sensor") ? FHoloUIStyle::Teal : FHoloUIStyle::InstrumentGray;
 		Mesh->SetMaterial(0, HoloLab::Tint(this, C));
+	}
+	if (bCustomModel)
+	{
+		// The catalogue mesh stays as the (invisible) root; the custom model is shown at unit scale.
+		Mesh->SetVisibility(false);
+		Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		CustomMesh->SetWorldScale3D(FVector::OneVector);
+	}
+	else
+	{
+		Mesh->SetVisibility(true);
+		Mesh->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
 	}
 	Text->SetText(FText::FromString(Component.Label + (Component.bEnabled ? TEXT("") : TEXT(" (off)"))));
 	Text->SetTextRenderColor(bSelected ? FColor(0x48, 0xD8, 0xE8) : FColor(0xEA, 0xF2, 0xF5));

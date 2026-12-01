@@ -18,6 +18,12 @@ Run `HoloSphereVirtual.exe`. The application opens on the **desktop** view. Pres
 - **Inspector** (right): edit any parameter with or without a unit (`532 nm`, `0.25 mm`, `90 deg`). Invalid values are rejected with the reason shown under the field; nothing is clamped silently.
 - **Auto-connect** links components in order along the beam; **Align to source axis** puts every component on the optical axis (the wave solver models coaxial systems).
 - **Undo / Redo** (Ctrl+Z / Ctrl+Y) cover all design edits. Recorded experiments are never changed by undo.
+- **Custom 3D model** (bottom of the Inspector): replace the laboratory look of the selected component with your own model.
+  - Format: Wavefront `.obj` in **metres**, origin at the base of the mount, +X along the optical axis, +Z up. At most 64 MB, 500 000 triangles and 2 m across. Materials and textures in the file are ignored; the model uses the instrument finish.
+  - Licence: choose *My own work*, *CC0-1.0* or *CC-BY-4.0*, name the creator, and for models you did not make give the web page where you checked the licence. CC BY also needs the attribution text. Models under NonCommercial or NoDerivatives licences, or with terms you cannot verify, are refused, and nothing changes.
+  - The licence, creator, source and a SHA-256 fingerprint of the file are saved in the project and appear in reports.
+  - The model is only a visual. The solvers keep using the component's catalogue model, so results do not change.
+  - **Remove custom model** shows the catalogue model again. Undo works as for any edit. The model file stays where it is. If you open the project where the file is missing, the Inspector says so and the laboratory shows the catalogue model.
 
 ## 4. Solvers
 | Solver | Use it for | Notes |
@@ -51,6 +57,8 @@ Enter a sweep parameter such as `sensor.intensity/position_x_m` or `Slit/width_m
 | F2 or Tab | back to the desktop |
 
 Stations: arrival, optical bench (your layout at true scale), central chamber (latest reconstruction; cinematic slices are illustrative), wave-optics station, CGH studio, analysis, archive and presentation theatre.
+
+**Narration for the guided demonstration (optional).** The demonstration has 8 steps and always shows captions. HOLOSPHERE VIRTUAL ships no recorded voice. To add one, put your own recordings in `Documents/HOLOSPHERE VIRTUAL/Narration` as `tour_step_1.wav` … `tour_step_8.wav` (16-bit PCM, mono or stereo, 8–192 kHz, at most 50 MB each). Each step plays its file on the voice volume, lowers the music, and waits until the recording ends (up to two minutes). Steps without a file just show their caption. A file that cannot be played is reported in the log. You are responsible for the rights to any recording you add. The caption texts are listed in `Documentation/User/NARRATION_SCRIPT.md`.
 
 ## 8. Settings
 Bottom panel → **Settings**: UI scale, high contrast, colour map (viridis, cividis for colour-vision deficiency, inferno, grayscale), reduced motion, low effects, captions, master mute and six volume sliders, locomotion (smooth/teleport), snap turning, walking speed, mouse sensitivity, invert Y, field of view and layout snap.

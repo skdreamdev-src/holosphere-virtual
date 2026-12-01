@@ -13,7 +13,7 @@ presented through a professional desktop interface and an immersive first-person
 ![Laboratory chamber](Documentation/Media/Screenshots/06a_lab_chamber_scientific.png)
 
 ## Status
-Milestones M00–M11 are implemented: see [`Documentation/Milestones/MILESTONE_REPORTS.md`](Documentation/Milestones/MILESTONE_REPORTS.md) and the [QA checklist status](Documentation/Milestones/QA_STATUS.md). Final verification: 77 standalone science tests, 104 Unreal automation tests (headless) plus the GPU-vs-CPU test on a real GPU, Shipping package built. Known limitations: [`LIMITATIONS_REGISTER.md`](Documentation/Science/LIMITATIONS_REGISTER.md).
+Milestones M00–M11 are implemented: see [`Documentation/Milestones/MILESTONE_REPORTS.md`](Documentation/Milestones/MILESTONE_REPORTS.md) and the [QA checklist status](Documentation/Milestones/QA_STATUS.md). Final verification: 79 standalone science tests, 108 Unreal automation tests (headless) plus the GPU-vs-CPU and lab-parity tests on a real GPU, Shipping package built with prerequisites, dependency audit passed, packaged tour run from a separate folder. Known limitations: [`LIMITATIONS_REGISTER.md`](Documentation/Science/LIMITATIONS_REGISTER.md).
 
 ## Using it
 - [User guide](Documentation/User/USER_GUIDE.md) · [Troubleshooting](Documentation/User/TROUBLESHOOTING.md)

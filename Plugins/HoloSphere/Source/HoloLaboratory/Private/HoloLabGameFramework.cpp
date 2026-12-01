@@ -9,6 +9,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "HAL/FileManager.h"
 #include "HoloAudioSubsystem.h"
+#include "HoloCoreModule.h"
 #include "HoloLabActors.h"
 #include "HoloLabDirector.h"
 #include "HoloLayout.h"
@@ -314,6 +315,27 @@ void AHoloLabPlayerController::StartGuidedDemonstration()
 	if (UHoloAudioSubsystem* A = UHoloAudioSubsystem::Get(this)) { A->SetNarrationActive(true); }
 	MoveViewTo(Tour[0].Station, 0.0f);
 	Ctx->ShowCaption(Tour[0].Caption);
+	TourStepSeconds = FMath::Max(Tour[0].Seconds, PlayNarration(0) + 0.5f);
+}
+
+float AHoloLabPlayerController::PlayNarration(int32 StepIndex)
+{
+	// Optional user-supplied recordings: <Documents>/HOLOSPHERE VIRTUAL/Narration/tour_step_<n>.wav. Captions always show.
+	const FString Path = FPaths::Combine(UHoloAudioSubsystem::GetNarrationDir(), FString::Printf(TEXT("tour_step_%d.wav"), StepIndex + 1));
+	UHoloAudioSubsystem* A = UHoloAudioSubsystem::Get(this);
+	if (!A) { return 0.0f; }
+	A->StopUserNarration();
+	if (!IFileManager::Get().FileExists(*Path)) { return 0.0f; }
+	FString Error;
+	float Seconds = 0.0f;
+	if (!A->PlayUserNarration(Path, Error, &Seconds))
+	{
+		Ctx->Log->Add(TEXT("warning"), FString::Printf(TEXT("Narration %s not played: %s"), *Path, *Error));
+		UE_LOG(LogHoloCore, Warning, TEXT("Narration %s not played: %s"), *Path, *Error);
+		return 0.0f;
+	}
+	UE_LOG(LogHoloCore, Display, TEXT("Narration %s playing (%.2f s)"), *Path, Seconds);
+	return FMath::Min(Seconds, 120.0f); // a step never waits more than two minutes
 }
 
 void AHoloLabPlayerController::StopGuidedDemonstration()
@@ -321,7 +343,7 @@ void AHoloLabPlayerController::StopGuidedDemonstration()
 	if (TourIndex < 0) { return; }
 	TourIndex = -1;
 	Ctx->Presentation->Set(TourRestore);
-	if (UHoloAudioSubsystem* A = UHoloAudioSubsystem::Get(this)) { A->SetNarrationActive(false); }
+	if (UHoloAudioSubsystem* A = UHoloAudioSubsystem::Get(this)) { A->StopUserNarration(); A->SetNarrationActive(false); }
 }
 
 void AHoloLabPlayerController::MoveViewTo(EHoloStation Station, float Seconds)
@@ -355,7 +377,7 @@ void AHoloLabPlayerController::TickTour(float DeltaTime)
 	}
 	if (TourIndex < 0) { return; }
 	TourTime += DeltaTime;
-	if (TourTime >= Tour[TourIndex].Seconds)
+	if (TourTime >= TourStepSeconds)
 	{
 		++TourIndex;
 		TourTime = 0.0f;
@@ -364,6 +386,7 @@ void AHoloLabPlayerController::TickTour(float DeltaTime)
 		Ctx->Presentation->Set(Step.bCinematic ? EHoloPresentation::Cinematic : EHoloPresentation::Scientific);
 		MoveViewTo(Step.Station, 2.5f);
 		Ctx->ShowCaption(Step.Caption);
+		TourStepSeconds = FMath::Max(Step.Seconds, PlayNarration(TourIndex) + 0.5f);
 		Ctx->Cue(TEXT("HV_AUD_UI_Notification"));
 	}
 }
@@ -431,7 +454,11 @@ void AHoloLabPlayerController::TickScreenshotTour(float DeltaTime)
 			{ 52.0f, [Shot]() { Shot(TEXT("08_lab_cgh_studio")); } },
 			{ 54.0f, [this]() { SetLabMode(false); Shell->SelectCenterTab(0); } },
 			{ 57.0f, [Shot]() { Shot(TEXT("09_desktop_layout_editor")); } },
-			{ 59.0f, []() { FPlatformMisc::RequestExit(false, TEXT("HoloScreenshotTour finished")); } } };
+			// Guided demonstration start-up, including an optional user narration file for step 1 (evidence in the log).
+			{ 58.0f, [this]() { StartGuidedDemonstration(); } },
+			{ 60.0f, [this]() { UE_LOG(LogHoloCore, Display, TEXT("HoloScreenshotTour: guided demonstration step 1 of %d lasts %.2f s (default %.2f s; narration folder %s)"),
+				Tour.Num(), TourStepSeconds, Tour[0].Seconds, *UHoloAudioSubsystem::GetNarrationDir()); StopGuidedDemonstration(); } },
+			{ 61.0f, []() { FPlatformMisc::RequestExit(false, TEXT("HoloScreenshotTour finished")); } } };
 	}
 	while (ShotStep < Steps.Num() && ShotTime >= Steps[ShotStep].At)
 	{

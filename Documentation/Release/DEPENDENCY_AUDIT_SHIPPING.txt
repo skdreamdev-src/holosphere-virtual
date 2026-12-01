@@ -1,0 +1,139 @@
+HOLOSPHERE VIRTUAL package dependency audit (Shipping), 2026-12-01 04:30
+Package: Saved\Packages\Shipping\Windows (Tools\Build\package.ps1 -Config Shipping)
+Binaries scanned: 17; distinct imports: 129; tool: dumpbin.exe (MSVC 14.44)
+Prerequisite installer staged: Engine\Extras\Redist\en-us\vc_redist.x64.exe
+
+[packaged] 6
+  dbghelp.dll                                <- HoloSphereVirtual-Win64-Shipping.exe, onnxruntime.dll
+  DirectML.dll                             (delay-load)   <- HoloSphereVirtual-Win64-Shipping.exe, onnxruntime.dll
+  GFSDK_Aftermath_Lib.x64.dll              (delay-load)   <- HoloSphereVirtual-Win64-Shipping.exe
+  libogg_64.dll                              <- libvorbis_64.dll, libvorbisfile_64.dll
+  libvorbis_64.dll                           <- HoloSphereVirtual-Win64-Shipping.exe, libvorbisfile_64.dll
+  libvorbisfile_64.dll                     (delay-load)   <- HoloSphereVirtual-Win64-Shipping.exe
+[vc-runtime] 4
+  MSVCP140.dll                             Microsoft® Visual Studio®  <- HoloSphereVirtual-Win64-Shipping.exe, onnxruntime.dll, tbb12.dll
+  MSVCP140_1.dll                           Microsoft® Visual Studio®  <- onnxruntime.dll
+  VCRUNTIME140.dll                         Microsoft® Visual Studio®  <- HoloSphereVirtual-Win64-Shipping.exe, libogg_64.dll, libvorbis_64.dll, libvorbisfile_64.dll, onnxruntime.dll, tbb12.dll, tbbmalloc.dll
+  VCRUNTIME140_1.dll                       Microsoft® Visual Studio®  <- HoloSphereVirtual-Win64-Shipping.exe, onnxruntime.dll, tbb12.dll, tbbmalloc.dll
+[windows] 119
+  ADVAPI32.dll                             Microsoft® Windows® Operating System  <- GFSDK_Aftermath_Lib.x64.dll, HoloSphereVirtual.exe, HoloSphereVirtual-Win64-Shipping.exe, msquic.dll, onnxruntime.dll, vc_redist.arm64.exe, vc_redist.x64.exe, xaudio2_9redist.dll
+  api-ms-win-appmodel-runtime-l1-1-0.dll   API set  <- DirectML.dll
+  api-ms-win-core-apiquery-l2-1-0.dll      API set  <- D3D12Core.dll
+  api-ms-win-core-com-l1-1-0.dll           API set  <- D3D12Core.dll, d3d12SDKLayers.dll, dbghelp.dll
+  api-ms-win-core-console-l1-1-0.dll       API set  <- D3D12Core.dll, d3d12SDKLayers.dll, DirectML.dll
+  api-ms-win-core-console-l2-1-0.dll       API set  <- d3d12SDKLayers.dll
+  api-ms-win-core-datetime-l1-1-0.dll      API set  <- DirectML.dll
+  api-ms-win-core-debug-l1-1-0.dll         API set  <- D3D12Core.dll, d3d12SDKLayers.dll, dbghelp.dll, DirectML.dll
+  api-ms-win-core-errorhandling-l1-1-0.dll API set  <- D3D12Core.dll, d3d12SDKLayers.dll, dbghelp.dll, DirectML.dll
+  api-ms-win-core-fibers-l1-1-0.dll        API set  <- D3D12Core.dll, d3d12SDKLayers.dll, DirectML.dll
+  api-ms-win-core-file-l1-1-0.dll          API set  <- D3D12Core.dll, d3d12SDKLayers.dll, dbghelp.dll, DirectML.dll
+  api-ms-win-core-file-l1-2-0.dll          API set  <- D3D12Core.dll
+  api-ms-win-core-file-l1-2-2.dll          API set  <- D3D12Core.dll
+  api-ms-win-core-file-l2-1-0.dll          API set  <- D3D12Core.dll
+  api-ms-win-core-handle-l1-1-0.dll        API set  <- D3D12Core.dll, d3d12SDKLayers.dll, dbghelp.dll, DirectML.dll
+  api-ms-win-core-heap-l1-1-0.dll          API set  <- D3D12Core.dll, d3d12SDKLayers.dll, dbghelp.dll, DirectML.dll
+  api-ms-win-core-heap-l2-1-0.dll          API set  <- D3D12Core.dll, d3d12SDKLayers.dll
+  api-ms-win-core-interlocked-l1-1-0.dll   API set  <- D3D12Core.dll, d3d12SDKLayers.dll, dbghelp.dll, DirectML.dll
+  api-ms-win-core-io-l1-1-0.dll            API set  <- dbghelp.dll
+  api-ms-win-core-libraryloader-l1-1-0.dll API set  <- dbghelp.dll
+  api-ms-win-core-libraryloader-l1-2-0.dll API set  <- D3D12Core.dll, d3d12SDKLayers.dll, DirectML.dll
+  api-ms-win-core-libraryloader-l1-2-1.dll API set  <- D3D12Core.dll, DirectML.dll
+  api-ms-win-core-localization-l1-1-0.dll  API set  <- dbghelp.dll
+  api-ms-win-core-localization-l1-2-0.dll  API set  <- D3D12Core.dll, d3d12SDKLayers.dll, DirectML.dll
+  api-ms-win-core-localregistry-l1-1-0.dll API set  <- dbghelp.dll
+  api-ms-win-core-memory-l1-1-0.dll        API set  <- D3D12Core.dll, d3d12SDKLayers.dll, dbghelp.dll, DirectML.dll
+  api-ms-win-core-memory-l1-1-1.dll        API set  <- D3D12Core.dll
+  api-ms-win-core-misc-l1-1-0.dll          API set  <- dbghelp.dll
+  api-ms-win-core-path-l1-1-0.dll          API set  <- onnxruntime.dll
+  api-ms-win-core-processenvironment-l1-1-0.dll API set  <- D3D12Core.dll, d3d12SDKLayers.dll, dbghelp.dll, DirectML.dll
+  api-ms-win-core-processthreads-l1-1-0.dll API set  <- D3D12Core.dll, d3d12SDKLayers.dll, dbghelp.dll, DirectML.dll
+  api-ms-win-core-processthreads-l1-1-1.dll API set  <- D3D12Core.dll, d3d12SDKLayers.dll, DirectML.dll
+  api-ms-win-core-processthreads-l1-1-3.dll API set  <- D3D12Core.dll
+  api-ms-win-core-profile-l1-1-0.dll       API set  <- D3D12Core.dll, d3d12SDKLayers.dll, dbghelp.dll, DirectML.dll
+  api-ms-win-core-psapi-l1-1-0.dll         API set  <- D3D12Core.dll
+  api-ms-win-core-quirks-l1-1-0.dll        API set  <- D3D12Core.dll
+  api-ms-win-core-registry-l1-1-0.dll      API set  <- D3D12Core.dll, d3d12SDKLayers.dll
+  api-ms-win-core-registry-l2-1-0.dll      API set  <- D3D12Core.dll
+  api-ms-win-core-rtlsupport-l1-1-0.dll    API set  <- D3D12Core.dll, d3d12SDKLayers.dll, dbghelp.dll, DirectML.dll
+  api-ms-win-core-string-l1-1-0.dll        API set  <- D3D12Core.dll, d3d12SDKLayers.dll, dbghelp.dll, DirectML.dll
+  api-ms-win-core-synch-l1-1-0.dll         API set  <- D3D12Core.dll, d3d12SDKLayers.dll, dbghelp.dll, DirectML.dll
+  api-ms-win-core-synch-l1-2-0.dll         API set  <- D3D12Core.dll, d3d12SDKLayers.dll, HoloSphereVirtual-Win64-Shipping.exe
+  api-ms-win-core-sysinfo-l1-1-0.dll       API set  <- D3D12Core.dll, d3d12SDKLayers.dll, dbghelp.dll, DirectML.dll
+  api-ms-win-core-sysinfo-l1-2-0.dll       API set  <- D3D12Core.dll, dbghelp.dll
+  api-ms-win-core-threadpool-l1-1-0.dll    API set  <- dbghelp.dll
+  api-ms-win-core-threadpool-l1-2-0.dll    API set  <- D3D12Core.dll, d3d12SDKLayers.dll
+  api-ms-win-core-timezone-l1-1-0.dll      API set  <- D3D12Core.dll, DirectML.dll
+  api-ms-win-core-util-l1-1-0.dll          API set  <- D3D12Core.dll, d3d12SDKLayers.dll, dbghelp.dll, DirectML.dll
+  api-ms-win-core-version-l1-1-0.dll       API set  <- D3D12Core.dll
+  api-ms-win-core-version-l1-1-1.dll       API set  <- D3D12Core.dll
+  api-ms-win-core-windowserrorreporting-l1-1-1.dll API set  <- D3D12Core.dll
+  api-ms-win-core-wow64-l1-1-1.dll         API set  <- D3D12Core.dll
+  api-ms-win-crt-conio-l1-1-0.dll          API set  <- HoloSphereVirtual-Win64-Shipping.exe
+  api-ms-win-crt-convert-l1-1-0.dll        API set  <- HoloSphereVirtual-Win64-Shipping.exe, msquic.dll, onnxruntime.dll, tbbmalloc.dll
+  api-ms-win-crt-environment-l1-1-0.dll    API set  <- HoloSphereVirtual-Win64-Shipping.exe, msquic.dll, tbb12.dll, tbbmalloc.dll
+  api-ms-win-crt-filesystem-l1-1-0.dll     API set  <- HoloSphereVirtual-Win64-Shipping.exe, msquic.dll, onnxruntime.dll
+  api-ms-win-crt-heap-l1-1-0.dll           API set  <- HoloSphereVirtual-Win64-Shipping.exe, libogg_64.dll, libvorbis_64.dll, libvorbisfile_64.dll, msquic.dll, onnxruntime.dll, tbb12.dll, tbbmalloc.dll
+  api-ms-win-crt-locale-l1-1-0.dll         API set  <- dbghelp.dll, HoloSphereVirtual-Win64-Shipping.exe, onnxruntime.dll
+  api-ms-win-crt-math-l1-1-0.dll           API set  <- HoloSphereVirtual-Win64-Shipping.exe, libvorbis_64.dll, onnxruntime.dll, tbb12.dll
+  api-ms-win-crt-multibyte-l1-1-0.dll      API set  <- HoloSphereVirtual-Win64-Shipping.exe
+  api-ms-win-crt-private-l1-1-0.dll        API set  <- dbghelp.dll
+  api-ms-win-crt-runtime-l1-1-0.dll        API set  <- dbghelp.dll, HoloSphereVirtual-Win64-Shipping.exe, libogg_64.dll, libvorbis_64.dll, libvorbisfile_64.dll, msquic.dll, onnxruntime.dll, tbb12.dll, tbbmalloc.dll
+  api-ms-win-crt-stdio-l1-1-0.dll          API set  <- HoloSphereVirtual-Win64-Shipping.exe, libvorbisfile_64.dll, msquic.dll, onnxruntime.dll, tbb12.dll, tbbmalloc.dll
+  api-ms-win-crt-string-l1-1-0.dll         API set  <- dbghelp.dll, HoloSphereVirtual-Win64-Shipping.exe, libvorbis_64.dll, msquic.dll, onnxruntime.dll, tbb12.dll, tbbmalloc.dll
+  api-ms-win-crt-time-l1-1-0.dll           API set  <- dbghelp.dll, HoloSphereVirtual-Win64-Shipping.exe, msquic.dll, onnxruntime.dll
+  api-ms-win-crt-utility-l1-1-0.dll        API set  <- HoloSphereVirtual-Win64-Shipping.exe, libvorbis_64.dll, msquic.dll
+  api-ms-win-downlevel-kernel32-l2-1-0.dll API set  <- dbghelp.dll
+  api-ms-win-eventing-provider-l1-1-0.dll  API set  <- D3D12Core.dll, d3d12SDKLayers.dll, dbghelp.dll, DirectML.dll
+  api-ms-win-security-base-l1-1-0.dll      API set  <- D3D12Core.dll, dbghelp.dll
+  api-ms-win-security-lsalookup-ansi-l2-1-0.dll (delay-load) API set  <- D3D12Core.dll
+  api-ms-win-service-management-l2-1-0.dll API set  <- D3D12Core.dll
+  api-ms-win-shcore-scaling-l1-1-1.dll     API set  <- HoloSphereVirtual-Win64-Shipping.exe
+  AVRT.dll                                 Microsoft® Windows® Operating System  <- xaudio2_9redist.dll
+  bcrypt.dll                               Microsoft® Windows® Operating System  <- HoloSphereVirtual-Win64-Shipping.exe, msquic.dll
+  Cabinet.dll                              (delay-load) Microsoft® Windows® Operating System  <- vc_redist.arm64.exe, vc_redist.x64.exe
+  CRYPT32.dll                              Microsoft® Windows® Operating System  <- HoloSphereVirtual-Win64-Shipping.exe, msquic.dll, vc_redist.arm64.exe, vc_redist.x64.exe
+  d3d11.dll                                (delay-load) Microsoft® Windows® Operating System  <- HoloSphereVirtual-Win64-Shipping.exe
+  d3d12.dll                                Microsoft® Windows® Operating System  <- d3d12SDKLayers.dll, DirectML.dll, HoloSphereVirtual-Win64-Shipping.exe, onnxruntime.dll
+  DSOUND.dll                               Microsoft® Windows® Operating System  <- HoloSphereVirtual-Win64-Shipping.exe
+  dwmapi.dll                               Microsoft® Windows® Operating System  <- HoloSphereVirtual-Win64-Shipping.exe
+  dxgi.dll                                 Microsoft® Windows® Operating System  <- D3D12Core.dll, HoloSphereVirtual-Win64-Shipping.exe, onnxruntime.dll
+  ext-ms-win-dxcore-l1-1-0.dll             (delay-load) API set  <- D3D12Core.dll
+  ext-ms-win-dx-d3dkmt-dxcore-l1-1-0.dll   (delay-load) API set  <- D3D12Core.dll
+  ext-ms-win-dx-d3dkmt-dxcore-l1-1-1.dll   (delay-load) API set  <- D3D12Core.dll
+  ext-ms-win-dx-d3dkmt-dxcore-l1-1-3.dll   (delay-load) API set  <- D3D12Core.dll
+  ext-ms-win-dx-d3dkmt-dxcore-l1-1-4.dll   (delay-load) API set  <- D3D12Core.dll
+  ext-ms-win-dx-d3dkmt-dxcore-l1-1-5.dll   (delay-load) API set  <- D3D12Core.dll
+  ext-ms-win-ntuser-uicontext-ext-l1-1-0.dll (delay-load) API set  <- D3D12Core.dll
+  ext-ms-win-wer-reporting-l1-1-0.dll      (delay-load) API set  <- D3D12Core.dll
+  GDI32.dll                                Microsoft® Windows® Operating System  <- HoloSphereVirtual-Win64-Shipping.exe, vc_redist.arm64.exe, vc_redist.x64.exe
+  IMM32.dll                                Microsoft® Windows® Operating System  <- HoloSphereVirtual-Win64-Shipping.exe
+  IPHLPAPI.DLL                             Microsoft® Windows® Operating System  <- HoloSphereVirtual-Win64-Shipping.exe, msquic.dll
+  KERNEL32.dll                             Microsoft® Windows® Operating System  <- GFSDK_Aftermath_Lib.x64.dll, HoloSphereVirtual.exe, HoloSphereVirtual-Win64-Shipping.exe, libogg_64.dll, libvorbis_64.dll, libvorbisfile_64.dll, msquic.dll, onnxruntime.dll, tbb12.dll, tbbmalloc.dll, vc_redist.arm64.exe, vc_redist.x64.exe, xaudio2_9redist.dll
+  MF.dll                                   (delay-load) Microsoft® Windows® Operating System  <- HoloSphereVirtual-Win64-Shipping.exe
+  MFPlat.DLL                               (delay-load) Microsoft® Windows® Operating System  <- HoloSphereVirtual-Win64-Shipping.exe
+  MFReadWrite.dll                          (delay-load) Microsoft® Windows® Operating System  <- HoloSphereVirtual-Win64-Shipping.exe
+  MMDevAPI.DLL                             (delay-load) Microsoft® Windows® Operating System  <- xaudio2_9redist.dll
+  msi.dll                                  (delay-load) Windows Installer - Unicode  <- vc_redist.arm64.exe, vc_redist.x64.exe
+  ncrypt.dll                               Microsoft® Windows® Operating System  <- msquic.dll
+  ntdll.dll                                Microsoft® Windows® Operating System  <- D3D12Core.dll, d3d12SDKLayers.dll, dbghelp.dll, msquic.dll
+  ole32.dll                                Microsoft® Windows® Operating System  <- GFSDK_Aftermath_Lib.x64.dll, HoloSphereVirtual-Win64-Shipping.exe, vc_redist.arm64.exe, vc_redist.x64.exe, xaudio2_9redist.dll
+  OLEAUT32.dll                             Microsoft® Windows® Operating System  <- dbghelp.dll, GFSDK_Aftermath_Lib.x64.dll, HoloSphereVirtual-Win64-Shipping.exe, vc_redist.arm64.exe, vc_redist.x64.exe
+  OPENGL32.dll                             Microsoft® Windows® Operating System  <- HoloSphereVirtual-Win64-Shipping.exe
+  RPCRT4.dll                               Microsoft® Windows® Operating System  <- dbghelp.dll, vc_redist.arm64.exe, vc_redist.x64.exe
+  SETUPAPI.dll                             Microsoft® Windows® Operating System  <- HoloSphereVirtual-Win64-Shipping.exe, onnxruntime.dll
+  SHELL32.dll                              Microsoft® Windows® Operating System  <- HoloSphereVirtual.exe, HoloSphereVirtual-Win64-Shipping.exe, vc_redist.arm64.exe, vc_redist.x64.exe
+  SHLWAPI.dll                              Microsoft® Windows® Operating System  <- HoloSphereVirtual.exe, HoloSphereVirtual-Win64-Shipping.exe, vc_redist.arm64.exe, vc_redist.x64.exe
+  tbs.dll                                  Microsoft® Windows® Operating System  <- HoloSphereVirtual-Win64-Shipping.exe
+  UIAutomationCore.DLL                     Microsoft® Windows® Operating System  <- HoloSphereVirtual-Win64-Shipping.exe
+  USER32.dll                               Microsoft® Windows® Operating System  <- GFSDK_Aftermath_Lib.x64.dll, HoloSphereVirtual.exe, HoloSphereVirtual-Win64-Shipping.exe, msquic.dll, vc_redist.arm64.exe, vc_redist.x64.exe
+  UxTheme.dll                              Microsoft® Windows® Operating System  <- HoloSphereVirtual-Win64-Shipping.exe
+  VERSION.dll                              Microsoft® Windows® Operating System  <- GFSDK_Aftermath_Lib.x64.dll, HoloSphereVirtual.exe, HoloSphereVirtual-Win64-Shipping.exe, vc_redist.arm64.exe, vc_redist.x64.exe, xaudio2_9redist.dll
+  WINHTTP.dll                              Microsoft® Windows® Operating System  <- HoloSphereVirtual-Win64-Shipping.exe
+  WININET.dll                              (delay-load) Internet Explorer  <- vc_redist.arm64.exe, vc_redist.x64.exe
+  WINMM.dll                                Microsoft® Windows® Operating System  <- HoloSphereVirtual-Win64-Shipping.exe, msquic.dll
+  WINTRUST.dll                             (delay-load) Microsoft® Windows® Operating System  <- vc_redist.arm64.exe, vc_redist.x64.exe
+  WS2_32.dll                               Microsoft® Windows® Operating System  <- HoloSphereVirtual-Win64-Shipping.exe, msquic.dll
+  XAudio2_9.dll                            (delay-load) Microsoft® Windows® Operating System  <- HoloSphereVirtual-Win64-Shipping.exe
+  XINPUT1_4.dll                            (delay-load) Microsoft® Windows® Operating System  <- HoloSphereVirtual-Win64-Shipping.exe
+
+RESULT: PASS - every start-up import is packaged, part of Windows, or installed by the staged VC++ prerequisite.

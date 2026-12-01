@@ -6,6 +6,11 @@
 #include "Kismet/GameplayStatics.h"
 #include "Sound/SoundAttenuation.h"
 #include "Sound/SoundBase.h"
+#include "Sound/SoundWaveProcedural.h"
+#include "HAL/FileManager.h"
+#include "HAL/PlatformProcess.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
 
 bool UHoloAudioSubsystem::ShouldCreateSubsystem(UObject* Outer) const
 {
@@ -156,4 +161,79 @@ void UHoloAudioSubsystem::ApplySettings()
 		L.Component->AdjustVolume(0.5f, GetEffectiveGain(L.Bus));
 	}
 	if (Music) { Music->AdjustVolume(0.5f, GetEffectiveGain(EHoloAudioBus::Music)); }
+}
+
+FString UHoloAudioSubsystem::GetNarrationDir()
+{
+	return FPaths::Combine(FPlatformProcess::UserDir(), TEXT("HOLOSPHERE VIRTUAL"), TEXT("Narration"));
+}
+
+bool UHoloAudioSubsystem::ParseWavPcm16(const TArray<uint8>& B, int32& OutChannels, int32& OutSampleRate, TArray<uint8>& OutPcm, FString& OutError)
+{
+	auto U32 = [&B](int32 At) { return static_cast<uint32>(B[At]) | (static_cast<uint32>(B[At + 1]) << 8) | (static_cast<uint32>(B[At + 2]) << 16) | (static_cast<uint32>(B[At + 3]) << 24); };
+	auto U16 = [&B](int32 At) { return static_cast<uint16>(B[At] | (B[At + 1] << 8)); };
+	if (B.Num() < 44 || FMemory::Memcmp(B.GetData(), "RIFF", 4) != 0 || FMemory::Memcmp(B.GetData() + 8, "WAVE", 4) != 0)
+	{
+		OutError = TEXT("not a RIFF/WAVE file");
+		return false;
+	}
+	bool bFmt = false;
+	int32 At = 12;
+	while (At + 8 <= B.Num())
+	{
+		const uint32 Size = U32(At + 4);
+		const int32 Body = At + 8;
+		if (static_cast<int64>(Body) + Size > B.Num()) { OutError = TEXT("truncated chunk"); return false; }
+		if (FMemory::Memcmp(B.GetData() + At, "fmt ", 4) == 0 && Size >= 16)
+		{
+			const uint16 Format = U16(Body);
+			OutChannels = U16(Body + 2);
+			OutSampleRate = static_cast<int32>(U32(Body + 4));
+			const uint16 Bits = U16(Body + 14);
+			if (Format != 1 || Bits != 16 || OutChannels < 1 || OutChannels > 2 || OutSampleRate < 8000 || OutSampleRate > 192000)
+			{
+				OutError = TEXT("only 16-bit PCM, mono or stereo, 8-192 kHz is supported");
+				return false;
+			}
+			bFmt = true;
+		}
+		else if (FMemory::Memcmp(B.GetData() + At, "data", 4) == 0)
+		{
+			if (!bFmt) { OutError = TEXT("data chunk before fmt chunk"); return false; }
+			OutPcm.Reset();
+			OutPcm.Append(B.GetData() + Body, static_cast<int32>(Size));
+			return OutPcm.Num() > 0;
+		}
+		At = Body + static_cast<int32>(Size) + (Size & 1);
+	}
+	OutError = TEXT("no data chunk");
+	return false;
+}
+
+void UHoloAudioSubsystem::StopUserNarration()
+{
+	if (Narration) { Narration->Stop(); Narration = nullptr; }
+}
+
+bool UHoloAudioSubsystem::PlayUserNarration(const FString& WavPath, FString& OutError, float* OutSeconds)
+{
+	TArray<uint8> Bytes;
+	if (IFileManager::Get().FileSize(*WavPath) > 50ll * 1024 * 1024) { OutError = TEXT("narration file larger than 50 MB"); return false; }
+	if (!FFileHelper::LoadFileToArray(Bytes, *WavPath)) { OutError = TEXT("cannot read the file"); return false; }
+	int32 Channels = 0, Rate = 0;
+	TArray<uint8> Pcm;
+	if (!ParseWavPcm16(Bytes, Channels, Rate, Pcm, OutError)) { return false; }
+	USoundWaveProcedural* Wave = NewObject<USoundWaveProcedural>(this);
+	Wave->SetSampleRate(Rate);
+	Wave->NumChannels = Channels;
+	Wave->Duration = static_cast<float>(Pcm.Num()) / (2.0f * Channels * Rate);
+	Wave->SoundGroup = SOUNDGROUP_Voice;
+	Wave->bLooping = false;
+	Wave->QueueAudio(Pcm.GetData(), Pcm.Num());
+	if (OutSeconds) { *OutSeconds = Wave->Duration; }
+	StopUserNarration();
+	const float Gain = GetEffectiveGain(EHoloAudioBus::Voice);
+	if (Gain <= 0.0f) { return true; } // muted: captions carry the content
+	Narration = UGameplayStatics::SpawnSound2D(GetWorld(), Wave, Gain, 1.0f, 0.0f, nullptr, false, /*bAutoDestroy*/ true);
+	return Narration != nullptr;
 }

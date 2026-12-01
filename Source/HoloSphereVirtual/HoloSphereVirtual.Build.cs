@@ -12,5 +12,6 @@ public class HoloSphereVirtual : ModuleRules
 		RuntimeDependencies.Add("$(ProjectDir)/ThirdPartyNotices.md", StagedFileType.NonUFS);
 		RuntimeDependencies.Add("$(ProjectDir)/Documentation/User/USER_GUIDE.md", StagedFileType.NonUFS);
 		RuntimeDependencies.Add("$(ProjectDir)/Documentation/User/TROUBLESHOOTING.md", StagedFileType.NonUFS);
+		RuntimeDependencies.Add("$(ProjectDir)/Documentation/User/NARRATION_SCRIPT.md", StagedFileType.NonUFS);
 	}
 }

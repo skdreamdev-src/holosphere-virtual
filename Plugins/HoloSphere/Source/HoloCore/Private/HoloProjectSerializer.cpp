@@ -455,6 +455,12 @@ TSharedRef<FJsonObject> FHoloProjectSerializer::ToJson(const FHoloProject& P)
 		O->SetStringField(TEXT("asset_id"), A.AssetId);
 		O->SetStringField(TEXT("ue_path"), A.UePath);
 		O->SetStringField(TEXT("license_id"), A.LicenseId);
+		O->SetStringField(TEXT("source_type"), A.SourceType);
+		O->SetStringField(TEXT("creator"), A.Creator);
+		O->SetStringField(TEXT("source_url"), A.SourceUrl);
+		O->SetStringField(TEXT("attribution_text"), A.AttributionText);
+		O->SetStringField(TEXT("sha256"), A.Sha256);
+		O->SetStringField(TEXT("date_verified_utc"), A.DateVerifiedUtc);
 		Assets.Add(MakeShared<FJsonValueObject>(O));
 	}
 	Root->SetArrayField(TEXT("asset_refs"), Assets);
@@ -723,6 +729,12 @@ FHoloLoadResult FHoloProjectSerializer::FromJsonString(const FString& Json, FHol
 			A->TryGetStringField(TEXT("asset_id"), Ref.AssetId);
 			A->TryGetStringField(TEXT("ue_path"), Ref.UePath);
 			A->TryGetStringField(TEXT("license_id"), Ref.LicenseId);
+			A->TryGetStringField(TEXT("source_type"), Ref.SourceType);
+			A->TryGetStringField(TEXT("creator"), Ref.Creator);
+			A->TryGetStringField(TEXT("source_url"), Ref.SourceUrl);
+			A->TryGetStringField(TEXT("attribution_text"), Ref.AttributionText);
+			A->TryGetStringField(TEXT("sha256"), Ref.Sha256);
+			A->TryGetStringField(TEXT("date_verified_utc"), Ref.DateVerifiedUtc);
 			P.AssetRefs.Add(Ref);
 		}
 	}

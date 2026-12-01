@@ -37,7 +37,16 @@ public:
 	FString Label;
 
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Mesh;
+	UPROPERTY(VisibleAnywhere) TObjectPtr<class UProceduralMeshComponent> CustomMesh;
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UTextRenderComponent> Text;
+
+	/** True when a user-imported OBJ model is displayed instead of the catalogue mesh. */
+	bool UsesCustomModel() const { return bCustomModel; }
+
+private:
+	bool ApplyCustomModel(const FString& Path);
+	bool bCustomModel = false;
+	FString CustomModelPath;
 };
 
 /** A laboratory station: console (mesh or fallback), in-world screen hosting a HOLOSPHERE panel, name plate. */

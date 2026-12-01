@@ -82,6 +82,8 @@ private:
 	void CloseOverlay();
 	void MoveViewTo(EHoloStation Station, float Seconds);
 	void TickTour(float DeltaTime);
+	/** Plays the optional recording for a tour step; returns its length in seconds (0 when there is none). */
+	float PlayNarration(int32 StepIndex);
 	void TickScreenshotTour(float DeltaTime);
 
 	TSharedPtr<FHoloUIContext> Ctx;
@@ -96,6 +98,7 @@ private:
 	TArray<FTourStep> Tour;
 	int32 TourIndex = -1;
 	float TourTime = 0.0f;
+	float TourStepSeconds = 0.0f; // step length, extended to fit a user narration recording
 	float MoveTime = 0.0f;
 	float MoveDuration = 0.0f;
 	FVector MoveFrom, MoveTo;

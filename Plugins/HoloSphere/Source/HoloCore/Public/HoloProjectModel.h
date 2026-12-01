@@ -143,8 +143,14 @@ struct HOLOCORE_API FHoloExperimentRecord
 struct HOLOCORE_API FHoloAssetRef
 {
 	FString AssetId;
-	FString UePath;
+	FString UePath;          // Unreal asset path, or the absolute file path of a user-supplied model
 	FString LicenseId;
+	FString SourceType;      // original | external
+	FString Creator;
+	FString SourceUrl;
+	FString AttributionText;
+	FString Sha256;          // of the referenced file (user models)
+	FString DateVerifiedUtc;
 };
 
 struct HOLOCORE_API FHoloProject
