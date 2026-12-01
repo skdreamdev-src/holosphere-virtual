@@ -12,10 +12,10 @@
 | Async task cancellation and error handling | Done | `Experiments.Service.AsyncRunRecordsAndSnapshots`, cancellation tests in optics/runner; failed runs are recorded |
 | Desktop/lab data parity | Done | `HoloSphere.Laboratory.DesktopLabParityAndPresentationSeparation` |
 | Scientific/cinematic data separation | Done | same test + `Visualization.ImageProductAndPresentationSeparation` |
-| Asset provenance audit | Done | `Tools/Validation/build_asset_registry.py`: 75 records (models, materials, sounds, embedded data), 0 violations; `ThirdPartyNotices.md` |
+| Asset provenance audit | Done | `Tools/Validation/build_asset_registry.py`: 76 records (models, materials, sounds, embedded data), 0 violations; `ThirdPartyNotices.md` |
 | Blender source files retained | Done | `Art/Models/*/*.blend` (Git LFS) + generator scripts |
 | UE asset import and collision checks | Done | `Saved/HoloSphere/import_report.json` (sizes match metadata in cm), `finalize_report.json` (3 LODs, box collision) |
-| Surface materials | Done | `Tools/Unreal/build_materials.py`: 2 master materials (opaque, glass), 24 instances from the Blender palette assigned to all 144 mesh slots; screenshots in `Documentation/Media/Screenshots` |
+| Surface materials | Done | `Tools/Unreal/build_materials.py`: 2 master materials (opaque, glass), 25 instances from the Blender palette assigned to all 148 mesh slots; screenshots in `Documentation/Media/Screenshots` |
 | User model import (licence + geometry) | Done | `HoloSphere.DeviceDesigner.ModelImportLicenceAndLab`, `HoloSphere.Science.Designer.Obj*` |
 | Audio mix controls and mute | Done | Settings panel; `UHoloAudioSubsystem::ApplySettings`; live volume changes |
 | Captions/transcripts | Done | Every cue has a caption in its manifest; on-screen captions; the guided demonstration always shows captions, optional user narration files play on the voice bus (`HoloSphere.Audio.UserNarrationWavParsing`; script in `Documentation/User/NARRATION_SCRIPT.md`) |

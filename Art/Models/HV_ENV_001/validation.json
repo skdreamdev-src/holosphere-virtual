@@ -1,6 +1,6 @@
 {
   "asset_id": "HV_ENV_001",
-  "generated_utc": "2026-12-01T10:24:22Z",
+  "generated_utc": "2026-12-01T13:37:46Z",
   "passed": true,
   "blender_version": "5.3.0",
   "library_version": "1.0.0",
@@ -382,19 +382,19 @@
       "details": {
         "front": {
           "file": "Art/Models/HV_ENV_001/previews/HV_ENV_001_front.png",
-          "seconds": 7.4
+          "seconds": 9.6
         },
         "side": {
           "file": "Art/Models/HV_ENV_001/previews/HV_ENV_001_side.png",
-          "seconds": 11.2
+          "seconds": 12.9
         },
         "top": {
           "file": "Art/Models/HV_ENV_001/previews/HV_ENV_001_top.png",
-          "seconds": 8.8
+          "seconds": 12.3
         },
         "three_quarter": {
           "file": "Art/Models/HV_ENV_001/previews/HV_ENV_001_three_quarter.png",
-          "seconds": 6.8
+          "seconds": 11.0
         },
         "sheet": {
           "file": "Art/Models/HV_ENV_001/previews/HV_ENV_001_sheet.png"
@@ -1275,10 +1275,10 @@
     }
   ],
   "timings_s": {
-    "build_s": 0.5,
-    "export_s": 1.4,
-    "previews_s": 34.6,
-    "reimport_s": 1.6,
-    "total_s": 38.5
+    "build_s": 0.8,
+    "export_s": 3.3,
+    "previews_s": 46.8,
+    "reimport_s": 3.4,
+    "total_s": 55.0
   }
 }

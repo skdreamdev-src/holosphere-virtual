@@ -52,6 +52,6 @@ The guide makes the board a mood reference only: written specifications take pri
 | "AI systems (NPC + assistant)", "AI-powered content", "multi-user support" | Not implemented | Not in MASTER_PRODUCT_SPEC scope |
 | §6 "Lumen, Nanite" | SM5 baseline without Nanite or Lumen on the reference machine | ADR-012 (Q1) |
 | Unreal Engine logo, "RTX 4090" product name | Not reproduced in the product | GENERATED_IMAGE_REFERENCE_GUIDE: no rights to third-party brands |
-| Visual direction: dark blue laboratory with cyan accents, transparent sphere on a lit base with a projection ring, globe-like hologram, spatial audio | Usable as art direction. Spatial audio is implemented. The palette and sphere chamber are proposals awaiting the owner's go-ahead | Guide: "recreate the concept as a coherent virtual laboratory" |
+| Visual direction: dark blue laboratory with cyan accents, transparent sphere on a lit base with a projection ring, globe-like hologram, spatial audio | Adopted as art direction (owner approved 2026-12-01, ADR-015): navy room, cool lighting, haze, glass sphere on a projection base in the halo ring. The globe is not reproduced; the chamber shows the latest numerical result. Spatial audio was already implemented | Guide: "recreate the concept as a coherent virtual laboratory" |
 
 Provenance: the board was generated in the owner's ChatGPT session (stated in the guide). It is a design reference inside the specification folder. It is not a product asset, is not packaged, and is not in the asset registry.

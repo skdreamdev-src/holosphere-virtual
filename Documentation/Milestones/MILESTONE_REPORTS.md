@@ -131,9 +131,9 @@ In-app model import (added 2026-12-01): the inspector's "Custom 3D model" sectio
 - Audio: 32 original synthesised sounds (`Tools/Audio/synthesize_audio.py`; BS.1770-4 loudness gates, true peak ≤ −3 dBTP, seamless loops; `Documentation/Audio/AUDIO_SET.md`), imported as Unreal assets; `UHoloAudioSubsystem` (bus volumes + mute live, spatial ambience zones per station, music with −6 dB ducking during narration captions). Every cue has a caption/visual equivalent; scientific work is fully usable muted.
 - Accessibility: UI scale 0.75–2×, high contrast, colour-blind-safe maps, reduced motion, low effects, captions, keyboard navigation in the layout editor, severity shown as text as well as colour.
 - 3D assets: 15 original Blender assets (25 meshes, 3 LODs each, box collision) — `Documentation/Assets/BLENDER_PIPELINE.md`, `ASSET_PROVENANCE.md`.
-- Licence audit: `Tools/Validation/build_asset_registry.py` → `asset_registry.json` (75 records: 15 models, 26 materials, 32 sounds, 2 embedded data sets; 0 policy violations) and `ThirdPartyNotices.md`.
+- Licence audit: `Tools/Validation/build_asset_registry.py` → `asset_registry.json` (76 records: 15 models, 27 materials, 32 sounds, 2 embedded data sets; 0 policy violations) and `ThirdPartyNotices.md`.
 - Packaging: `Tools/Build/package.ps1` (Shipping, SM5, IoStore, `-prereqs`); data files and user documentation staged via `RuntimeDependencies`. The launcher `HoloSphereVirtual.exe` offers to install the staged `Engine\Extras\Redist\en-us\vc_redist.x64.exe` when the VC++ runtime is missing.
-- Materials (added 2026-12-01): `Tools/Unreal/build_materials.py` builds 2 master materials (`M_HV_Master_Opaque`, `M_HV_Master_Glass`) and 24 instances from the Blender palette, and assigns them to all 144 mesh material slots (duplicates created by the importer removed by `cleanup_materials.py`).
+- Materials (added 2026-12-01): `Tools/Unreal/build_materials.py` builds 2 master materials (`M_HV_Master_Opaque`, `M_HV_Master_Glass`) and 25 instances from the Blender palette, and assigns them to all 148 mesh material slots (duplicates created by the importer removed by `cleanup_materials.py`).
 - Narration (added 2026-12-01): optional user-supplied recordings `Documents/HOLOSPHERE VIRTUAL/Narration/tour_step_<n>.wav` (16-bit PCM) play on the voice bus with music ducking; each step waits for its recording (≤ 2 min); stopping the demonstration stops the recording. Script: `Documentation/User/NARRATION_SCRIPT.md`. Verified in a `-game` run with a 10 s test tone on the remote audio device: step 1 extended from 7.0 s to 10.5 s. No voice is bundled.
 - Docs: `Documentation/User/USER_GUIDE.md`, `TROUBLESHOOTING.md`, `Documentation/Science/LIMITATIONS_REGISTER.md`, `Documentation/Milestones/QA_STATUS.md`.
 
@@ -142,3 +142,12 @@ In-app model import (added 2026-12-01): the inspector's "Custom 3D model" sectio
 - No voice ships with the product: narration audio is user-supplied; captions are always shown.
 - No human listening pass of the audio. Materials are flat PBR instances (no textures or decals).
 - Performance budgets are measured on one integrated GPU only.
+
+## Laboratory restyle (2026-12-01, complete package edition)
+**Objective:** bring the laboratory's look in line with the master concept board added in the complete package edition (owner chose "restyle the lab"); the board's technical labels are not requirements (DATA_ERRATA).
+
+**Delivered (ADR-015):** deep navy wall composite and cool diffusers; cool and violet lights at 30 % of their former output; a light blue height fog beyond 5 m; exposure fixed at +0.5 EV100 so unlit station screens stay readable (`lab_layout.json` `atmosphere`). The central chamber now places the existing halo ring plus two new Blender parts in HV_ENV_002: a projection base (cyan skirt band, projection ring, light-engine disc) and a 1 m glass presentation sphere around the chamber display. The glass uses a Fresnel rim added to the glass master. The display's depth slices are centred inside the sphere. The chamber caption uses the engine's unlit text material, so the "not a physical hologram" disclaimer stays readable.
+
+**Tests / evidence:** 79 standalone tests, 108 Unreal tests (unchanged counts; layout parsing, parity and presentation tests pass), Blender validation of HV_ENV_001/002, import/LOD/material reports with 0 errors (25 instances, 148 slots), screenshots in `Documentation/Media/Screenshots`.
+
+**Known issues:** in-lab screen colours are approximate under exposure and tone mapping (LIMITATIONS_REGISTER); the first `-game` run after the material masters are rebuilt shows "Preparing Shaders" and the placeholder material until compilation finishes (packaged builds are precompiled).

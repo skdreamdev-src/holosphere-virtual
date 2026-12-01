@@ -1,10 +1,13 @@
 """HV_ENV_002 - Central Holographic Chamber (room-scale, ~3 m diameter).
 
-Original HOLOSPHERE design in three meshes that share the floor-centre pivot and assemble at identity:
+Original HOLOSPHERE design in five meshes that share the floor-centre pivot and assemble at identity:
   * Platform: stepped circular plinth with toe recess, cyan inlay ring, riser light, ceramic calibration disc
     and three tapered blade pylons (family silhouette) with inner light strips.
   * Ring: overhead halo ring with inner and underside light bands and six decorative visualisation nodes.
   * VisVolume: closed transparent visualisation volume (cylinder with elliptical dome) for UE translucency.
+  * ProjectionBase: dark stepped base on the stage with a cyan skirt band, a cyan projection ring on the collar and
+    a glowing light-engine disc under the sphere (art direction: DESIGN/concept_images master concept board).
+  * Sphere: closed glass presentation sphere (r = 1.0 m, centre 1.50 m) that encloses the chamber display.
 """
 import math
 import os
@@ -19,6 +22,9 @@ R_OUT, R_STAGE, R_DISC = 1.50, 1.25, 0.80
 PYLON_ANGLES = (90.0, 210.0, 330.0)        # open towards -Y (front access)
 RING_Z0, RING_Z1, RING_R0, RING_R1 = 2.55, 2.75, 1.24, 1.44
 VOL_R, VOL_Z0, VOL_ZC, VOL_ZT = 0.78, 0.254, 2.00, 2.40
+SPH_R, SPH_C = 1.00, 1.50                  # glass sphere: radius and centre height (top 2.50 m, under the ring)
+COLLAR_Z, COLLAR_RI, COLLAR_RO = 0.69, 0.575, 0.73
+PLATE_Z = 0.56                             # light-engine plate inside the collar
 
 
 def ring_lathe(z0, z1, r0, r1, seg, mat, name):
@@ -159,13 +165,55 @@ def build_volume(ctx: hv.Ctx):
     return [vol], hulls
 
 
+def build_projection_base(ctx: hv.Ctx):
+    seg = ctx.seg(128, 32)
+    g = ctx.medium
+    prof = [(STAGE_Z - 0.002, 0.0), (STAGE_Z - 0.002, 1.02), (0.300, 1.02), (0.310, 1.00), (0.440, 0.94), (0.450, 0.90),
+            (0.470, 0.90), (0.480, 0.86), (0.600, 0.78), (0.620, 0.76), (COLLAR_Z - 0.010, COLLAR_RO + 0.010),
+            (COLLAR_Z, COLLAR_RO), (COLLAR_Z, COLLAR_RI + 0.012), (COLLAR_Z - 0.008, COLLAR_RI),
+            (PLATE_Z, COLLAR_RI), (PLATE_Z, 0.0)]
+    objs = [hv.lathe(prof, seg, "M_HV_GraphiteAnodized", "Z", (0, 0, 0), "base")]
+    # Projection ring on the collar top, skirt light band and the light-engine disc under the sphere (decorative).
+    objs.append(ring_lathe(COLLAR_Z - 0.001, COLLAR_Z + 0.004, 0.600, 0.690, seg, "M_HV_EmissiveCyan", "projection_ring"))
+    objs.append(ring_lathe(0.452, 0.468, 0.893, 0.903, seg, "M_HV_EmissiveCyan", "skirt_band"))
+    objs.append(hv.cylinder(0.45, PLATE_Z - 0.001, PLATE_Z + 0.005, seg, "M_HV_EmissiveCyan", "Z", (0, 0, 0), "light_engine"))
+    if g:
+        objs.append(ring_lathe(0.296, 0.302, 1.018, 1.026, seg, "M_HV_InstrumentGray", "plinth_trim"))
+    hulls = []
+    if ctx.lod == 0:
+        hulls = [hv.hull_from_points(hv.hull_cyl(1.02, STAGE_Z - 0.002, 0.45, "Z", (0, 0, 0), 24), "c_base_low"),
+                 hv.hull_from_points(hv.hull_cyl(0.90, 0.45, COLLAR_Z, "Z", (0, 0, 0), 24), "c_base_high")]
+    return objs, hulls
+
+
+def sphere_profile(n):
+    z0 = COLLAR_Z
+    t0 = math.asin((z0 - SPH_C) / SPH_R)
+    pts = [(z0, 0.0)]
+    for i in range(n + 1):
+        t = t0 + (math.pi / 2 - t0) * i / n
+        pts.append((SPH_C + SPH_R * math.sin(t), SPH_R * math.cos(t)))
+    return pts
+
+
+def build_sphere(ctx: hv.Ctx):
+    sph = hv.lathe(sphere_profile((40, 20, 10)[ctx.lod]), ctx.seg(96, 24), "M_HV_ChamberGlass", "Z", (0, 0, 0), "sphere")
+    hulls = []
+    if ctx.lod == 0:
+        coarse = hv.lathe(sphere_profile(6), 16, None, "Z", (0, 0, 0), "coarse")
+        hulls = [hv.hull_of([coarse], "c_sphere")]
+        hv.remove(coarse)
+    return [sph], hulls
+
+
 SPEC = hv.AssetSpec(
     asset_id="HV_ENV_002",
     asset_name="Central Holographic Chamber",
     category="chamber",
     description="3 m circular presentation platform with toe recess, cyan inlay ring and riser light, ceramic calibration "
                 "disc, three tapered blade pylons carrying an overhead halo ring (light bands, six decorative "
-                "visualisation nodes) and a separate closed transparent visualisation volume.",
+                "visualisation nodes), a separate closed transparent visualisation volume, and a glass presentation "
+                "sphere (r = 1.0 m) on a dark projection base with cyan light rings.",
     parts=[
         hv.Part(name="SM_HV_Chamber_Platform_01", build=build_platform,
                 ue_path="/Game/Environments/ResearchLaboratory/Chamber/SM_HV_Chamber_Platform_01",
@@ -180,6 +228,15 @@ SPEC = hv.AssetSpec(
                 ue_path="/Game/Environments/ResearchLaboratory/Chamber/SM_HV_Chamber_VisVolume_01",
                 pivot_note="Floor centre (shared). Closed solid for a translucent / volumetric UE material.",
                 tri_budget=8000),
+        hv.Part(name="SM_HV_Chamber_ProjectionBase_01", build=build_projection_base,
+                ue_path="/Game/Environments/ResearchLaboratory/Chamber/SM_HV_Chamber_ProjectionBase_01",
+                pivot_note="Floor centre (shared). Sits on the stage (z = 0.25 m); collar top at z = 0.69 m.",
+                sockets=[("SphereCenter", (0.0, 0.0, SPH_C))],
+                tri_budget=20000),
+        hv.Part(name="SM_HV_Chamber_Sphere_01", build=build_sphere,
+                ue_path="/Game/Environments/ResearchLaboratory/Chamber/SM_HV_Chamber_Sphere_01",
+                pivot_note="Floor centre (shared). Closed glass shell, centre z = 1.50 m, r = 1.0 m, base disc at the collar.",
+                tri_budget=12000),
     ],
     expected_dims={"x": (2.99, 3.01), "y": (2.99, 3.01), "z": (2.74, 2.80)},
     pivot_checks=[
@@ -192,8 +249,11 @@ SPEC = hv.AssetSpec(
     optical_notes={
         "visualisation_volume": f"Cylinder r = {VOL_R} m from z = {VOL_Z0} to {VOL_ZC} m with an elliptical dome to "
                                 f"{VOL_ZT} m; volume centre socket at (0, 0, 1.30) m.",
-        "scientific_note": "The chamber is a presentation space for simulated results. The halo nodes are decorative "
-                           "visualisation fixtures; no physical holographic projection is implied.",
+        "presentation_sphere": f"Glass sphere r = {SPH_R} m centred at z = {SPH_C} m, cut at the collar (z = {COLLAR_Z} m); "
+                               "it encloses the 1.28 x 1.40 m chamber display and its depth slices.",
+        "scientific_note": "The chamber is a presentation space for simulated results. The halo nodes, projection ring, "
+                           "light engine and glass sphere are decorative; no physical holographic projection or display "
+                           "device is implied.",
     },
     simplifications=["Platform and pylons are one mesh; the ring is separate so it can rotate in cinematic mode.",
                      "Calibration rings are decorative (0.2 / 0.4 / 0.6 m radii) and not tied to solver units."],

@@ -67,3 +67,9 @@ The desktop shell and all in-world lab panels are Slate widgets written in C++ (
 
 ## ADR-014 Procedural laboratory
 The laboratory level is assembled at runtime from a data description (zones, stations, mesh asset paths) by `HoloLaboratory`, with engine basic shapes as placeholders when an imported mesh is missing. The map asset is a minimal shell. This keeps layout changes in reviewable source/data and lets the same description drive tests (zone/station counts, navigation reachability).
+
+## ADR-015 Laboratory art direction from the master concept board
+Status: accepted 2026-12-01 (owner chose "restyle the lab").
+Context: the complete package edition adds an AI-generated concept board, a mood reference whose technical labels are not requirements (DATA_ERRATA, "Complete edition"). The laboratory looked overexposed and white next to it.
+Decision: deep navy wall composite (`#1D2836`), cool blue-white diffusers, cool and violet point lights at 30 % of their former output, a light blue height fog beyond 5 m, and a fixed exposure of +0.5 EV100 (`lab_layout.json` `atmosphere`). The fixed exposure keeps the unlit station screens readable; the dimmer room light sets the mood. The central chamber gains the existing halo ring, a new projection base with cyan rings and light engine, and a 1 m glass presentation sphere (HV_ENV_002) that encloses the chamber display. The display's depth slices are centred on the sphere. The glass master has an optional Fresnel rim (RimOpacity, RimGlow). The chamber caption uses the engine's unlit text material.
+Consequences: every new piece is decorative and labelled as such; data, solvers and the scientific/cinematic separation are unchanged. Not adopted from the board: hardware, display specifications, AI or multi-user features, Lumen or Nanite.

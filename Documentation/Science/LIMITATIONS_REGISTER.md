@@ -31,6 +31,7 @@ Implements SCIENCE/LIMITATIONS_AND_ASSUMPTIONS.md. The same information is shown
 - Cinematic view (glow, pulsing beams, chamber depth slices) is illustrative and never changes data; it is disabled by low effects / reduced motion.
 - A user-imported 3D model (Inspector → Custom 3D model) is a visual only. Solvers keep the component's catalogue model (thin lens, aperture, sensor plane …), so the geometry of an imported model never enters a calculation. This is stated in the Inspector and in the attach message.
 - Narration audio is optional and user-supplied; the captions are the reference content.
+- Laboratory screens are 3D surfaces seen through the camera's fixed exposure and filmic tone mapping, so their colours are approximate (for example the dark end of viridis can look more magenta). Use the desktop view or exported images for exact colour-map values.
 
 ## Numerical environment
 - Science code runs in double precision with `/fp:precise` in every build configuration (ADR-011).

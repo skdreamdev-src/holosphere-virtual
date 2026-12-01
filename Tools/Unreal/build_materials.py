@@ -3,7 +3,8 @@
   UnrealEditor-Cmd.exe HoloSphereVirtual.uproject -ExecutePythonScript="Tools/Unreal/build_materials.py" -nullrhi -unattended
 
 * /Game/Materials/M_HV_Master_Opaque   BaseColor, Metallic, Roughness, EmissiveColor x EmissiveStrength
-* /Game/Materials/M_HV_Master_Glass    translucent: the same parameters + Opacity
+* /Game/Materials/M_HV_Master_Glass    translucent: the same parameters + Opacity, plus an optional Fresnel rim
+                                       (RimOpacity, RimGlow; 0 by default) and per-pixel surface lighting
 * /Game/Materials/MI_HV_<Name>         one instance per Blender material (values parsed from Tools/Blender/hv_lib.py
                                        PALETTE, the single source of truth)
 Mesh material slots named M_HV_<Name> are re-pointed to MI_HV_<Name>; the per-mesh duplicate materials created by
@@ -18,7 +19,9 @@ import unreal
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 REPORT = {"materials": [], "slots_assigned": 0, "duplicates_deleted": 0, "errors": []}
-GLASS = {"M_HV_CoatedGlass": 0.18, "M_HV_SplitterCoating": 0.45, "M_HV_HoloVolume": 0.08}
+GLASS = {"M_HV_CoatedGlass": 0.18, "M_HV_SplitterCoating": 0.45, "M_HV_HoloVolume": 0.08, "M_HV_ChamberGlass": 0.04}
+# Fresnel rim for glass that must read as a shape while staying clear in the middle: (RimOpacity, RimGlow, rim colour)
+RIM = {"M_HV_ChamberGlass": (0.22, 0.5, "#7FD8F0")}
 mel = unreal.MaterialEditingLibrary
 tools = unreal.AssetToolsHelpers.get_asset_tools()
 
@@ -52,6 +55,10 @@ def master(name, translucent):
     if translucent:
         m.set_editor_property("blend_mode", unreal.BlendMode.BLEND_TRANSLUCENT)
         m.set_editor_property("two_sided", True)
+        try:  # specular highlights on glass ("Surface ForwardShading")
+            m.set_editor_property("translucency_lighting_mode", unreal.TranslucencyLightingMode.TLM_SURFACE_PER_PIXEL_LIGHTING)
+        except Exception as e:  # noqa: BLE001 - optional quality setting
+            REPORT["errors"].append("translucency lighting mode not set: %s" % e)
     def vec(param, x, y, default):
         e = mel.create_material_expression(m, unreal.MaterialExpressionVectorParameter, x, y)
         e.set_editor_property("parameter_name", param)
@@ -70,10 +77,28 @@ def master(name, translucent):
     strength = scalar("EmissiveStrength", -800, 400, 0.0)
     mul = mel.create_material_expression(m, unreal.MaterialExpressionMultiply, -500, 300)
     mel.connect_material_expressions(emissive, "", mul, "A")
-    mel.connect_material_expressions(strength, "", mul, "B")
-    mel.connect_material_property(mul, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
     if translucent:
-        mel.connect_material_property(scalar("Opacity", -600, 550, 0.2), "", unreal.MaterialProperty.MP_OPACITY)
+        # Emissive = EmissiveColor * (EmissiveStrength + Fresnel * RimGlow); Opacity = Opacity + Fresnel * RimOpacity
+        fres = mel.create_material_expression(m, unreal.MaterialExpressionFresnel, -1100, 600)
+        fres.set_editor_property("exponent", 3.0)
+        fres.set_editor_property("base_reflect_fraction", 0.0)
+        glow = mel.create_material_expression(m, unreal.MaterialExpressionMultiply, -800, 520)
+        mel.connect_material_expressions(fres, "", glow, "A")
+        mel.connect_material_expressions(scalar("RimGlow", -1100, 520, 0.0), "", glow, "B")
+        s_add = mel.create_material_expression(m, unreal.MaterialExpressionAdd, -650, 420)
+        mel.connect_material_expressions(strength, "", s_add, "A")
+        mel.connect_material_expressions(glow, "", s_add, "B")
+        mel.connect_material_expressions(s_add, "", mul, "B")
+        rim = mel.create_material_expression(m, unreal.MaterialExpressionMultiply, -800, 700)
+        mel.connect_material_expressions(fres, "", rim, "A")
+        mel.connect_material_expressions(scalar("RimOpacity", -1100, 760, 0.0), "", rim, "B")
+        o_add = mel.create_material_expression(m, unreal.MaterialExpressionAdd, -500, 650)
+        mel.connect_material_expressions(scalar("Opacity", -800, 600, 0.2), "", o_add, "A")
+        mel.connect_material_expressions(rim, "", o_add, "B")
+        mel.connect_material_property(o_add, "", unreal.MaterialProperty.MP_OPACITY)
+    else:
+        mel.connect_material_expressions(strength, "", mul, "B")
+    mel.connect_material_property(mul, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
     mel.recompile_material(m)
     unreal.EditorAssetLibrary.save_loaded_asset(m)
     return m
@@ -96,6 +121,13 @@ def instance(name, parent, values):
         mel.set_material_instance_scalar_parameter_value(mi, "EmissiveStrength", float(values.get("strength", 1.0)))
     if name in GLASS:
         mel.set_material_instance_scalar_parameter_value(mi, "Opacity", GLASS[name])
+    if name in RIM:
+        rim_opacity, rim_glow, rim_color = RIM[name]
+        mel.set_material_instance_scalar_parameter_value(mi, "RimOpacity", rim_opacity)
+        mel.set_material_instance_scalar_parameter_value(mi, "RimGlow", rim_glow)
+        if "emission" not in values:
+            cr, cg, cb = srgb_to_linear(rim_color)
+            mel.set_material_instance_vector_parameter_value(mi, "EmissiveColor", unreal.LinearColor(cr, cg, cb, 1.0))
     unreal.EditorAssetLibrary.save_loaded_asset(mi)
     REPORT["materials"].append({"name": mi_name, "parent": parent.get_name()})
     return mi

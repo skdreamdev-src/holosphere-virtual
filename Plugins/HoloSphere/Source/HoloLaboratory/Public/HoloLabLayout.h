@@ -35,7 +35,18 @@ struct HOLOLABORATORY_API FHoloLabLayout
 	FVector RailOffset = FVector(55, 0, 0);
 	FVector ChamberLocation = FVector::ZeroVector;
 	FString ChamberMesh;
+	/** Further chamber meshes sharing the platform pivot (halo ring, projection base, glass sphere). */
+	TArray<FString> ChamberExtraMeshes;
 	float ChamberDisplayHeight = 150.0f;
+	/** Exponential height fog (atmosphere); 0 density disables it. */
+	float FogDensity = 0.0f;
+	float FogHeightFalloff = 0.2f;
+	float FogStartCm = 0.0f;
+	float FogMaxOpacity = 1.0f;
+	FLinearColor FogColor = FLinearColor(0.02f, 0.05f, 0.1f);
+	/** Auto-exposure range (EV100). Station screens are unlit, so the range fixes their brightness; room lighting sets the mood. */
+	float ExposureMinEv = -1.0f;
+	float ExposureMaxEv = 1.5f;
 	FString WorkstationMesh;
 	TArray<FStation> Stations;
 	TArray<FLight> Lights;

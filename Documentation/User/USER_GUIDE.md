@@ -56,7 +56,7 @@ Enter a sweep parameter such as `sensor.intensity/position_x_m` or `Slit/width_m
 | H | help |
 | F2 or Tab | back to the desktop |
 
-Stations: arrival, optical bench (your layout at true scale), central chamber (latest reconstruction; cinematic slices are illustrative), wave-optics station, CGH studio, analysis, archive and presentation theatre.
+Stations: arrival, optical bench (your layout at true scale), central chamber (latest reconstruction inside a decorative glass sphere; cinematic slices are illustrative), wave-optics station, CGH studio, analysis, archive and presentation theatre.
 
 **Narration for the guided demonstration (optional).** The demonstration has 8 steps and always shows captions. HOLOSPHERE VIRTUAL ships no recorded voice. To add one, put your own recordings in `Documents/HOLOSPHERE VIRTUAL/Narration` as `tour_step_1.wav` … `tour_step_8.wav` (16-bit PCM, mono or stereo, 8–192 kHz, at most 50 MB each). Each step plays its file on the voice volume, lowers the music, and waits until the recording ends (up to two minutes). Steps without a file just show their caption. A file that cannot be played is reported in the log. You are responsible for the rights to any recording you add. The caption texts are listed in `Documentation/User/NARRATION_SCRIPT.md`.
 

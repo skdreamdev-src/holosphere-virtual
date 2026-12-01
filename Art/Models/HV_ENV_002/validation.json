@@ -1,6 +1,6 @@
 {
   "asset_id": "HV_ENV_002",
-  "generated_utc": "2026-12-01T10:23:41Z",
+  "generated_utc": "2026-12-01T13:36:46Z",
   "passed": true,
   "blender_version": "5.3.0",
   "library_version": "1.0.0",
@@ -37,12 +37,18 @@
         "SM_HV_Chamber_Platform_01": 0,
         "SM_HV_Chamber_Ring_01": 0,
         "SM_HV_Chamber_VisVolume_01": 0,
+        "SM_HV_Chamber_ProjectionBase_01": 0,
+        "SM_HV_Chamber_Sphere_01": 0,
         "SM_HV_Chamber_Platform_01_LOD1": 0,
         "SM_HV_Chamber_Ring_01_LOD1": 0,
         "SM_HV_Chamber_VisVolume_01_LOD1": 0,
+        "SM_HV_Chamber_ProjectionBase_01_LOD1": 0,
+        "SM_HV_Chamber_Sphere_01_LOD1": 0,
         "SM_HV_Chamber_Platform_01_LOD2": 0,
         "SM_HV_Chamber_Ring_01_LOD2": 0,
         "SM_HV_Chamber_VisVolume_01_LOD2": 0,
+        "SM_HV_Chamber_ProjectionBase_01_LOD2": 0,
+        "SM_HV_Chamber_Sphere_01_LOD2": 0,
         "UCX_SM_HV_Chamber_Platform_01_00": 0,
         "UCX_SM_HV_Chamber_Platform_01_01": 0,
         "UCX_SM_HV_Chamber_Platform_01_02": 0,
@@ -60,7 +66,10 @@
         "UCX_SM_HV_Chamber_Ring_01_09": 0,
         "UCX_SM_HV_Chamber_Ring_01_10": 0,
         "UCX_SM_HV_Chamber_Ring_01_11": 0,
-        "UCX_SM_HV_Chamber_VisVolume_01_00": 0
+        "UCX_SM_HV_Chamber_VisVolume_01_00": 0,
+        "UCX_SM_HV_Chamber_ProjectionBase_01_00": 0,
+        "UCX_SM_HV_Chamber_ProjectionBase_01_01": 0,
+        "UCX_SM_HV_Chamber_Sphere_01_00": 0
       }
     },
     {
@@ -106,6 +115,18 @@
           "LOD1": 672,
           "LOD2": 192,
           "budget_LOD0": 8000
+        },
+        "SM_HV_Chamber_ProjectionBase_01": {
+          "LOD0": 7168,
+          "LOD1": 3584,
+          "LOD2": 1536,
+          "budget_LOD0": 20000
+        },
+        "SM_HV_Chamber_Sphere_01": {
+          "LOD0": 7680,
+          "LOD1": 1920,
+          "LOD2": 480,
+          "budget_LOD0": 12000
         }
       }
     },
@@ -262,6 +283,26 @@
           "inside_render_bounds": [
             true
           ]
+        },
+        "SM_HV_Chamber_ProjectionBase_01": {
+          "count": 2,
+          "convex": [
+            true,
+            true
+          ],
+          "inside_render_bounds": [
+            true,
+            true
+          ]
+        },
+        "SM_HV_Chamber_Sphere_01": {
+          "count": 1,
+          "convex": [
+            true
+          ],
+          "inside_render_bounds": [
+            true
+          ]
         }
       }
     },
@@ -272,19 +313,19 @@
       "details": {
         "front": {
           "file": "Art/Models/HV_ENV_002/previews/HV_ENV_002_front.png",
-          "seconds": 9.8
+          "seconds": 19.2
         },
         "side": {
           "file": "Art/Models/HV_ENV_002/previews/HV_ENV_002_side.png",
-          "seconds": 8.5
+          "seconds": 15.2
         },
         "top": {
           "file": "Art/Models/HV_ENV_002/previews/HV_ENV_002_top.png",
-          "seconds": 12.6
+          "seconds": 23.4
         },
         "three_quarter": {
           "file": "Art/Models/HV_ENV_002/previews/HV_ENV_002_three_quarter.png",
-          "seconds": 8.6
+          "seconds": 11.8
         },
         "sheet": {
           "file": "Art/Models/HV_ENV_002/previews/HV_ENV_002_sheet.png"
@@ -346,6 +387,27 @@
         },
         "Art/Models/HV_ENV_002/SM_HV_Chamber_VisVolume_01_LOD2.fbx": {
           "SM_HV_Chamber_VisVolume_01_LOD2": 0.0002
+        },
+        "Art/Models/HV_ENV_002/SM_HV_Chamber_ProjectionBase_01.fbx": {
+          "SM_HV_Chamber_ProjectionBase_01": 0.0001,
+          "UCX_SM_HV_Chamber_ProjectionBase_01_00": 0.0001,
+          "UCX_SM_HV_Chamber_ProjectionBase_01_01": 0.0001
+        },
+        "Art/Models/HV_ENV_002/SM_HV_Chamber_ProjectionBase_01_LOD1.fbx": {
+          "SM_HV_Chamber_ProjectionBase_01_LOD1": 0.0001
+        },
+        "Art/Models/HV_ENV_002/SM_HV_Chamber_ProjectionBase_01_LOD2.fbx": {
+          "SM_HV_Chamber_ProjectionBase_01_LOD2": 0.0001
+        },
+        "Art/Models/HV_ENV_002/SM_HV_Chamber_Sphere_01.fbx": {
+          "SM_HV_Chamber_Sphere_01": 0.0001,
+          "UCX_SM_HV_Chamber_Sphere_01_00": 0.0002
+        },
+        "Art/Models/HV_ENV_002/SM_HV_Chamber_Sphere_01_LOD1.fbx": {
+          "SM_HV_Chamber_Sphere_01_LOD1": 0.0002
+        },
+        "Art/Models/HV_ENV_002/SM_HV_Chamber_Sphere_01_LOD2.fbx": {
+          "SM_HV_Chamber_Sphere_01_LOD2": 0.0002
         },
         "Art/Models/HV_ENV_002/HV_ENV_002.glb": 0.0
       }
@@ -432,6 +494,48 @@
         "M_HV_HoloVolume"
       ]
     },
+    "SM_HV_Chamber_ProjectionBase_01": {
+      "triangles": 7168,
+      "vertices": 3588,
+      "faces": 3840,
+      "islands": 5,
+      "closed_islands": 5,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.973433459,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_EmissiveCyan",
+        "M_HV_InstrumentGray"
+      ]
+    },
+    "SM_HV_Chamber_Sphere_01": {
+      "triangles": 7680,
+      "vertices": 3842,
+      "faces": 3936,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 4.075904821,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_ChamberGlass"
+      ]
+    },
     "SM_HV_Chamber_Platform_01_LOD1": {
       "triangles": 7420,
       "vertices": 3732,
@@ -499,6 +603,48 @@
         "M_HV_HoloVolume"
       ]
     },
+    "SM_HV_Chamber_ProjectionBase_01_LOD1": {
+      "triangles": 3584,
+      "vertices": 1796,
+      "faces": 1920,
+      "islands": 5,
+      "closed_islands": 5,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.972260996,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_EmissiveCyan",
+        "M_HV_InstrumentGray"
+      ]
+    },
+    "SM_HV_Chamber_Sphere_01_LOD1": {
+      "triangles": 1920,
+      "vertices": 962,
+      "faces": 1008,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 4.055989657,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_ChamberGlass"
+      ]
+    },
     "SM_HV_Chamber_Platform_01_LOD2": {
       "triangles": 1196,
       "vertices": 620,
@@ -562,6 +708,47 @@
       "uv_zero_area_faces": 0,
       "materials": [
         "M_HV_HoloVolume"
+      ]
+    },
+    "SM_HV_Chamber_ProjectionBase_01_LOD2": {
+      "triangles": 1536,
+      "vertices": 772,
+      "faces": 832,
+      "islands": 4,
+      "closed_islands": 4,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.967272803,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_GraphiteAnodized",
+        "M_HV_EmissiveCyan"
+      ]
+    },
+    "SM_HV_Chamber_Sphere_01_LOD2": {
+      "triangles": 480,
+      "vertices": 242,
+      "faces": 264,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 3.977136776,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_ChamberGlass"
       ]
     },
     "UCX_SM_HV_Chamber_Platform_01_00": {
@@ -887,6 +1074,60 @@
       "uv_layer": false,
       "uv_zero_area_faces": 0,
       "materials": []
+    },
+    "UCX_SM_HV_Chamber_ProjectionBase_01_00": {
+      "triangles": 92,
+      "vertices": 48,
+      "faces": 92,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.65272335,
+      "uv_layer": false,
+      "uv_zero_area_faces": 0,
+      "materials": []
+    },
+    "UCX_SM_HV_Chamber_ProjectionBase_01_01": {
+      "triangles": 92,
+      "vertices": 48,
+      "faces": 92,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.603773086,
+      "uv_layer": false,
+      "uv_zero_area_faces": 0,
+      "materials": []
+    },
+    "UCX_SM_HV_Chamber_Sphere_01_00": {
+      "triangles": 190,
+      "vertices": 97,
+      "faces": 190,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 3.818538492,
+      "uv_layer": false,
+      "uv_zero_area_faces": 0,
+      "materials": []
     }
   },
   "reimport": [
@@ -1026,18 +1267,90 @@
       "passed": true
     },
     {
+      "file": "Art/Models/HV_ENV_002/SM_HV_Chamber_ProjectionBase_01.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Chamber_ProjectionBase_01": 0.0001,
+        "UCX_SM_HV_Chamber_ProjectionBase_01_00": 0.0001,
+        "UCX_SM_HV_Chamber_ProjectionBase_01_01": 0.0001
+      },
+      "object_scale": {
+        "SM_HV_Chamber_ProjectionBase_01": 0.01,
+        "UCX_SM_HV_Chamber_ProjectionBase_01_00": 0.01,
+        "UCX_SM_HV_Chamber_ProjectionBase_01_01": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_ENV_002/SM_HV_Chamber_ProjectionBase_01_LOD1.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Chamber_ProjectionBase_01_LOD1": 0.0001
+      },
+      "object_scale": {
+        "SM_HV_Chamber_ProjectionBase_01_LOD1": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_ENV_002/SM_HV_Chamber_ProjectionBase_01_LOD2.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Chamber_ProjectionBase_01_LOD2": 0.0001
+      },
+      "object_scale": {
+        "SM_HV_Chamber_ProjectionBase_01_LOD2": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_ENV_002/SM_HV_Chamber_Sphere_01.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Chamber_Sphere_01": 0.0001,
+        "UCX_SM_HV_Chamber_Sphere_01_00": 0.0002
+      },
+      "object_scale": {
+        "SM_HV_Chamber_Sphere_01": 0.01,
+        "UCX_SM_HV_Chamber_Sphere_01_00": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_ENV_002/SM_HV_Chamber_Sphere_01_LOD1.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Chamber_Sphere_01_LOD1": 0.0002
+      },
+      "object_scale": {
+        "SM_HV_Chamber_Sphere_01_LOD1": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_ENV_002/SM_HV_Chamber_Sphere_01_LOD2.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Chamber_Sphere_01_LOD2": 0.0002
+      },
+      "object_scale": {
+        "SM_HV_Chamber_Sphere_01_LOD2": 0.01
+      },
+      "passed": true
+    },
+    {
       "file": "Art/Models/HV_ENV_002/HV_ENV_002.glb",
       "problems": [],
       "bbox_delta_mm": 0.0,
-      "triangles": 27164,
+      "triangles": 42012,
       "passed": true
     }
   ],
   "timings_s": {
-    "build_s": 0.4,
-    "export_s": 1.2,
-    "previews_s": 39.8,
-    "reimport_s": 1.1,
-    "total_s": 43.2
+    "build_s": 0.9,
+    "export_s": 2.3,
+    "previews_s": 70.2,
+    "reimport_s": 4.3,
+    "total_s": 79.5
   }
 }

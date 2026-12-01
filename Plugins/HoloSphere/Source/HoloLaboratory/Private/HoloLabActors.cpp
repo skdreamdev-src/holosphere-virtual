@@ -10,6 +10,7 @@
 #include "HoloUIStyle.h"
 #include "HoloWidgets.h"
 #include "Materials/MaterialInstanceDynamic.h"
+#include "UObject/ConstructorHelpers.h"
 #include "Widgets/Layout/SBorder.h"
 #include "Widgets/SBoxPanel.h"
 
@@ -198,6 +199,9 @@ AHoloChamberDisplayActor::AHoloChamberDisplayActor()
 	Caption->SetHorizontalAlignment(EHTA_Center);
 	Caption->SetWorldSize(6.0f);
 	Caption->SetTextRenderColor(FColor(0xFF, 0xB4, 0x54));
+	// Unlit, so the disclaimer stays readable in the dimmed laboratory (a constructor reference also cooks it).
+	static ConstructorHelpers::FObjectFinder<UMaterialInterface> UnlitText(TEXT("/Engine/EngineMaterials/UnlitText.UnlitText"));
+	if (UnlitText.Succeeded()) { Caption->SetTextMaterial(UnlitText.Object); }
 	// Slices are default subobjects (runtime-created widget components did not render their Slate content).
 	for (int32 I = 0; I < 6; ++I)
 	{
@@ -222,13 +226,14 @@ void AHoloChamberDisplayActor::Configure(FHoloUIContextRef Context, float Displa
 	{
 		UWidgetComponent* W = Slices[I];
 		// Slices are stacked in depth (towards the viewer along local +X), not vertically.
-		W->SetRelativeLocation(FVector(I * 9.0f, 0, DisplayHeightCm));
+		// Centred on the pivot so the stack (and its cinematic rotation) stays inside the 1 m glass sphere.
+		W->SetRelativeLocation(FVector((I - 2.5f) * 9.0f, 0, DisplayHeightCm));
 		W->SetRedrawTime(0.5f);
 		TSharedPtr<SHoloImageView> View;
 		W->SetSlateWidget(SNew(SBorder).BorderImage(FHoloUIStyle::White()).BorderBackgroundColor(FLinearColor(0.02f, 0.05f, 0.08f, I == 0 ? 1.0f : 0.0f)).ColorAndOpacity(FLinearColor(1, 1, 1, I == 0 ? 1.0f : 0.35f))[SAssignNew(View, SHoloImageView).ImageSize(440.0f).MaxDisplaySize(256)]);
 		Views.Add(View);
 	}
-	Caption->SetRelativeLocation(FVector(0, 0, DisplayHeightCm + 100.0f));
+	Caption->SetRelativeLocation(FVector(0, 0, DisplayHeightCm + 135.0f)); // above the sphere and halo ring
 	Ctx->Experiments->OnActiveResultChanged.AddUObject(this, &AHoloChamberDisplayActor::Refresh);
 	Ctx->Presentation->OnChanged.AddUObject(this, &AHoloChamberDisplayActor::Refresh);
 	Refresh();

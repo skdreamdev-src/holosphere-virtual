@@ -12,8 +12,8 @@
   "attribution_text": "",
   "commercial_use_allowed": true,
   "modifications": "None. Generated entirely by the generator script below; no external geometry, textures or fonts.",
-  "date_verified_utc": "2026-12-01T10:24:22Z",
-  "date_acquired_utc": "2026-12-01T10:23:43Z",
+  "date_verified_utc": "2026-12-01T13:37:46Z",
+  "date_acquired_utc": "2026-12-01T13:36:51Z",
   "local_source_file": "Art/Models/HV_ENV_001/HV_ENV_001.blend",
   "ue_asset_path": "/Game/Environments/ResearchLaboratory/Modular/SM_HV_Env_FloorTile4x4_01",
   "verification_notes": "Validation PASSED (30/30 gates; see validation.json). Original HOLOSPHERE design; no brand marks or text logos; markings are procedural geometry. UE import test pending (Blender re-import verified).",
@@ -399,8 +399,8 @@
     },
     "M_HV_EmissiveWhite": {
       "color": "#EAF2F5",
-      "emission": "#EAF2F5",
-      "strength": 4.0,
+      "emission": "#D6E9FF",
+      "strength": 2.0,
       "roughness": 0.5,
       "note": "Architectural light diffuser."
     },
@@ -417,10 +417,10 @@
       "note": "Dark anodised aluminium. Palette token graphite #111820; PBR base lifted to #1E262F so specular reflectance (~2%) stays plausible for anodised metal."
     },
     "M_HV_WallComposite": {
-      "color": "#C9D3D9",
+      "color": "#1D2836",
       "metallic": 0.0,
-      "roughness": 0.65,
-      "note": "Matte architectural composite."
+      "roughness": 0.55,
+      "note": "Matte architectural composite, deep navy (art direction from the master concept board, 2026-12-01; was cool grey #C9D3D9)."
     }
   },
   "collision_hull_count": 9,
@@ -441,146 +441,146 @@
   "files": [
     {
       "path": "Art/Models/HV_ENV_001/HV_ENV_001.blend",
-      "bytes": 215079,
-      "sha256": "0514ee4e89f7ed0eebfa4038395e54c359b24d06f042e0a02179d9c9c24dfa84"
+      "bytes": 215108,
+      "sha256": "b3dabad1dc786ed0df7a11cdd25e1d90be0652e64b13248b13886b82f8838b4d"
     },
     {
       "path": "Art/Models/HV_ENV_001/HV_ENV_001.glb",
-      "bytes": 189268,
-      "sha256": "f20e836a754c924d461ee502326ceb0b14bc9adea401ef410b09918411f26f07"
+      "bytes": 189252,
+      "sha256": "074f5c280625193a13e1df6e71a13c829bfe71505e7355468e3ebb976d66d158"
     },
     {
       "path": "Art/Models/HV_ENV_001/previews/HV_ENV_001_front.png",
-      "bytes": 273265,
-      "sha256": "0748d6bd4e643caf0ef1a417f7edaba5e1baa89f7adf0a70681dbe92964fe31b"
+      "bytes": 271654,
+      "sha256": "45e2ac51f740271ab612a82fc2f2ecab0e9bef8f04400cfc02751027a9572692"
     },
     {
       "path": "Art/Models/HV_ENV_001/previews/HV_ENV_001_sheet.png",
-      "bytes": 292115,
-      "sha256": "7497f03d12bb6070dc06230cebef9bd9c9e1a45750ae75a68dd6cc9ff0a19012"
+      "bytes": 292149,
+      "sha256": "7f2f05d8cc34aab5b804eb8b0111b0b5494d51d4c2389f1faf3786446672dd50"
     },
     {
       "path": "Art/Models/HV_ENV_001/previews/HV_ENV_001_side.png",
-      "bytes": 292781,
-      "sha256": "5c17afccb7dedf7bc80ddb685da2487980c0c0abf78231f31d493ca85518aa54"
+      "bytes": 289293,
+      "sha256": "a6c12dcbdc0765a5b6af01f9d26330f5bd56629910b1abcacd057da87225c3c9"
     },
     {
       "path": "Art/Models/HV_ENV_001/previews/HV_ENV_001_three_quarter.png",
-      "bytes": 305764,
-      "sha256": "f078a9aff2b65287913c75aeb10879841aa7537c4eebb60626d15a95fe7b1175"
+      "bytes": 302693,
+      "sha256": "5d238f9212347be11ef9cc5751fd0fa5e9f37648af63d742818e366bfa9055b4"
     },
     {
       "path": "Art/Models/HV_ENV_001/previews/HV_ENV_001_top.png",
-      "bytes": 294913,
-      "sha256": "3a52d651311ed408a7a4859a0a79a1c955b64b1382e7cc8675a6b825c2517a98"
+      "bytes": 291837,
+      "sha256": "baea547af9ccb84a1aa4ec7d629d143bc9c6c3af71b624c5b2924230ada77398"
     },
     {
       "path": "Art/Models/HV_ENV_001/SM_HV_Env_CeilingPanel4x4_01.fbx",
       "bytes": 35788,
-      "sha256": "e6b339a0bfe9299579f2c94fc9cdf8d456fd187eaedfd847f7447aa10c3bc768"
+      "sha256": "9e905f2a82d00ab156cf0172a66642f6fa8b9f02dd9d586965cd6b7d275cb62d"
     },
     {
       "path": "Art/Models/HV_ENV_001/SM_HV_Env_CeilingPanel4x4_01_LOD1.fbx",
       "bytes": 23676,
-      "sha256": "a9621feb72a0ef8ec3979b352992dffeeca1c418b64cf7ec9ea037951e88084b"
+      "sha256": "6e5776d1564be668b7fc5048d9d450cc7eaa49e87aec616a60c6cd58bb9cb5fe"
     },
     {
       "path": "Art/Models/HV_ENV_001/SM_HV_Env_CeilingPanel4x4_01_LOD2.fbx",
       "bytes": 19068,
-      "sha256": "ce039d8962fb233ba74596b073c12742c4365896145eba7ee55b51cf8ced481e"
+      "sha256": "b71563e1bcce90b1274591a14faffeec294d649f11fbea438d235ea2da8ed300"
     },
     {
       "path": "Art/Models/HV_ENV_001/SM_HV_Env_DoorFrame_01.fbx",
       "bytes": 38924,
-      "sha256": "39f55f7b7b5dbd66307f7a28ee8dcfdd6a4069f60f08c27928aeb6fabcb11d31"
+      "sha256": "41f31489e7cea18e811d6ccd3c4b93606e83314ef2f2c8533de0bf4ac4e9db18"
     },
     {
       "path": "Art/Models/HV_ENV_001/SM_HV_Env_DoorFrame_01_LOD1.fbx",
       "bytes": 27580,
-      "sha256": "4eeda29c3a3e12d17a92f072be7f2ac824c2a18681b2d694768492241fd9820c"
+      "sha256": "642dd066ce7678ead7228660a6a3ae9601430165d1b5783cb65fd5d09c87537d"
     },
     {
       "path": "Art/Models/HV_ENV_001/SM_HV_Env_DoorFrame_01_LOD2.fbx",
       "bytes": 18700,
-      "sha256": "f8e823c0686dea05e7aec398a7c9756011a0006c0a928c463e153ef20c7c2fe5"
+      "sha256": "ec9f3d3ac94de2ec1f81aa72ff20a03930de4acb1cf98790bc3cef95f307b7df"
     },
     {
       "path": "Art/Models/HV_ENV_001/SM_HV_Env_FloorTile4x4_01.fbx",
       "bytes": 68828,
-      "sha256": "43762266510d6da18a521726fa00f27a1a9a7644bf5e53a0d6250dbb6bfe8fbd"
+      "sha256": "22e04af2c0b5a4827f6810c5dcf7b1a92c55936888f3612a0f0d3aef25e60049"
     },
     {
       "path": "Art/Models/HV_ENV_001/SM_HV_Env_FloorTile4x4_01_LOD1.fbx",
       "bytes": 33356,
-      "sha256": "2e457913a7eda5f862d96198dcdc0184062a01bf1e65a89c93043f615b777c33"
+      "sha256": "886f7cd1dc2bcdf79a24b204a36fbdd36f67cc7eb04c1532603f48b9e1e55dbb"
     },
     {
       "path": "Art/Models/HV_ENV_001/SM_HV_Env_FloorTile4x4_01_LOD2.fbx",
       "bytes": 15452,
-      "sha256": "057d2017cfac6fd6a19e03b80139394c05f761c6a1e4711a29aa1325acc3e809"
+      "sha256": "865bd8f4bf2b9948841d9baa6d757bba379415111b8479f56de0e207a90aed2f"
     },
     {
       "path": "Art/Models/HV_ENV_001/SM_HV_Env_Trim4m_01.fbx",
       "bytes": 24796,
-      "sha256": "fdfe35954f8cba1532ffc271962130bca9098d9ac4ab2af1b6222c37e2a5d399"
+      "sha256": "8c16d37cf8ff23c5287a1bc4ab6719b933269c1073697d805b2f3a789e04f399"
     },
     {
       "path": "Art/Models/HV_ENV_001/SM_HV_Env_Trim4m_01_LOD1.fbx",
       "bytes": 22092,
-      "sha256": "e2d8e50b48c15c28f6d83575f3d3d9bb0c12c9a9b9c1ed018fa8b3a0d8241d4c"
+      "sha256": "5c3c605ff1c6bd515fa5273782e7e98af69d562b3fbd90f514787d6ecd035b60"
     },
     {
       "path": "Art/Models/HV_ENV_001/SM_HV_Env_Trim4m_01_LOD2.fbx",
       "bytes": 17212,
-      "sha256": "6b7b741133bbf728c7833356468e3886e843ddf4f720ff340c5b84a174956a3c"
+      "sha256": "a1cde6d6c43df18ed17672fd90ddb2eb927734c6c7bf129fa241cad788f7959a"
     },
     {
       "path": "Art/Models/HV_ENV_001/SM_HV_Env_WallPanel4x4_01.fbx",
       "bytes": 47452,
-      "sha256": "116373058a1aec6e705c8bea7960e604c8e0194acafeed8cad18a9b1d0cd24f0"
+      "sha256": "fe1fbb770b4ce23dd9110fad39faa747f3d1471f6ed69110c6956f8ae1dfb29f"
     },
     {
       "path": "Art/Models/HV_ENV_001/SM_HV_Env_WallPanel4x4_01_LOD1.fbx",
       "bytes": 27996,
-      "sha256": "4a5ff81112b1a5668c43321a06c36b7a57663caa8eb2bd164925850a225dd6ce"
+      "sha256": "2eae0c51a01d2b420dda487233dffab41dae330a42116f15db48d5c0d955726f"
     },
     {
       "path": "Art/Models/HV_ENV_001/SM_HV_Env_WallPanel4x4_01_LOD2.fbx",
       "bytes": 18476,
-      "sha256": "00cbf46de66fea56fd21aeba77fb00cc9c9a467d9861375c187ae49ca7ca0101"
+      "sha256": "3c3217e67290f7cd95dd98cf7d2fa5392e272ec5a1760bdd5533061c86d4d321"
     },
     {
       "path": "Art/Models/HV_ENV_001/SM_HV_Env_WallPanelDoor4x4_01.fbx",
       "bytes": 52636,
-      "sha256": "b1423a6fb7104a5aef6ed6ce44a845244154f1bf0a2bd4f50f489b030af2a207"
+      "sha256": "956c91b5c6f7492540edf722fd91bb9751b52c452e665c0e279e4dd420a2ad84"
     },
     {
       "path": "Art/Models/HV_ENV_001/SM_HV_Env_WallPanelDoor4x4_01_LOD1.fbx",
       "bytes": 29004,
-      "sha256": "6c30926055a2c42fe9027f1e100277c0ce2046cb1fd9edefe984e9a33675d5e2"
+      "sha256": "dbb6039e7565d1c89bbdbaeea7963c6baf98b8273537ceaa7022233d6eefcc7a"
     },
     {
       "path": "Art/Models/HV_ENV_001/SM_HV_Env_WallPanelDoor4x4_01_LOD2.fbx",
       "bytes": 19356,
-      "sha256": "4e16eb668151a9f19f6a27f8fc806bea4071e482290d60da293f622593ff0743"
+      "sha256": "4b6c4ff02010e0078d30d96cdc8876779e89d9b11c8d8e700f3eb8c6caba7950"
     }
   ],
   "previews": {
     "front": {
       "file": "Art/Models/HV_ENV_001/previews/HV_ENV_001_front.png",
-      "seconds": 7.4
+      "seconds": 9.6
     },
     "side": {
       "file": "Art/Models/HV_ENV_001/previews/HV_ENV_001_side.png",
-      "seconds": 11.2
+      "seconds": 12.9
     },
     "top": {
       "file": "Art/Models/HV_ENV_001/previews/HV_ENV_001_top.png",
-      "seconds": 8.8
+      "seconds": 12.3
     },
     "three_quarter": {
       "file": "Art/Models/HV_ENV_001/previews/HV_ENV_001_three_quarter.png",
-      "seconds": 6.8
+      "seconds": 11.0
     },
     "sheet": {
       "file": "Art/Models/HV_ENV_001/previews/HV_ENV_001_sheet.png"
@@ -592,8 +592,8 @@
     "library_version": "1.0.0",
     "blender_version": "5.3.0",
     "script_sha256": "43218dc916e71a181476e15db8ae0a3de6e6fb8b474eac5d8e7d3ca6a983582c",
-    "library_sha256": "9db07a09f87f0171a6080bdcef55120ce1460e49855157c0ed13a3b6ee0b0731",
-    "build_inputs_sha256": "815f14f2a8f44f58283ff27c6c583c1b2f86e67f8268ee74c808d7504b777ee0"
+    "library_sha256": "73d2468dc412956203fb3522dab29fb5cbf05d1b3a7567292ef754e8bdcb8e79",
+    "build_inputs_sha256": "5e68d68a14a4e585b3172e617e99ee3f491e232018017b16ee60e43f927c45d6"
   },
   "export_settings": {
     "fbx": {

@@ -1,6 +1,7 @@
 #include "HoloLabDirector.h"
 
 #include "Components/BoxComponent.h"
+#include "Components/ExponentialHeightFogComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/PointLightComponent.h"
 #include "Components/PostProcessComponent.h"
@@ -120,15 +121,41 @@ void AHoloLabDirector::BuildEnvironment()
 	{
 		AddMeshComponent(HoloLab::BasicShape(TEXT("Cylinder")), FTransform(FRotator::ZeroRotator, Layout.ChamberLocation + FVector(0, 0, 10), FVector(3.0f, 3.0f, 0.2f)), HoloLab::Tint(this, FLinearColor(0.05f, 0.08f, 0.1f)));
 	}
+	// Halo ring, projection base and glass presentation sphere (decorative; shared floor-centre pivot).
+	for (const FString& Extra : Layout.ChamberExtraMeshes)
+	{
+		if (UStaticMesh* M = HoloLab::LoadMesh(Extra))
+		{
+			AddMeshComponent(M, FTransform(Layout.ChamberLocation));
+			if (UStaticMeshComponent* C = Cast<UStaticMeshComponent>(EnvironmentComponents.Last()))
+			{
+				C->SetCollisionEnabled(ECollisionEnabled::NoCollision); // the chamber station's box already blocks walking in
+				C->SetCastShadow(!Extra.Contains(TEXT("Sphere")));      // clear glass casts no shadow
+			}
+		}
+	}
+	// Atmosphere: a light blue haze for depth (art direction); starts beyond station viewing distance.
+	if (Layout.FogDensity > 0.0f)
+	{
+		UExponentialHeightFogComponent* Fog = NewObject<UExponentialHeightFogComponent>(this);
+		Fog->SetupAttachment(RootComponent);
+		Fog->SetFogDensity(Layout.FogDensity);
+		Fog->SetFogHeightFalloff(Layout.FogHeightFalloff);
+		Fog->SetStartDistance(Layout.FogStartCm);
+		Fog->SetFogMaxOpacity(Layout.FogMaxOpacity);
+		Fog->SetFogInscatteringColor(Layout.FogColor);
+		Fog->RegisterComponent();
+		EnvironmentComponents.Add(Fog);
+	}
 	// Unbound post-process: limited auto-exposure range so unlit station screens stay readable next to lit walls;
 	// no bloom in the scientific view (cinematic glow is added by the presentation layer only).
 	UPostProcessComponent* PP = NewObject<UPostProcessComponent>(this);
 	PP->SetupAttachment(RootComponent);
 	PP->bUnbound = true;
 	PP->Settings.bOverride_AutoExposureMinBrightness = true;
-	PP->Settings.AutoExposureMinBrightness = -1.0f;
+	PP->Settings.AutoExposureMinBrightness = Layout.ExposureMinEv;
 	PP->Settings.bOverride_AutoExposureMaxBrightness = true;
-	PP->Settings.AutoExposureMaxBrightness = 1.5f;
+	PP->Settings.AutoExposureMaxBrightness = Layout.ExposureMaxEv;
 	PP->Settings.bOverride_BloomIntensity = true;
 	PP->Settings.BloomIntensity = 0.15f;
 	PP->RegisterComponent();

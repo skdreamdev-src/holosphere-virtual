@@ -70,7 +70,7 @@ MATERIALS: dict[str, dict] = {
                               note="Cyan status light (ready/normal)."),
     "M_HV_EmissiveAmber": dict(color="#FFB454", emission="#FFB454", strength=6.0, roughness=0.35,
                                note="Amber status light (attention / emission active)."),
-    "M_HV_EmissiveWhite": dict(color="#EAF2F5", emission="#EAF2F5", strength=4.0, roughness=0.50,
+    "M_HV_EmissiveWhite": dict(color="#EAF2F5", emission="#D6E9FF", strength=2.0, roughness=0.50,
                                note="Architectural light diffuser."),
     "M_HV_MirrorCoating": dict(color="#E8EEF2", metallic=1.0, roughness=0.03, note="Front-surface metallic mirror coating."),
     "M_HV_OpticalBlack": dict(color="#050608", metallic=0.0, roughness=0.95, note="Light-absorbing interior finish."),
@@ -91,7 +91,11 @@ MATERIALS: dict[str, dict] = {
                             note="Visualisation volume (clear, faint cyan glow). Preview only; UE uses its own "
                                  "translucent material."),
     "M_HV_FloorResin": dict(color="#1C242C", metallic=0.0, roughness=0.45, note="Dark resin floor."),
-    "M_HV_WallComposite": dict(color="#C9D3D9", metallic=0.0, roughness=0.65, note="Matte architectural composite."),
+    "M_HV_WallComposite": dict(color="#1D2836", metallic=0.0, roughness=0.55,
+                               note="Matte architectural composite, deep navy (art direction from the master concept "
+                                    "board, 2026-12-01; was cool grey #C9D3D9)."),
+    "M_HV_ChamberGlass": dict(color="#D8F2FF", metallic=0.0, roughness=0.03, ior=1.5, transmission=1.0,
+                              note="Presentation-sphere glass (decorative). UE: translucent with a Fresnel rim."),
     "M_HV_Fabric": dict(color="#22303D", metallic=0.0, roughness=0.95, note="Seat upholstery."),
 }
 

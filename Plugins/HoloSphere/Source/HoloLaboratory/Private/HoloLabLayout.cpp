@@ -66,6 +66,31 @@ bool FHoloLabLayout::LoadFromJson(const FString& Json, holo::ValidationReport& R
 		Vec(*Chamber, TEXT("location_cm"), ChamberLocation);
 		(*Chamber)->TryGetStringField(TEXT("platform_mesh"), ChamberMesh);
 		(*Chamber)->TryGetNumberField(TEXT("display_height_cm"), ChamberDisplayHeight);
+		const TArray<TSharedPtr<FJsonValue>>* Extra = nullptr;
+		if ((*Chamber)->TryGetArrayField(TEXT("extra_meshes"), Extra))
+		{
+			ChamberExtraMeshes.Reset();
+			for (const TSharedPtr<FJsonValue>& V : *Extra) { if (V.IsValid() && !V->AsString().IsEmpty()) { ChamberExtraMeshes.Add(V->AsString()); } }
+		}
+	}
+	const TSharedPtr<FJsonObject>* Atmosphere = nullptr;
+	if (Root->TryGetObjectField(TEXT("atmosphere"), Atmosphere))
+	{
+		(*Atmosphere)->TryGetNumberField(TEXT("fog_density"), FogDensity);
+		(*Atmosphere)->TryGetNumberField(TEXT("fog_height_falloff"), FogHeightFalloff);
+		(*Atmosphere)->TryGetNumberField(TEXT("fog_start_cm"), FogStartCm);
+		(*Atmosphere)->TryGetNumberField(TEXT("fog_max_opacity"), FogMaxOpacity);
+		(*Atmosphere)->TryGetNumberField(TEXT("exposure_min_ev"), ExposureMinEv);
+		(*Atmosphere)->TryGetNumberField(TEXT("exposure_max_ev"), ExposureMaxEv);
+		if (ExposureMaxEv < ExposureMinEv) { R.Warn("lab.exposure", "exposure_max_ev < exposure_min_ev; swapped."); Swap(ExposureMinEv, ExposureMaxEv); }
+		FVector C(FogColor.R, FogColor.G, FogColor.B);
+		Vec(*Atmosphere, TEXT("fog_color"), C);
+		FogColor = FLinearColor(C.X, C.Y, C.Z);
+		if (FogDensity < 0.0f || FogDensity > 0.05f)
+		{
+			R.Warn("lab.fog", holo::Format("fog_density %.4f outside 0..0.05; fog disabled.", FogDensity));
+			FogDensity = 0.0f;
+		}
 	}
 	Root->TryGetStringField(TEXT("workstation_mesh"), WorkstationMesh);
 	const TArray<TSharedPtr<FJsonValue>>* Arr = nullptr;
