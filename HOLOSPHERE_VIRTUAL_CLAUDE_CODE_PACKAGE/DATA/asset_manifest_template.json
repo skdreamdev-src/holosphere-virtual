@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "HV_ASSET_ID",
+  "asset_name": "Asset Name",
+  "asset_type": "3d_model|texture|audio|font|other",
+  "source_type": "original|external",
+  "source_url": "",
+  "creator": "",
+  "license_id": "",
+  "license_url": "",
+  "attribution_required": false,
+  "attribution_text": "",
+  "commercial_use_allowed": null,
+  "modifications": "",
+  "date_verified_utc": "",
+  "date_acquired_utc": "",
+  "local_source_file": "",
+  "ue_asset_path": "",
+  "verification_notes": ""
+}

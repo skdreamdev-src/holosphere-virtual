@@ -1,0 +1,21 @@
+# QA Checklist
+
+- [ ] Clean compile on documented engine version
+- [ ] No unresolved module/plugin dependencies
+- [ ] Project create/save/load/migrate tests
+- [ ] Solver input validation
+- [ ] Analytical optics tests
+- [ ] Numerical sampling and aliasing warnings
+- [ ] CPU/GPU comparisons
+- [ ] Async task cancellation and error handling
+- [ ] Desktop/lab data parity
+- [ ] Scientific/cinematic data separation
+- [ ] Asset provenance audit
+- [ ] Blender source files retained
+- [ ] UE asset import and collision checks
+- [ ] Audio mix controls and mute
+- [ ] Captions/transcripts
+- [ ] Performance and memory profiling
+- [ ] Accessibility options
+- [ ] Clean packaging/install test
+- [ ] Documentation and known limitations

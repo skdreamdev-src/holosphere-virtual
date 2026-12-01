@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect width="1600" height="900" fill="#0b1724"/><text x="70" y="80" fill="#eaf2f5" font-family="Arial" font-size="40" letter-spacing="4">VIRTUAL OPTICAL INSTRUMENT FAMILY</text><text x="72" y="120" fill="#48d8e8" font-family="Arial" font-size="18" letter-spacing="3">ORIGINAL DESIGN LANGUAGE / BOARD 03</text>
+<g stroke="#8195a0" stroke-width="3" fill="#263946"><rect x="110" y="300" width="270" height="170" rx="22"/><rect x="510" y="300" width="270" height="170" rx="22"/><rect x="910" y="300" width="270" height="170" rx="22"/><rect x="1310" y="300" width="200" height="170" rx="22"/></g>
+<g fill="#48d8e8" opacity=".65"><circle cx="245" cy="385" r="44"/><circle cx="645" cy="385" r="44"/><circle cx="1045" cy="385" r="44"/><rect x="1370" y="350" width="80" height="70" rx="8"/></g>
+<g stroke="#d9e5e9" stroke-width="5" fill="none"><path d="M180 550 H310 M580 550 H710 M980 550 H1110 M1345 550 H1475"/><path d="M245 470 V550 M645 470 V550 M1045 470 V550 M1410 470 V550"/></g>
+<g fill="#eaf2f5" font-family="Arial" font-size="22"><text x="130" y="620">COHERENT SOURCE</text><text x="550" y="620">LENS MODULE</text><text x="935" y="620">PHASE MODULATOR</text><text x="1310" y="620">SENSOR</text></g>
+<g fill="#9fb2bc" font-family="Arial" font-size="17"><text x="130" y="660">Optical aperture + status ring</text><text x="550" y="660">Precision mount + axis markers</text><text x="935" y="660">Flat active aperture + enclosure</text><text x="1310" y="660">Detector window + data indicator</text></g>
+<path d="M90 740 H1510" stroke="#48d8e8" stroke-width="2" opacity=".4"/><text x="90" y="800" fill="#9fb2bc" font-family="Arial" font-size="18">Design board is a visual direction reference, not a dimensioned manufacturing drawing.</text>
+</svg>

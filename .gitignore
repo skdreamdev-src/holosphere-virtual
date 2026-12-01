@@ -1,0 +1,28 @@
+# Unreal Engine build products and caches (any depth, including plugins and Tools/ probes)
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+.vs/
+*.sln
+*.suo
+*.VC.db
+*.VC.opendb
+*.opensdf
+*.sdf
+
+# Blender autosave/backups
+*.blend1
+*.blend2
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor noise
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Personal Claude Code overrides (shared project hooks live in .claude/settings.json)
+.claude/settings.local.json

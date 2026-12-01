@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/Tools/GitSync/github_sync.ps1\"",
+            "timeout": 180,
+            "statusMessage": "Syncing project to GitHub..."
+          }
+        ]
+      }
+    ]
+  }
+}

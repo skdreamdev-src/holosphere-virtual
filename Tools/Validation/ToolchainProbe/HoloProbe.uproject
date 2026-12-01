@@ -1,0 +1,7 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.8",
+  "Category": "",
+  "Description": "Milestone 00 throwaway toolchain probe",
+  "Modules": [ { "Name": "HoloProbe", "Type": "Runtime", "LoadingPhase": "Default" } ]
+}

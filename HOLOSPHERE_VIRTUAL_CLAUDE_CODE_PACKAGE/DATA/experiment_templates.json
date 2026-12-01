@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "templates": [
+    {
+      "id": "exp_single_slit",
+      "name": "Single-Slit Diffraction",
+      "goal": "Compare simulated intensity pattern with expected diffraction behavior.",
+      "required_components": [
+        "source.plane_wave",
+        "aperture.rectangular",
+        "plane.observation"
+      ],
+      "measurements": [
+        "intensity_profile",
+        "peak_positions"
+      ],
+      "validation": "analytical_or_reference"
+    },
+    {
+      "id": "exp_double_slit",
+      "name": "Double-Slit Interference",
+      "goal": "Inspect fringe spacing and contrast as geometry changes.",
+      "required_components": [
+        "source.coherent",
+        "aperture.double_slit",
+        "plane.observation"
+      ],
+      "measurements": [
+        "fringe_spacing",
+        "visibility"
+      ],
+      "validation": "analytical_or_reference"
+    },
+    {
+      "id": "exp_lens_focus",
+      "name": "Thin-Lens Focusing",
+      "goal": "Verify image/focus location under the thin-lens approximation.",
+      "required_components": [
+        "source.ray_bundle",
+        "lens.thin",
+        "sensor.intensity"
+      ],
+      "measurements": [
+        "focus_position",
+        "spot_size"
+      ],
+      "validation": "thin_lens_equation"
+    }
+  ]
+}

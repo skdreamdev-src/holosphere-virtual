@@ -1,0 +1,60 @@
+# Proposed UE5 Folder Structure
+
+```text
+HOLOSPHERE_VIRTUAL/
+  Config/
+  Content/
+    Core/
+    Environments/
+      ResearchLaboratory/
+      OpticalWorkbench/
+      DesktopWorkspace/
+    OpticalComponents/
+      Sources/
+      Lenses/
+      Mirrors/
+      Apertures/
+      BeamSplitters/
+      Gratings/
+      Modulators/
+      Sensors/
+    Holograms/
+      Materials/
+      Textures/
+      Models/
+      Effects/
+    UI/
+      Desktop/
+      Laboratory/
+      Shared/
+    Audio/
+      Ambience/
+      UI/
+      Equipment/
+      Music/
+      Voice/
+    Data/
+      Presets/
+      Templates/
+  Plugins/HoloSphere/
+    HoloCore/
+    HoloOptics/
+    HoloWaveOptics/
+    HoloCGH/
+    HoloCompute/
+    HoloVisualization/
+    HoloDeviceDesigner/
+    HoloExperiments/
+    HoloLaboratory/
+    HoloUI/
+    HoloAudio/
+    HoloTests/
+  Source/
+  Documentation/
+  Tests/
+  Tools/
+    Blender/
+    Validation/
+```
+
+This is a proposal, not a mandate to restructure an existing repository blindly. Claude Code must inspect the current project and adapt safely.

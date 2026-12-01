@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "HV_AUDIO_ID",
+  "name": "Audio Asset",
+  "category": "ambience|ui|equipment|music|voice",
+  "source_url": "",
+  "creator": "",
+  "license_id": "",
+  "license_url": "",
+  "attribution_text": "",
+  "date_verified_utc": "",
+  "looping": false,
+  "loudness_notes": "",
+  "caption_or_transcript": "",
+  "local_file": ""
+}

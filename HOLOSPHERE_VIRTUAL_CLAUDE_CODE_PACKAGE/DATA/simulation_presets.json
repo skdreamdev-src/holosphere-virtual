@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "presets": [
+    {
+      "id": "preset_plane_wave_demo",
+      "name": "Plane Wave Demonstration",
+      "solver": "wave.angular_spectrum",
+      "wavelength_m": 5.32e-07,
+      "grid": {
+        "width": 512,
+        "height": 512,
+        "sample_pitch_m": 8e-06
+      },
+      "propagation_distance_m": 0.05,
+      "precision": "float64_cpu_reference",
+      "notes": "Educational starting point; validate sampling for chosen field."
+    },
+    {
+      "id": "preset_double_slit",
+      "name": "Double Slit Demonstration",
+      "solver": "wave.fresnel",
+      "wavelength_m": 5.32e-07,
+      "grid": {
+        "width": 1024,
+        "height": 1024,
+        "sample_pitch_m": 5e-06
+      },
+      "propagation_distance_m": 0.5,
+      "precision": "float64_cpu_reference",
+      "notes": "Illustrative parameters; sampling and propagation validity must be checked."
+    },
+    {
+      "id": "preset_gaussian_beam",
+      "name": "Gaussian Beam Demonstration",
+      "solver": "wave.angular_spectrum",
+      "wavelength_m": 6.33e-07,
+      "grid": {
+        "width": 512,
+        "height": 512,
+        "sample_pitch_m": 1e-05
+      },
+      "propagation_distance_m": 0.1,
+      "precision": "float64_cpu_reference",
+      "notes": "Compare against an analytical Gaussian beam model within its validity range."
+    }
+  ]
+}

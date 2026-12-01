@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0.0",
+  "components": [
+    {
+      "type_id": "source.plane_wave",
+      "name": "Plane Wave Source",
+      "category": "Source",
+      "parameters": {
+        "wavelength_m": {
+          "type": "number",
+          "unit": "m",
+          "min_exclusive": 0
+        },
+        "amplitude": {
+          "type": "number",
+          "unit": "relative"
+        }
+      }
+    },
+    {
+      "type_id": "source.gaussian",
+      "name": "Gaussian Beam Source",
+      "category": "Source",
+      "parameters": {
+        "wavelength_m": {
+          "type": "number",
+          "unit": "m",
+          "min_exclusive": 0
+        },
+        "waist_radius_m": {
+          "type": "number",
+          "unit": "m",
+          "min_exclusive": 0
+        },
+        "amplitude": {
+          "type": "number",
+          "unit": "relative"
+        }
+      }
+    },
+    {
+      "type_id": "lens.thin",
+      "name": "Thin Lens",
+      "category": "Lens",
+      "parameters": {
+        "focal_length_m": {
+          "type": "number",
+          "unit": "m",
+          "nonzero": true
+        }
+      }
+    },
+    {
+      "type_id": "mirror.plane",
+      "name": "Plane Mirror",
+      "category": "Mirror",
+      "parameters": {
+        "reflectivity": {
+          "type": "number",
+          "unit": "ratio",
+          "min": 0,
+          "max": 1
+        }
+      }
+    },
+    {
+      "type_id": "aperture.circular",
+      "name": "Circular Aperture",
+      "category": "Aperture",
+      "parameters": {
+        "radius_m": {
+          "type": "number",
+          "unit": "m",
+          "min_exclusive": 0
+        }
+      }
+    },
+    {
+      "type_id": "splitter.ideal",
+      "name": "Ideal Beam Splitter",
+      "category": "Beam Splitter",
+      "parameters": {
+        "transmission": {
+          "type": "number",
+          "unit": "ratio",
+          "min": 0,
+          "max": 1
+        },
+        "reflection": {
+          "type": "number",
+          "unit": "ratio",
+          "min": 0,
+          "max": 1
+        }
+      }
+    },
+    {
+      "type_id": "grating.diffraction",
+      "name": "Diffraction Grating",
+      "category": "Grating",
+      "parameters": {
+        "period_m": {
+          "type": "number",
+          "unit": "m",
+          "min_exclusive": 0
+        }
+      }
+    },
+    {
+      "type_id": "modulator.phase",
+      "name": "Phase Modulator",
+      "category": "Modulator",
+      "parameters": {
+        "phase_range_rad": {
+          "type": "number",
+          "unit": "rad",
+          "min_exclusive": 0
+        }
+      }
+    },
+    {
+      "type_id": "sensor.intensity",
+      "name": "Intensity Sensor",
+      "category": "Sensor",
+      "parameters": {
+        "width_px": {
+          "type": "integer",
+          "min": 1
+        },
+        "height_px": {
+          "type": "integer",
+          "min": 1
+        },
+        "pixel_pitch_m": {
+          "type": "number",
+          "unit": "m",
+          "min_exclusive": 0
+        }
+      }
+    },
+    {
+      "type_id": "plane.observation",
+      "name": "Observation Plane",
+      "category": "Sensor",
+      "parameters": {
+        "width_m": {
+          "type": "number",
+          "unit": "m",
+          "min_exclusive": 0
+        },
+        "height_m": {
+          "type": "number",
+          "unit": "m",
+          "min_exclusive": 0
+        }
+      }
+    }
+  ]
+}

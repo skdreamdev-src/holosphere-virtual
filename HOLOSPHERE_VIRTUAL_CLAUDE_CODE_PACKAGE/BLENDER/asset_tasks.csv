@@ -1,0 +1,13 @@
+asset_id,asset_name,priority,source_strategy,required_views,interaction,notes
+HV_ENV_001,Modular Research Laboratory Kit,high,search_then_original,front_side_top_three_quarter,no,Modular wall floor ceiling and trims
+HV_ENV_002,Central Holographic Chamber,high,original,front_side_top_three_quarter,yes,Central presentation volume and platform
+HV_OPT_001,Optical Bench Rail System,high,search_then_original,front_side_top_three_quarter,yes,Functional virtual mounting interface
+HV_OPT_002,Coherent Laser Source Enclosure,high,search_then_original,front_side_top_three_quarter,yes,Distinctive no-brand virtual instrument
+HV_OPT_003,Adjustable Lens Mount,high,search_then_original,front_side_top_three_quarter,yes,Functional pivot and attachment point
+HV_OPT_004,Plane Mirror Mount,medium,search_then_original,front_side_top_three_quarter,yes,Adjustable virtual mount
+HV_OPT_005,Beam Splitter Mount,medium,search_then_original,front_side_top_three_quarter,yes,Transparent optical element
+HV_OPT_006,Aperture Wheel,medium,original,front_side_top_three_quarter,yes,Virtual selectable aperture sizes
+HV_OPT_007,SLM Virtual Instrument,high,original,front_side_top_three_quarter,yes,No real brand resemblance
+HV_OPT_008,Scientific Sensor Module,medium,search_then_original,front_side_top_three_quarter,yes,Virtual detector and data indicator
+HV_UI_001,Research Workstation,medium,search_then_original,front_side_top_three_quarter,no,Desktop and lab UI integration
+HV_ENV_003,Presentation Theatre,low,original,front_side_top_three_quarter,no,Guided demonstration zone
