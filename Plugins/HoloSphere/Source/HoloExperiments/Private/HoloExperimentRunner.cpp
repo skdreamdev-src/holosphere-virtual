@@ -82,7 +82,7 @@ namespace HoloRunnerDetail
 		E.Id = Result.RunId;
 		E.Name = Request.Name.IsEmpty() ? FString::Printf(TEXT("%s %s"), LexToString(Request.Kind), *Started.ToString(TEXT("%Y-%m-%d %H:%M:%S"))) : Request.Name;
 		E.TemplateId = Request.TemplateId;
-		E.Precision = TEXT("float64_cpu_reference");
+		E.Precision = Request.ComputeBackend == TEXT("gpu_float32") && Request.Kind == EHoloRunKind::WavePropagation ? TEXT("float32_gpu (CPU-validated)") : TEXT("float64_cpu_reference");
 		E.Seed = Request.Seed;
 		E.SettingsJson = FHoloExperimentRunner::RequestToJson(Request);
 		E.InputSnapshotJson = FHoloProjectSerializer::CanonicalJson(FHoloProjectSerializer::DesignToJson(Snapshot));
@@ -312,6 +312,7 @@ FString FHoloExperimentRunner::RequestToJson(const FHoloRunRequest& R)
 	O->SetNumberField(TEXT("pitch_m"), R.PitchM);
 	O->SetNumberField(TEXT("padding_factor"), R.PaddingFactor);
 	O->SetStringField(TEXT("evanescent_policy"), R.EvanescentPolicy);
+	O->SetStringField(TEXT("compute_backend"), R.ComputeBackend);
 	O->SetNumberField(TEXT("max_interactions_per_ray"), R.MaxInteractionsPerRay);
 	O->SetNumberField(TEXT("max_total_rays"), R.MaxTotalRays);
 	O->SetStringField(TEXT("cgh_target"), R.CghTarget);

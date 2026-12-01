@@ -82,4 +82,5 @@ private:
 	UPROPERTY() TObjectPtr<USceneComponent> Pivot;
 	TArray<TSharedPtr<class SHoloImageView>> Views;
 	bool bAnimate = false;
+	FRotator BaseRotation = FRotator::ZeroRotator; // facing set by the director (Pivot is the root component)
 };

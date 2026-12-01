@@ -3,6 +3,7 @@
 #include "HoloLayout.h"
 #include "HoloRunKinds.h"
 #include "Science/HoloFocalStack.h"
+#include "Science/HoloGpuBackend.h"
 #include "Science/HoloLightField.h"
 #include "Science/HoloPropagation.h"
 #include "Science/HoloWaveReference.h"
@@ -254,7 +255,14 @@ namespace HoloRunWaveDetail
 				S.Evanescent = Ev;
 				const double Base = static_cast<double>(I - 1) / FMath::Max(1, LastIndex);
 				const ProgressFn P = [&C, Base, LastIndex](double F, const char*) { C.SetProgress(0.05 + 0.8 * (Base + F / FMath::Max(1, LastIndex)), TEXT("propagating")); };
-				wave::PropagationResult PR = wave::Propagate(Field, S, C.Cancel, P);
+				const bool bGpu = Req.ComputeBackend == TEXT("gpu_float32") && C.Request.Kind == EHoloRunKind::WavePropagation;
+				if (bGpu && M != EPropagationMethod::AngularSpectrum)
+				{
+					C.Report.Error("wave.gpu.method", holo::Format("The GPU backend implements the angular-spectrum method only, but %s is required for z = %.6g m. Use the CPU reference.", wave::ToDisplayName(M), Z));
+					return false;
+				}
+				wave::PropagationResult PR = bGpu ? wave::PropagateOnGpu(Field, S) : wave::Propagate(Field, S, C.Cancel, P);
+				if (bGpu) { C.Report.Info("wave.gpu.used", holo::Format("Segment %d propagated on the GPU (%s, float32).", I, wave::GpuPropagatorDescription().c_str())); }
 				C.Report.Append(PR.Diagnostics);
 				CollectInfo(C, PR.Info);
 				MethodsUsed.AddUnique(HoloToFString(wave::ToSolverId(M)));
@@ -288,6 +296,13 @@ void HoloRun::PreflightWave(const FHoloProject& P, const FHoloRunRequest& R, hol
 	if (R.GridN < 16 || R.GridN > 4096) { Out.Error("wave.grid", "Samples per axis must be between 16 and 4096."); }
 	if (!(R.PitchM > 0.0)) { Out.Error("wave.pitch", "The sample pitch must be positive."); }
 	if (R.PaddingFactor != 1 && R.PaddingFactor != 2) { Out.Error("wave.padding", "Padding must be 1 (none) or 2."); }
+	if (R.ComputeBackend == TEXT("gpu_float32") && R.Kind == EHoloRunKind::WavePropagation)
+	{
+		if (!wave::HasGpuPropagator()) { Out.Error("wave.gpu.unavailable", "The GPU backend is not available on this system (null RHI or unsupported GPU). Select the CPU reference."); }
+		if (R.PaddingFactor != 1) { Out.Error("wave.gpu.padding", "The GPU backend does not pad; set padding to none or use the CPU reference."); }
+		if (!wave::IsPowerOfTwo(R.GridN) || R.GridN > wave::kMaxGpuSamplesPerAxis) { Out.Error("wave.gpu.grid", holo::Format("The GPU backend needs a power-of-two grid up to %d samples per axis.", wave::kMaxGpuSamplesPerAxis)); }
+	}
+	else if (R.ComputeBackend != TEXT("cpu") && R.ComputeBackend != TEXT("gpu_float32")) { Out.Error("run.backend", "Compute backend must be 'cpu' or 'gpu_float32'."); }
 	EPropagationMethod M;
 	if (!R.WaveMethod.IsEmpty() && R.WaveMethod != TEXT("auto") && !ParseMethod(R.WaveMethod, M)) { Out.Error("wave.method", holo::Format("Unknown propagation method '%s'.", TCHAR_TO_UTF8(*R.WaveMethod))); }
 	if (Out.HasErrors()) { return; }

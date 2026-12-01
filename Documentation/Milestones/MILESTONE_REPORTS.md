@@ -1,0 +1,139 @@
+# HOLOSPHERE VIRTUAL — Milestone reports M01–M11
+
+Built on 2026-12-01 after the owner's instruction "go end to end". The audit's blocking questions were resolved with their stated defaults (ADR-012): SM5 baseline, desktop first-person laboratory (VR deferred), handoff package left unmodified.
+
+Environment for every result below: UE 5.8.3 launcher build, MSVC 14.44.35229, Windows SDK 10.0.22621, Windows 11 Pro, i7-8700 (6C/12T), 64 GB RAM, Intel UHD Graphics 630 (D3D12, SM5, driver 26.20.100.7642, used over RDP).
+
+## Verification summary (final run)
+
+| Check | Command | Result |
+|---|---|---|
+| Standalone science tests | `Tools/Build/run_standalone_tests.ps1` | **77 tests, 0 failed, 8,791 checks, 2.3 s** |
+| Editor build | `Tools/Build/build_and_test.ps1` (UBT HoloSphereVirtualEditor Win64 Development) | **Succeeded** |
+| UE automation, headless | same script, `-nullrhi`, filter `HoloSphere` | **104 passed, 0 failed** (the GPU test reports SKIPPED without an RHI) |
+| UE automation, real GPU | `build_and_test.ps1 -RenderOffscreen -Filter HoloSphere.GPU` | **1 passed** (GPU vs CPU relative L2 2.0e-7 to 2.3e-7) |
+| Shipping package | `Tools/Build/package.ps1 -Config Shipping` | **Succeeded**, 359 MB, 210 s |
+| Packaged smoke test | Shipping package copied to `C:\HoloInstallTest`, `HoloSphereVirtual.exe -HoloScreenshotTour -RenderOffscreen` | **exit 0 in 66 s**: double-slit wave run, CGH generation and lens ray trace executed, laboratory walkthrough, 10 screenshots (`Documentation/Media/Screenshots/PackagedShipping`), autosave written to `%LOCALAPPDATA%/HoloSphereVirtual/Saved` |
+| Screenshot tour (editor, `-game -RenderOffscreen`) | `UnrealEditor.exe … -game -HoloScreenshotTour` | 10 screenshots in `Documentation/Media/Screenshots` |
+
+Test reports are written to `Saved/TestReports/<timestamp>/` (build log, automation log, JSON summary).
+
+---
+
+## M01 Foundation
+**Objective:** plugin foundation, stable IDs, units, logging, settings, project schema, serialisation, migration tests, build pipeline.
+
+**Delivered**
+- UE project `HoloSphereVirtual.uproject`; plugin `Plugins/HoloSphere` (17 modules, `HoloSphere.uplugin`).
+- `HoloCore`: engine-agnostic science foundation (`Public/Science`: `Vec3`, `Complex`, diagnostics, solver contract, cancellation, portable RNG, SHA-256), project model, units, component catalogue, JSON persistence with migration, path safety, undo/redo, templates.
+- Canonical data in `Plugins/HoloSphere/Resources/Data/` (catalogue 17 types, 5 templates, 5 presets) + `Documentation/Architecture/DATA_ERRATA.md`.
+- ADRs 001–014 (`Documentation/Architecture/ADR.md`); conventions (`Documentation/Engineering/CODING_CONVENTIONS.md`).
+- Build/test pipeline: `Tools/Build/run_standalone_tests.ps1`, `Tools/Build/build_and_test.ps1`.
+
+**Tests:** `HoloSphere.Core.*` — catalogue loads and every default validates; invalid parameters rejected with codes (range, NaN, zero focal length, T+R>1, slit overlap, integer, type, non-finite transform, unknown type); save → close → reopen bit-exact round trip and stable re-serialisation; migration of the package's draft schema 1.0.0; rejection of malformed/unsafe files (bad JSON, missing/unknown-major/invalid schema, non-SI units, path traversal in sidecars, bad ports, duplicate IDs); newer-minor read-only; path safety; undo/redo never touches experiment records; unit parsing/formatting; SHA-256 NIST vectors; RNG determinism.
+
+**Known issues:** none open. UE's `FJsonObject` keys are `UE::FSharedString` in 5.8 (handled).
+
+## M02 UI and laboratory
+**Objective:** hybrid desktop shell and virtual lab, mode switching, shared services, input/comfort settings, navigation.
+
+**Delivered**
+- `HoloServices`: `UHoloProjectSubsystem` (project lifecycle, autosave every 120 s, validated undoable edits, canonical selection), `UHoloExperimentSubsystem`, `UHoloSettingsSubsystem` (UI scale, high contrast, colour maps, reduced motion, low effects, captions, six audio buses + mute, locomotion, snap turn, speed, sensitivity, invert Y, FOV), `FHoloAssetRegistry` (licence policy).
+- `HoloUI` (Slate, ADR-013): desktop shell with top bar, project explorer + component library, optical layout editor, results, hologram studio, research, inspector, simulation, diagnostics, assumptions, history, console, assets, settings, project dialog, captions, UI scaling.
+- `HoloLaboratory`: lab built from `lab_layout.json` (8 zones/stations), first-person pawn, controller (desktop ⇄ lab with F2/Tab, interaction, teleport, snap turn, bench nudging, guided demonstration), game mode.
+- Map `/Game/Maps/HoloLab` created headlessly (`Tools/Unreal/import_content.py`).
+
+**Tests:** `HoloSphere.Services.*` (validated edits, undo/redo, selection, templates, save/open/autosave, settings sanitising, licence policy); `HoloSphere.Laboratory.DesktopLabParityAndPresentationSeparation` (desktop edits move lab actors to the exact converted positions, add/undo mirrored, shared selection, presentation toggles leave results unchanged).
+
+**Renders:** `Documentation/Media/Screenshots/04_lab_vestibule.png`, `05_lab_optical_bench.png`, `07_lab_wave_station.png`, `08_lab_cgh_studio.png`, `09_desktop_layout_editor.png`.
+
+**Known issues:** VR/XR not implemented (ADR-012 Q2). Lab station screens are read-only displays; pressing E opens the full interactive panel. The workstation console orientation is set from the layout data and was checked visually only.
+
+## M03 Geometric optics
+**Objective:** CPU geometric ray optics, component models, diagnostics, overlays, analytical tests.
+
+**Delivered:** `HoloOptics` (`holo::ray`): non-sequential tracer, thin lens, plane/spherical mirrors, circular/rectangular apertures, beam splitter (T+R≤1), grating orders, refractive interfaces with unpolarised Fresnel split, sensors with hit maps, energy accounting, optical path length, ~60 diagnostic codes (`Documentation/Science/GEOMETRIC_OPTICS_IMPLEMENTATION.md`). Runner integration (`HoloExperiments/Private/HoloRunRay.cpp`) with best-focus measurement and thin-lens reference. Ray overlays on the desktop layout and in the lab (`AHoloRayOverlayActor`, scientific vs cinematic).
+
+**Tests:** 31 `Optics.*` science tests (reflection, Snell, TIR incl. the critical angle, Fresnel limits and Brewster angle, thin-lens focus RMS spot 6e-19 m, spherical mirror at R/2, aperture clipping 0.250000 vs area ratio 0.25, splitter energy, grating first order, OPL, energy identity residual 1.7e-18 W, cancellation, determinism); `HoloSphere.Experiments.RayTrace.*` (lens template focuses at lens + f within 1e-9 m, reproducible hashes, invalid inputs, cancellation).
+
+**Renders:** `03_desktop_layout_rays.png`, `09_desktop_layout_editor.png`.
+
+## M04 Wave optics
+**Objective:** scalar complex fields, sampling utilities, Fresnel and angular-spectrum propagation.
+
+**Delivered:** `HoloWaveOptics` (`holo::wave`): in-house FFT (radix-2 + Bluestein, ADR-005), fields, sources, apertures, gratings, thin lens, six propagation methods (ASM, band-limited ASM, Fresnel TF/IR/single-FFT, Fraunhofer) with grid-only and field-aware sampling analysis, binary field sidecars with SHA-256, analytic references and metrics (`Documentation/Science/WAVE_OPTICS_IMPLEMENTATION.md`). Runner (`HoloRunWave.cpp`): coaxial chain from the design, plane-wave illumination propagated analytically to the first element, explicit method or "auto" (first valid method; otherwise the least-compromised method with a recorded warning; never silent).
+
+**Tests:** FFT vs naive DFT (25 sizes, < 1e-13), Parseval, analytic Gaussian transform; Gaussian beam vs analytic (ASM 2.5e-7, Fresnel ~1e-15); single/double slit vs exact sampled references (6e-16); power conservation 1e-14; band-limited ASM fixes the aliased case; the two package presets are flagged and the plane-wave preset passes; end-to-end `HoloSphere.Experiments.Wave.*`: double-slit template matches the exact sampled-aperture far field (NMSE 3.6e-31) and the measured fringe spacing 1.039 mm is within one output pixel (52 µm) of λz/d = 1.064 mm; Gaussian template relative L2 < 1e-3.
+
+**Renders:** `01_desktop_results_double_slit.png`.
+
+**Known issues:** CPU code is single-threaded (~47 ms at 512², ~200 ms at 1024² per ASM propagation). Sampling thresholds are documented heuristics.
+
+## M05 Validation
+**Objective:** scientific visualisation, error metrics, analytical references, experiment harness, reproducibility records.
+
+**Delivered:** `HoloVisualization` (colour maps viridis/cividis/inferno/grayscale + constant-lightness cyclic phase map, log/linear ranges, nice ticks, SI formatting, explicit display resampling, texture products, coordinate boundary ADR-003), plots with dashed references, legends with units; every run produces an immutable `FHoloRunResult` and an `FHoloExperimentRecord` (input/output SHA-256, settings JSON, design snapshot, seed, precision, environment, metrics, diagnostics, validation state `within_tolerance` / `outside_tolerance` / `unvalidated` / `failed`).
+
+**Tests:** `Viz.*` (colour-map reference endpoints, monotonic luminance, cyclic continuity, range/log handling, ticks, resampling preserves the mean); `HoloSphere.Visualization.*` (200 random coordinate round trips, row orientation, resampling labelled, phase range fixed, rendering never alters data).
+
+## M06 GPU
+**Objective:** profile CPU solvers; GPU backend only for measured bottlenecks; verify layout, synchronisation, precision and CPU/GPU tolerances.
+
+**Profile (CPU reference, single thread):** ASM 512² ≈ 47 ms, 1024² ≈ 200 ms (two FFTs ≈ 88 ms). FFT-heavy workloads (Gerchberg–Saxton at 1024², focal stacks) are the measured hot spots.
+
+**Delivered:** `HoloCompute` (RDG compute passes, `Plugins/HoloSphere/Shaders/Private/HoloFFT.usf`): float32 Stockham radix-2 FFT with a double-precision twiddle table, transfer function computed in double with the phase reduced modulo 2π before conversion (ADR-006), explicit float2 upload, GPU readback with a blocking fence. Engine-agnostic contract and registry in `HoloWaveOptics/Public/Science/HoloGpuBackend.h`; selectable per run ("Compute: GPU float32"); precision recorded as `float32_gpu (CPU-validated)`. No silent fallback: unavailable backend, non-ASM method, padding or non-power-of-two grid → explicit `wave.gpu.*` errors.
+
+**Tests:** contract tests (double-precision emulation reproduces CPU ASM to 1.5e-12; explicit failures); `HoloSphere.GPU.AngularSpectrumMatchesCpuReference` on the Intel UHD 630: relative L2 **2.03e-7 / 2.13e-7 / 2.30e-7** at 256² / 512² / 1024² (tolerance 1e-4). A first version using the GPU's hardware `sincos` measured 2.5e-4 and failed; the twiddle table fixed it.
+
+**Outcome (honest):** on this integrated GPU, including upload, readback and transfer-function preparation, the GPU path is **slower** than the CPU (37 vs 11 ms at 256², 74 vs 47 ms at 512², 386 vs 199 ms at 1024²). The CPU reference stays the default; no speed-up is claimed. The GPU path is validated and available for discrete GPUs, where it must be re-profiled.
+
+## M07 CGH
+**Objective:** Fresnel/Fourier CGH, Gerchberg–Saxton, reconstruction, export, metadata, tests.
+
+**Delivered:** `HoloCGH` (Fourier/Fresnel geometry, direct and Gerchberg–Saxton, phase-only/amplitude/complex encodings, quantisation, reconstruction, NMSE/correlation/efficiency/uniformity/speckle metrics, convergence curves, seeds, disclaimer) — `Documentation/Science/CGH_IMPLEMENTATION.md`. Hologram Studio (targets "HOLO", point grid, ring, checkerboard; SLM pitch/size/levels from the project's phase SLM; PNG export of phase maps and reconstructions).
+
+**Tests:** CGH science tests (error never increases 0.195 → 0.096; Fourier correlation 0.985; Fresnel correlation 0.976 at the design distance vs ≤ 0.44 off-distance; seeds bit-identical; quantisation trend; all-zero target defined error); `HoloSphere.Experiments.Cgh.FourierGerchbergSaxtonTemplate` (correlation > 0.8, invariant holds, same seed → same output hash, different seed → different).
+
+**Renders:** `02_desktop_hologram_studio.png`, `06a_lab_chamber_scientific.png`.
+
+## M08 Device designer
+**Objective:** component library, placement, transforms, ports, connections, validation, presets, undo/redo, model import.
+
+**Delivered:** `HoloDeviceDesigner` (layout validation per solver domain, coaxial wave-chain builder, snapping, duplicate, align to axis, distribute, groups, port-checked connect, auto-connect, presets `*.holopreset.json`); desktop layout editor (drag with snap, keyboard nudge/rotate/delete/cycle/fit); lab bench actors with true-scale Blender meshes; model import = licence-checked registration in the asset registry (`FHoloAssetRegistry::RegisterExternal`) plus the headless Unreal import pipeline (`Tools/Unreal/import_content.py`, `finalize_meshes.py`).
+
+**Tests:** `HoloSphere.DeviceDesigner.*` (wave chain from connections or geometry, off-axis/backwards/branching/tilt/unsupported rejected, editing ops, presets round trip with validation).
+
+**Known issues:** runtime import of arbitrary user meshes (FBX/glTF at runtime) is not implemented; external models are imported in the editor pipeline after licence registration.
+
+## M09 Advanced display
+**Objective:** scope-labelled light-field and volumetric research demonstrations.
+
+**Delivered:** `HoloDisplayResearch`: synthetic light field + shift-and-add refocusing + depth map, focal stacks over the wave layout, multi-plane (layered) CGH. Every result carries a scope label ("Research demonstration — scalar paraxial model; not a model of any physical display device"). Chamber display: calibrated panel (scientific) or illustrative depth slices (cinematic).
+
+**Tests:** light field sharpest at the point depth; focal stack peak at f and at the thin-lens image distance; each multi-plane layer best at its own depth; end-to-end `HoloSphere.Experiments.Research.*` (all within tolerance with scope labels).
+
+**Renders:** `06b_lab_chamber_cinematic.png`.
+
+## M10 Experiments
+**Objective:** templates, runs, parameter sweeps, comparison, persistence, history, report export.
+
+**Delivered:** five templates; asynchronous runs (UE::Tasks, cancellation, progress, immutable snapshots, ADR-007); sweeps over component parameters, positions or run settings (one record per point with a shared sweep id + summary curves); A/B comparison; history panel; report export (`report.md`, `metrics.csv`, `records.json`).
+
+**Tests:** `HoloSphere.Experiments.SweepCompareReport` (5-point sensor sweep: minimum spot at focus, symmetric defocus, repeatable hashes, comparison, export files), `HoloSphere.Experiments.Service.AsyncRunRecordsAndSnapshots` (async run, edits during a run do not affect its snapshot, busy refusal, records appended).
+
+## M11 Release
+**Objective:** audio, accessibility, profiling, packaging, clean install test, documentation, licence audit, release acceptance.
+
+**Delivered**
+- Audio: 32 original synthesised sounds (`Tools/Audio/synthesize_audio.py`; BS.1770-4 loudness gates, true peak ≤ −3 dBTP, seamless loops; `Documentation/Audio/AUDIO_SET.md`), imported as Unreal assets; `UHoloAudioSubsystem` (bus volumes + mute live, spatial ambience zones per station, music with −6 dB ducking during narration captions). Every cue has a caption/visual equivalent; scientific work is fully usable muted.
+- Accessibility: UI scale 0.75–2×, high contrast, colour-blind-safe maps, reduced motion, low effects, captions, keyboard navigation in the layout editor, severity shown as text as well as colour.
+- 3D assets: 15 original Blender assets (25 meshes, 3 LODs each, box collision) — `Documentation/Assets/BLENDER_PIPELINE.md`, `ASSET_PROVENANCE.md`.
+- Licence audit: `Tools/Validation/build_asset_registry.py` → `asset_registry.json` (49 records, 0 policy violations) and `ThirdPartyNotices.md`.
+- Packaging: `Tools/Build/package.ps1` (Shipping, SM5, IoStore); data files staged via `RuntimeDependencies`.
+- Docs: `Documentation/User/USER_GUIDE.md`, `TROUBLESHOOTING.md`, `Documentation/Science/LIMITATIONS_REGISTER.md`, `Documentation/Milestones/QA_STATUS.md`.
+
+**Known issues / not done**
+- A clean second machine or VM was not available: the packaged Shipping build was tested from a separate folder (`C:\HoloInstallTest`) on the development machine, where it ran the full scripted tour successfully. Prerequisites (VC++ runtime, DirectX) were therefore already present.
+- No voice narration (no licensed voice); the guided demonstration is caption-only.
+- No human listening pass of the audio; materials are basic PBR colours from Blender (no authored master materials).
+- Performance budgets are measured on one integrated GPU only.

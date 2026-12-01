@@ -10,7 +10,7 @@ public class HoloTests : ModuleRules
 		FPSemantics = FPSemanticsMode.Precise; // ADR-011
 		PrivateDependencyModuleNames.AddRange(new string[] {
 			"Core", "CoreUObject", "Engine", "Json",
-			"HoloCore", "HoloOptics", "HoloWaveOptics", "HoloCGH", "HoloDisplayResearch", "HoloDeviceDesigner", "HoloServices", "HoloVisualization", "HoloExperiments", "HoloUI", "HoloAudio", "HoloLaboratory", "Slate", "SlateCore"
+			"HoloCore", "HoloOptics", "HoloWaveOptics", "HoloCGH", "HoloDisplayResearch", "HoloDeviceDesigner", "HoloServices", "HoloVisualization", "HoloExperiments", "HoloUI", "HoloAudio", "HoloLaboratory", "HoloCompute", "Slate", "SlateCore", "RHI"
 		});
 	}
 }

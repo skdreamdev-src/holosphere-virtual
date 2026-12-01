@@ -44,6 +44,7 @@ bool UHoloProjectSubsystem::TickAutosave(float DeltaTime)
 	return true;
 }
 
+#include "HoloComputeModule.h"
 #include "HoloExperimentService.h"
 
 void UHoloExperimentSubsystem::Initialize(FSubsystemCollectionBase& Collection)
@@ -51,6 +52,9 @@ void UHoloExperimentSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 	Super::Initialize(Collection);
 	UHoloProjectSubsystem* Project = Collection.InitializeDependency<UHoloProjectSubsystem>();
 	Service = MakeShared<FHoloExperimentService>(Project->GetServiceRef());
+	FString Reason;
+	if (FHoloComputeModule::TryRegisterGpuBackend(&Reason)) { UE_LOG(LogTemp, Log, TEXT("HOLOSPHERE GPU backend registered (float32, CPU-validated).")); }
+	else { UE_LOG(LogTemp, Log, TEXT("HOLOSPHERE GPU backend unavailable: %s. CPU reference only."), *Reason); }
 }
 
 void UHoloExperimentSubsystem::Deinitialize()

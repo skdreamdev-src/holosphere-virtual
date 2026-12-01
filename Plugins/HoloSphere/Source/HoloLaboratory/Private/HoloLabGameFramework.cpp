@@ -331,7 +331,7 @@ void AHoloLabPlayerController::MoveViewTo(EHoloStation Station, float Seconds)
 	if (!P || !S) { return; }
 	const FVector Facing = FRotator(0, S->ScreenYawDeg, 0).Vector();
 	MoveFrom = P->GetActorLocation();
-	MoveTo = S->Location + Facing * (Station == EHoloStation::Chamber ? 420.0f : 330.0f) + FVector(0, 0, 95.0f);
+	MoveTo = S->Location + Facing * (Station == EHoloStation::Chamber ? 300.0f : 330.0f) + FVector(0, 0, 95.0f);
 	RotFrom = GetControlRotation();
 	RotTo = (S->Location + FVector(0, 0, Station == EHoloStation::Chamber ? 160.0f : 170.0f) - (MoveTo + FVector(0, 0, 70.0f))).Rotation();
 	const UHoloUserSettings* Set = Ctx->GetSettings();
@@ -421,13 +421,17 @@ void AHoloLabPlayerController::TickScreenshotTour(float DeltaTime)
 			{ 23.0f, [Shot]() { Shot(TEXT("04_lab_vestibule")); } },
 			{ 25.0f, [this]() { MoveViewTo(EHoloStation::Bench, 0.0f); } },
 			{ 29.0f, [Shot]() { Shot(TEXT("05_lab_optical_bench")); } },
-			{ 31.0f, [this]() { Ctx->Presentation->Set(EHoloPresentation::Cinematic); MoveViewTo(EHoloStation::Chamber, 0.0f); } },
-			{ 35.0f, [Shot]() { Shot(TEXT("06_lab_chamber_cinematic")); } },
-			{ 37.0f, [this]() { Ctx->Presentation->Set(EHoloPresentation::Scientific); MoveViewTo(EHoloStation::WaveStation, 0.0f); } },
-			{ 41.0f, [Shot]() { Shot(TEXT("07_lab_wave_station")); } },
-			{ 43.0f, [this]() { MoveViewTo(EHoloStation::CghStudio, 0.0f); } },
-			{ 47.0f, [Shot]() { Shot(TEXT("08_lab_cgh_studio")); } },
-			{ 50.0f, [this]() { ConsoleCommand(TEXT("quit")); } } };
+			{ 31.0f, [this]() { Ctx->Presentation->Set(EHoloPresentation::Scientific); MoveViewTo(EHoloStation::Chamber, 0.0f); } },
+			{ 35.0f, [Shot]() { Shot(TEXT("06a_lab_chamber_scientific")); } },
+			{ 36.0f, [this]() { Ctx->Presentation->Set(EHoloPresentation::Cinematic); } },
+			{ 40.0f, [Shot]() { Shot(TEXT("06b_lab_chamber_cinematic")); } },
+			{ 42.0f, [this]() { Ctx->Presentation->Set(EHoloPresentation::Scientific); MoveViewTo(EHoloStation::WaveStation, 0.0f); } },
+			{ 46.0f, [Shot]() { Shot(TEXT("07_lab_wave_station")); } },
+			{ 48.0f, [this]() { MoveViewTo(EHoloStation::CghStudio, 0.0f); } },
+			{ 52.0f, [Shot]() { Shot(TEXT("08_lab_cgh_studio")); } },
+			{ 54.0f, [this]() { SetLabMode(false); Shell->SelectCenterTab(0); } },
+			{ 57.0f, [Shot]() { Shot(TEXT("09_desktop_layout_editor")); } },
+			{ 59.0f, []() { FPlatformMisc::RequestExit(false, TEXT("HoloScreenshotTour finished")); } } };
 	}
 	while (ShotStep < Steps.Num() && ShotTime >= Steps[ShotStep].At)
 	{

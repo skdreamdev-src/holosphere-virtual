@@ -141,15 +141,10 @@ AHoloChamberDisplayActor::AHoloChamberDisplayActor()
 	Caption->SetHorizontalAlignment(EHTA_Center);
 	Caption->SetWorldSize(6.0f);
 	Caption->SetTextRenderColor(FColor(0xFF, 0xB4, 0x54));
-}
-
-void AHoloChamberDisplayActor::Configure(FHoloUIContextRef Context, float DisplayHeightCm)
-{
-	Ctx = Context;
-	const int32 NumSlices = 6;
-	for (int32 I = 0; I < NumSlices; ++I)
+	// Slices are default subobjects (runtime-created widget components did not render their Slate content).
+	for (int32 I = 0; I < 6; ++I)
 	{
-		UWidgetComponent* W = NewObject<UWidgetComponent>(this, *FString::Printf(TEXT("Slice%d"), I));
+		UWidgetComponent* W = CreateDefaultSubobject<UWidgetComponent>(*FString::Printf(TEXT("Slice%d"), I));
 		W->SetupAttachment(Pivot);
 		W->SetWidgetSpace(EWidgetSpace::World);
 		W->SetDrawSize(FVector2D(512, 560));
@@ -157,13 +152,23 @@ void AHoloChamberDisplayActor::Configure(FHoloUIContextRef Context, float Displa
 		W->SetTwoSided(true);
 		W->SetBlendMode(I == 0 ? EWidgetBlendMode::Opaque : EWidgetBlendMode::Transparent);
 		W->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-		W->SetRelativeLocation(FVector(0, 0, DisplayHeightCm + I * 6.0f));
 		W->SetRelativeScale3D(FVector(1.0, 0.25, 0.25));
+		Slices.Add(W);
+	}
+}
+
+void AHoloChamberDisplayActor::Configure(FHoloUIContextRef Context, float DisplayHeightCm)
+{
+	Ctx = Context;
+	BaseRotation = GetActorRotation();
+	for (int32 I = 0; I < Slices.Num(); ++I)
+	{
+		UWidgetComponent* W = Slices[I];
+		// Slices are stacked in depth (towards the viewer along local +X), not vertically.
+		W->SetRelativeLocation(FVector(I * 9.0f, 0, DisplayHeightCm));
 		W->SetRedrawTime(0.5f);
 		TSharedPtr<SHoloImageView> View;
-		W->SetSlateWidget(SNew(SBorder).BorderImage(FHoloUIStyle::White()).BorderBackgroundColor(FLinearColor(0.02f, 0.05f, 0.08f, I == 0 ? 1.0f : 0.25f))[SAssignNew(View, SHoloImageView).ImageSize(440.0f).MaxDisplaySize(256)]);
-		W->RegisterComponent();
-		Slices.Add(W);
+		W->SetSlateWidget(SNew(SBorder).BorderImage(FHoloUIStyle::White()).BorderBackgroundColor(FLinearColor(0.02f, 0.05f, 0.08f, I == 0 ? 1.0f : 0.0f)).ColorAndOpacity(FLinearColor(1, 1, 1, I == 0 ? 1.0f : 0.35f))[SAssignNew(View, SHoloImageView).ImageSize(440.0f).MaxDisplaySize(256)]);
 		Views.Add(View);
 	}
 	Caption->SetRelativeLocation(FVector(0, 0, DisplayHeightCm + 100.0f));
@@ -196,7 +201,7 @@ void AHoloChamberDisplayActor::Refresh()
 		Slices[I]->SetVisibility(bVisible);
 		if (bVisible) { Views[I]->SetProduct(P, Ctx->GetColormap(), holo::viz::EScale::Linear); }
 	}
-	if (!bCinematic) { Pivot->SetRelativeRotation(FRotator::ZeroRotator); }
+	if (!bCinematic) { Pivot->SetRelativeRotation(BaseRotation); }
 	Caption->SetText(FText::FromString(bCinematic
 		? TEXT("Illustrative view of the numerical result (cinematic). Not a physical hologram; data unchanged.")
 		: (P ? FString::Printf(TEXT("%s - scientific view"), *P->Title) : FString(TEXT("Run a simulation to display its result here")))));

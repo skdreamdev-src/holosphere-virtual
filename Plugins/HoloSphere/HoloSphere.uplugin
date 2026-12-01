@@ -15,6 +15,7 @@
 		{ "Name": "HoloWaveOptics", "Type": "Runtime", "LoadingPhase": "Default" },
 		{ "Name": "HoloCGH", "Type": "Runtime", "LoadingPhase": "Default" },
 		{ "Name": "HoloDisplayResearch", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "HoloCompute", "Type": "Runtime", "LoadingPhase": "PostConfigInit" },
 		{ "Name": "HoloDeviceDesigner", "Type": "Runtime", "LoadingPhase": "Default" },
 		{ "Name": "HoloExperiments", "Type": "Runtime", "LoadingPhase": "Default" },
 		{ "Name": "HoloServices", "Type": "Runtime", "LoadingPhase": "Default" },

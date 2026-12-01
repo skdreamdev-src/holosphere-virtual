@@ -12,8 +12,13 @@ You are the senior UE5 architect, C++ and scientific-computing engineer, technic
 - One milestone at a time. Each milestone report covers: files changed, build result, tests, known issues, renders, next milestone.
 - Definition of done: builds, has automated tests, has a working user workflow, handles invalid input, is documented, has provenance/assumptions recorded, is tested in both UX modes, and shows its limitations to users. Compiling is not completion.
 
-## Current state
-- Milestone 00 audit: `Documentation/Audit/MILESTONE_00_AUDIT.md`. Awaiting owner review of the proposed ADRs and questions Q1–Q3 before Milestone 01.
+## Current state (2026-12-01)
+- Owner instruction "go end to end": M01-M11 implemented; Q1-Q3 resolved by defaults (ADR-012: SM5 baseline, desktop first-person lab, package unmodified).
+- Reports: `Documentation/Milestones/MILESTONE_REPORTS.md`, `QA_STATUS.md`; decisions: `Documentation/Architecture/ADR.md`; conventions: `Documentation/Engineering/CODING_CONVENTIONS.md`.
+- Science code is engine-agnostic (`Plugins/HoloSphere/Source/*/Public|Private/Science`, ADR-010) and tested by `Tools/Build/run_standalone_tests.ps1` and as UE automation `HoloSphere.Science.*`.
+- Content pipeline: `Tools/Blender/build_assets.ps1` -> `Art/Models`; `Tools/Audio/synthesize_audio.py` -> `Art/Audio`; `Tools/Unreal/import_content.py` (commandlet) + `finalize_meshes.py` (full editor, `-ExecutePythonScript`); `Tools/Validation/build_asset_registry.py` (licence audit + ThirdPartyNotices).
+- Visual evidence: `UnrealEditor.exe HoloSphereVirtual.uproject -game -RenderOffscreen -HoloScreenshotTour` -> `Saved/HoloSphere/Screenshots`.
+- Open items: clean-machine install test, VR, voice narration, authored master materials, runtime user-mesh import.
 
 ## Environment (verified 2026-11-30)
 - UE 5.8.3 launcher build: `C:\Program Files\Epic Games\UE_5.8`. MSVC 14.44.35229 (VS 2022 Build Tools), Windows SDK 10.0.22621.0.
@@ -22,6 +27,8 @@ You are the senior UE5 architect, C++ and scientific-computing engineer, technic
 - Project paths containing spaces and parentheses build fine.
 
 ## Build / test commands
+- All-in-one: `powershell -ExecutionPolicy Bypass -File Tools/Build/build_and_test.ps1 [-Filter HoloSphere] [-RenderOffscreen]`
+- Package: `powershell -ExecutionPolicy Bypass -File Tools/Build/package.ps1 -Config Shipping` (builds through junction C:\HoloBuild; RunUAT breaks on parentheses in paths)
 - Build: `"C:\Program Files\Epic Games\UE_5.8\Engine\Build\BatchFiles\Build.bat" <Target>Editor Win64 Development -Project="<path>.uproject" -WaitMutex`
 - Automation tests (headless): `"C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "<path>.uproject" -ExecCmds="Automation RunTests <Filter>;Quit" -nullrhi -unattended -nopause -nosplash -NoSound`
 

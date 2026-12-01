@@ -7,6 +7,6 @@ public class HoloServices : ModuleRules
 	public HoloServices(ReadOnlyTargetRules Target) : base(Target)
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
-		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "Json", "HoloCore", "HoloDeviceDesigner", "HoloExperiments" });
+		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "Json", "HoloCore", "HoloDeviceDesigner", "HoloExperiments", "HoloCompute" });
 	}
 }

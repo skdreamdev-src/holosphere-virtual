@@ -8,5 +8,9 @@ public class HoloSphereVirtual : ModuleRules
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine" });
 		PrivateDependencyModuleNames.AddRange(new string[] { "HoloCore", "HoloLaboratory" });
+		// Licence notices and user documentation ship with the package (LICENSES/THIRD_PARTY_ASSET_POLICY.md).
+		RuntimeDependencies.Add("$(ProjectDir)/ThirdPartyNotices.md", StagedFileType.NonUFS);
+		RuntimeDependencies.Add("$(ProjectDir)/Documentation/User/USER_GUIDE.md", StagedFileType.NonUFS);
+		RuntimeDependencies.Add("$(ProjectDir)/Documentation/User/TROUBLESHOOTING.md", StagedFileType.NonUFS);
 	}
 }

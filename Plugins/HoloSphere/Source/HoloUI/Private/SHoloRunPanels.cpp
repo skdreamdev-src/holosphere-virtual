@@ -126,6 +126,8 @@ void SHoloSimulationPanel::Construct(const FArguments& InArgs, FHoloUIContextRef
 			[C]() { return FString::FromInt(C->Experiments->GetRequest().PaddingFactor); }, [C](const FString& V) { C->Experiments->EditRequest().PaddingFactor = FCString::Atoi(*V); C->Project->OnChanged.Broadcast(EHoloProjectChange::Edited); })]
 		+ SScrollBox::Slot()[ChoiceRow(TEXT("Evanescent waves"), { { TEXT("drop"), TEXT("drop") }, { TEXT("keep_decaying"), TEXT("keep (decaying)") } },
 			[C]() { return C->Experiments->GetRequest().EvanescentPolicy; }, [C](const FString& V) { C->Experiments->EditRequest().EvanescentPolicy = V; })]
+		+ SScrollBox::Slot()[ChoiceRow(TEXT("Compute"), { { TEXT("cpu"), TEXT("CPU float64 reference") }, { TEXT("gpu_float32"), TEXT("GPU float32 (angular spectrum, CPU-validated)") } },
+			[C]() { return C->Experiments->GetRequest().ComputeBackend; }, [C](const FString& V) { C->Experiments->EditRequest().ComputeBackend = V; C->Project->OnChanged.Broadcast(EHoloProjectChange::Edited); })]
 		+ SScrollBox::Slot().Padding(0, 6, 0, 2)[HoloUI::Label(T(TEXT("Reproducibility")), false, 10, true)]
 		+ SScrollBox::Slot()[NumberField(TEXT("Random seed"), FString(), FString(), [C]() { return static_cast<double>(C->Experiments->GetRequest().Seed); },
 			[C](double V) { if (V >= 0 && V < 9.0e15) { C->Experiments->EditRequest().Seed = static_cast<int64>(V); return true; } return false; }, TEXT("Seed for random initial phases (CGH); recorded with every run"))]

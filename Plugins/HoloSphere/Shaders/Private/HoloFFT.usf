@@ -1,0 +1,66 @@
+// HOLOSPHERE VIRTUAL - float32 GPU kernels for angular-spectrum propagation (Milestone 06).
+// Stockham radix-2 FFT (natural-order output after log2(N) stages, ping-pong buffers) along rows or columns of an
+// N x N complex field stored row-major as float2 (re, im), plus a complex multiply by a precomputed transfer function.
+// Forward transform: exp(-i 2 pi k n / N), unnormalised; the 1/(N*N) inverse scale is applied in MultiplyCS's caller
+// pass ordering (see HoloComputeModule.cpp). Data layout: explicit float2 conversion on upload (ADR-006).
+
+#include "/Engine/Public/Platform.ush"
+
+StructuredBuffer<float2> Src;
+RWStructuredBuffer<float2> Dst;
+StructuredBuffer<float2> TransferFunction;
+StructuredBuffer<float2> Twiddles; // W_N^j = exp(-i 2 pi j / N), j = 0..N/2-1, computed in double on the CPU
+uint N;        // transform length
+uint P;        // Stockham stage span: 1, 2, 4, ..., N/2
+uint Lines;    // number of independent transforms (N)
+uint Axis;     // 0 = along rows (contiguous), 1 = along columns
+float Sign;    // +1 forward, -1 inverse
+float Scale;   // multiply pass only
+uint Count;    // multiply pass only: N*N
+
+static const float HOLO_PI = 3.14159265358979323846f;
+
+float2 CMul(float2 A, float2 B)
+{
+	return float2(A.x * B.x - A.y * B.y, A.x * B.y + A.y * B.x);
+}
+
+uint Element(uint Line, uint Pos)
+{
+	return Axis == 0 ? Line * N + Pos : Pos * N + Line;
+}
+
+[numthreads(64, 1, 1)]
+void FFTStageCS(uint3 DispatchId : SV_DispatchThreadID)
+{
+	const uint Half = N >> 1;
+	const uint T = DispatchId.x;
+	if (T >= Lines * Half)
+	{
+		return;
+	}
+	const uint Line = T / Half;
+	const uint I = T - Line * Half;
+	const uint K = I & (P - 1);
+	const float2 A = Src[Element(Line, I)];
+	float2 B = Src[Element(Line, I + Half)];
+	// Twiddle exp(-i pi K / P) = W_N^(K N / (2P)); conjugated for the inverse transform. A table avoids the GPU's
+	// low-precision hardware sincos (measured ~2.5e-4 relative error on Intel UHD 630 with sincos).
+	float2 W = Twiddles[K * (N / (2 * P))];
+	W.y *= Sign;
+	B = CMul(B, W);
+	const uint J = (I << 1) - K;
+	Dst[Element(Line, J)] = A + B;
+	Dst[Element(Line, J + P)] = A - B;
+}
+
+[numthreads(64, 1, 1)]
+void MultiplyCS(uint3 DispatchId : SV_DispatchThreadID)
+{
+	const uint T = DispatchId.x;
+	if (T >= Count)
+	{
+		return;
+	}
+	Dst[T] = CMul(Src[T], TransferFunction[T]) * Scale;
+}

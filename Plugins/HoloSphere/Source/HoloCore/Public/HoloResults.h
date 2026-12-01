@@ -78,6 +78,7 @@ struct HOLOCORE_API FHoloRunRequest
 	double PitchM = 8e-6;
 	int32 PaddingFactor = 1;
 	FString EvanescentPolicy = TEXT("drop");
+	FString ComputeBackend = TEXT("cpu");          // cpu (float64 reference) | gpu_float32 (angular spectrum only)
 
 	// Ray tracing
 	int32 MaxInteractionsPerRay = 64;

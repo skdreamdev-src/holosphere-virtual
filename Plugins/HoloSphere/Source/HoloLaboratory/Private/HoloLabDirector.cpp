@@ -3,6 +3,7 @@
 #include "Components/BoxComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/PointLightComponent.h"
+#include "Components/PostProcessComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/TextRenderComponent.h"
 #include "Components/WidgetComponent.h"
@@ -119,6 +120,19 @@ void AHoloLabDirector::BuildEnvironment()
 	{
 		AddMeshComponent(HoloLab::BasicShape(TEXT("Cylinder")), FTransform(FRotator::ZeroRotator, Layout.ChamberLocation + FVector(0, 0, 10), FVector(3.0f, 3.0f, 0.2f)), HoloLab::Tint(this, FLinearColor(0.05f, 0.08f, 0.1f)));
 	}
+	// Unbound post-process: limited auto-exposure range so unlit station screens stay readable next to lit walls;
+	// no bloom in the scientific view (cinematic glow is added by the presentation layer only).
+	UPostProcessComponent* PP = NewObject<UPostProcessComponent>(this);
+	PP->SetupAttachment(RootComponent);
+	PP->bUnbound = true;
+	PP->Settings.bOverride_AutoExposureMinBrightness = true;
+	PP->Settings.AutoExposureMinBrightness = -1.0f;
+	PP->Settings.bOverride_AutoExposureMaxBrightness = true;
+	PP->Settings.AutoExposureMaxBrightness = 1.5f;
+	PP->Settings.bOverride_BloomIntensity = true;
+	PP->Settings.BloomIntensity = 0.15f;
+	PP->RegisterComponent();
+	EnvironmentComponents.Add(PP);
 	// Lights (movable; no baked lighting, ADR-002).
 	for (const FHoloLabLayout::FLight& L : Layout.Lights)
 	{
