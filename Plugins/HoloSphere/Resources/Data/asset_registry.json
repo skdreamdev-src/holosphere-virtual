@@ -258,6 +258,23 @@
       "verification_notes": "Validation PASSED (20/20 gates; see validation.json). Original HOLOSPHERE design; no brand marks or text logos; markings are procedural geometry. UE import test pending (Blender re-import verified)."
     },
     {
+      "asset_id": "HV_MAT_BREADBOARD",
+      "asset_name": "MI_HV_Breadboard",
+      "asset_type": "material",
+      "source_type": "original",
+      "source_url": "",
+      "creator": "HOLOSPHERE VIRTUAL project (Unreal Python script)",
+      "license_id": "Project-Original",
+      "license_url": "",
+      "attribution_required": false,
+      "attribution_text": "",
+      "date_verified_utc": "2026-12-01T00:00:00Z",
+      "local_source_file": "Tools/Unreal/build_materials.py",
+      "ue_asset_path": "/Game/Materials/MI_HV_Breadboard",
+      "caption_or_transcript": "",
+      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); textured surfaces use the project's own procedural textures; no external content."
+    },
+    {
       "asset_id": "HV_MAT_CHAMBERGLASS",
       "asset_name": "MI_HV_ChamberGlass",
       "asset_type": "material",
@@ -272,7 +289,7 @@
       "local_source_file": "Tools/Unreal/build_materials.py",
       "ue_asset_path": "/Game/Materials/MI_HV_ChamberGlass",
       "caption_or_transcript": "",
-      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); no textures or external content."
+      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); textured surfaces use the project's own procedural textures; no external content."
     },
     {
       "asset_id": "HV_MAT_COATEDGLASS",
@@ -289,7 +306,7 @@
       "local_source_file": "Tools/Unreal/build_materials.py",
       "ue_asset_path": "/Game/Materials/MI_HV_CoatedGlass",
       "caption_or_transcript": "",
-      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); no textures or external content."
+      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); textured surfaces use the project's own procedural textures; no external content."
     },
     {
       "asset_id": "HV_MAT_COOLWHITECERAMIC",
@@ -306,7 +323,7 @@
       "local_source_file": "Tools/Unreal/build_materials.py",
       "ue_asset_path": "/Game/Materials/MI_HV_CoolWhiteCeramic",
       "caption_or_transcript": "",
-      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); no textures or external content."
+      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); textured surfaces use the project's own procedural textures; no external content."
     },
     {
       "asset_id": "HV_MAT_EMISSIVEAMBER",
@@ -323,7 +340,7 @@
       "local_source_file": "Tools/Unreal/build_materials.py",
       "ue_asset_path": "/Game/Materials/MI_HV_EmissiveAmber",
       "caption_or_transcript": "",
-      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); no textures or external content."
+      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); textured surfaces use the project's own procedural textures; no external content."
     },
     {
       "asset_id": "HV_MAT_EMISSIVECYAN",
@@ -340,7 +357,7 @@
       "local_source_file": "Tools/Unreal/build_materials.py",
       "ue_asset_path": "/Game/Materials/MI_HV_EmissiveCyan",
       "caption_or_transcript": "",
-      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); no textures or external content."
+      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); textured surfaces use the project's own procedural textures; no external content."
     },
     {
       "asset_id": "HV_MAT_EMISSIVEWHITE",
@@ -357,7 +374,7 @@
       "local_source_file": "Tools/Unreal/build_materials.py",
       "ue_asset_path": "/Game/Materials/MI_HV_EmissiveWhite",
       "caption_or_transcript": "",
-      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); no textures or external content."
+      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); textured surfaces use the project's own procedural textures; no external content."
     },
     {
       "asset_id": "HV_MAT_FABRIC",
@@ -374,7 +391,7 @@
       "local_source_file": "Tools/Unreal/build_materials.py",
       "ue_asset_path": "/Game/Materials/MI_HV_Fabric",
       "caption_or_transcript": "",
-      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); no textures or external content."
+      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); textured surfaces use the project's own procedural textures; no external content."
     },
     {
       "asset_id": "HV_MAT_FLOORRESIN",
@@ -391,7 +408,7 @@
       "local_source_file": "Tools/Unreal/build_materials.py",
       "ue_asset_path": "/Game/Materials/MI_HV_FloorResin",
       "caption_or_transcript": "",
-      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); no textures or external content."
+      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); textured surfaces use the project's own procedural textures; no external content."
     },
     {
       "asset_id": "HV_MAT_GRAPHITEANODIZED",
@@ -408,7 +425,7 @@
       "local_source_file": "Tools/Unreal/build_materials.py",
       "ue_asset_path": "/Game/Materials/MI_HV_GraphiteAnodized",
       "caption_or_transcript": "",
-      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); no textures or external content."
+      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); textured surfaces use the project's own procedural textures; no external content."
     },
     {
       "asset_id": "HV_MAT_GRATINGSURFACE",
@@ -425,7 +442,7 @@
       "local_source_file": "Tools/Unreal/build_materials.py",
       "ue_asset_path": "/Game/Materials/MI_HV_GratingSurface",
       "caption_or_transcript": "",
-      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); no textures or external content."
+      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); textured surfaces use the project's own procedural textures; no external content."
     },
     {
       "asset_id": "HV_MAT_HOLOVOLUME",
@@ -442,7 +459,7 @@
       "local_source_file": "Tools/Unreal/build_materials.py",
       "ue_asset_path": "/Game/Materials/MI_HV_HoloVolume",
       "caption_or_transcript": "",
-      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); no textures or external content."
+      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); textured surfaces use the project's own procedural textures; no external content."
     },
     {
       "asset_id": "HV_MAT_INSTRUMENTGRAY",
@@ -459,7 +476,7 @@
       "local_source_file": "Tools/Unreal/build_materials.py",
       "ue_asset_path": "/Game/Materials/MI_HV_InstrumentGray",
       "caption_or_transcript": "",
-      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); no textures or external content."
+      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); textured surfaces use the project's own procedural textures; no external content."
     },
     {
       "asset_id": "HV_MAT_MARKINGAMBER",
@@ -476,7 +493,7 @@
       "local_source_file": "Tools/Unreal/build_materials.py",
       "ue_asset_path": "/Game/Materials/MI_HV_MarkingAmber",
       "caption_or_transcript": "",
-      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); no textures or external content."
+      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); textured surfaces use the project's own procedural textures; no external content."
     },
     {
       "asset_id": "HV_MAT_MARKINGDARK",
@@ -493,7 +510,7 @@
       "local_source_file": "Tools/Unreal/build_materials.py",
       "ue_asset_path": "/Game/Materials/MI_HV_MarkingDark",
       "caption_or_transcript": "",
-      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); no textures or external content."
+      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); textured surfaces use the project's own procedural textures; no external content."
     },
     {
       "asset_id": "HV_MAT_MARKINGWHITE",
@@ -510,7 +527,7 @@
       "local_source_file": "Tools/Unreal/build_materials.py",
       "ue_asset_path": "/Game/Materials/MI_HV_MarkingWhite",
       "caption_or_transcript": "",
-      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); no textures or external content."
+      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); textured surfaces use the project's own procedural textures; no external content."
     },
     {
       "asset_id": "HV_MAT_MATTEPOLYMER",
@@ -527,7 +544,7 @@
       "local_source_file": "Tools/Unreal/build_materials.py",
       "ue_asset_path": "/Game/Materials/MI_HV_MattePolymer",
       "caption_or_transcript": "",
-      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); no textures or external content."
+      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); textured surfaces use the project's own procedural textures; no external content."
     },
     {
       "asset_id": "HV_MAT_MIRRORCOATING",
@@ -544,7 +561,7 @@
       "local_source_file": "Tools/Unreal/build_materials.py",
       "ue_asset_path": "/Game/Materials/MI_HV_MirrorCoating",
       "caption_or_transcript": "",
-      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); no textures or external content."
+      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); textured surfaces use the project's own procedural textures; no external content."
     },
     {
       "asset_id": "HV_MAT_OBSERVATIONSCREEN",
@@ -561,7 +578,7 @@
       "local_source_file": "Tools/Unreal/build_materials.py",
       "ue_asset_path": "/Game/Materials/MI_HV_ObservationScreen",
       "caption_or_transcript": "",
-      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); no textures or external content."
+      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); textured surfaces use the project's own procedural textures; no external content."
     },
     {
       "asset_id": "HV_MAT_OPTICALBLACK",
@@ -578,7 +595,7 @@
       "local_source_file": "Tools/Unreal/build_materials.py",
       "ue_asset_path": "/Game/Materials/MI_HV_OpticalBlack",
       "caption_or_transcript": "",
-      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); no textures or external content."
+      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); textured surfaces use the project's own procedural textures; no external content."
     },
     {
       "asset_id": "HV_MAT_RUBBER",
@@ -595,7 +612,7 @@
       "local_source_file": "Tools/Unreal/build_materials.py",
       "ue_asset_path": "/Game/Materials/MI_HV_Rubber",
       "caption_or_transcript": "",
-      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); no textures or external content."
+      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); textured surfaces use the project's own procedural textures; no external content."
     },
     {
       "asset_id": "HV_MAT_SLMACTIVEAREA",
@@ -612,7 +629,7 @@
       "local_source_file": "Tools/Unreal/build_materials.py",
       "ue_asset_path": "/Game/Materials/MI_HV_SLMActiveArea",
       "caption_or_transcript": "",
-      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); no textures or external content."
+      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); textured surfaces use the project's own procedural textures; no external content."
     },
     {
       "asset_id": "HV_MAT_SCREEN",
@@ -629,7 +646,7 @@
       "local_source_file": "Tools/Unreal/build_materials.py",
       "ue_asset_path": "/Game/Materials/MI_HV_Screen",
       "caption_or_transcript": "",
-      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); no textures or external content."
+      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); textured surfaces use the project's own procedural textures; no external content."
     },
     {
       "asset_id": "HV_MAT_SENSORDIE",
@@ -646,7 +663,7 @@
       "local_source_file": "Tools/Unreal/build_materials.py",
       "ue_asset_path": "/Game/Materials/MI_HV_SensorDie",
       "caption_or_transcript": "",
-      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); no textures or external content."
+      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); textured surfaces use the project's own procedural textures; no external content."
     },
     {
       "asset_id": "HV_MAT_SPLITTERCOATING",
@@ -663,7 +680,7 @@
       "local_source_file": "Tools/Unreal/build_materials.py",
       "ue_asset_path": "/Game/Materials/MI_HV_SplitterCoating",
       "caption_or_transcript": "",
-      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); no textures or external content."
+      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); textured surfaces use the project's own procedural textures; no external content."
     },
     {
       "asset_id": "HV_MAT_WALLCOMPOSITE",
@@ -680,7 +697,7 @@
       "local_source_file": "Tools/Unreal/build_materials.py",
       "ue_asset_path": "/Game/Materials/MI_HV_WallComposite",
       "caption_or_transcript": "",
-      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); no textures or external content."
+      "verification_notes": "Instance with parameters from the Blender palette (Tools/Blender/hv_lib.py MATERIALS); textured surfaces use the project's own procedural textures; no external content."
     },
     {
       "asset_id": "HV_MAT_MASTER_GLASS_MASTER",
@@ -715,6 +732,227 @@
       "ue_asset_path": "/Game/Materials/M_HV_Master_Opaque",
       "caption_or_transcript": "",
       "verification_notes": "Master material: flat PBR parameters (base colour, metallic, roughness, emissive); no textures or external content."
+    },
+    {
+      "asset_id": "HV_MAT_MASTER_TEXTURED_MASTER",
+      "asset_name": "M_HV_Master_Textured",
+      "asset_type": "material",
+      "source_type": "original",
+      "source_url": "",
+      "creator": "HOLOSPHERE VIRTUAL project (Unreal Python script)",
+      "license_id": "Project-Original",
+      "license_url": "",
+      "attribution_required": false,
+      "attribution_text": "",
+      "date_verified_utc": "2026-12-01T00:00:00Z",
+      "local_source_file": "Tools/Unreal/build_materials.py",
+      "ue_asset_path": "/Game/Materials/M_HV_Master_Textured",
+      "caption_or_transcript": "",
+      "verification_notes": "Master material: PBR parameters plus world-aligned (triplanar) mask and normal textures from Content/Textures (project-original, Tools/Textures/generate_textures.py); no external content."
+    },
+    {
+      "asset_id": "HV_TEX_RESINFLOOR_M",
+      "asset_name": "T_HV_ResinFloor_M",
+      "asset_type": "texture",
+      "source_type": "original",
+      "source_url": "",
+      "creator": "HOLOSPHERE VIRTUAL project (procedural, Python/numpy)",
+      "license_id": "Project-Original",
+      "license_url": "",
+      "attribution_required": false,
+      "attribution_text": "",
+      "date_verified_utc": "2026-12-01T00:00:00Z",
+      "local_source_file": "Art/Textures/T_HV_ResinFloor_M.png",
+      "ue_asset_path": "/Game/Textures/T_HV_ResinFloor_M",
+      "caption_or_transcript": "",
+      "verification_notes": "Dark resin floor: mottling, orange peel, sparse light aggregate flecks; tile 200 cm; generated deterministically by Tools/Textures/generate_textures.py (sha256 080695ef1e7d0387); no photographs or external content."
+    },
+    {
+      "asset_id": "HV_TEX_RESINFLOOR_N",
+      "asset_name": "T_HV_ResinFloor_N",
+      "asset_type": "texture",
+      "source_type": "original",
+      "source_url": "",
+      "creator": "HOLOSPHERE VIRTUAL project (procedural, Python/numpy)",
+      "license_id": "Project-Original",
+      "license_url": "",
+      "attribution_required": false,
+      "attribution_text": "",
+      "date_verified_utc": "2026-12-01T00:00:00Z",
+      "local_source_file": "Art/Textures/T_HV_ResinFloor_N.png",
+      "ue_asset_path": "/Game/Textures/T_HV_ResinFloor_N",
+      "caption_or_transcript": "",
+      "verification_notes": "Dark resin floor: mottling, orange peel, sparse light aggregate flecks; tile 200 cm; generated deterministically by Tools/Textures/generate_textures.py (sha256 2fcf31d041588cf6); no photographs or external content."
+    },
+    {
+      "asset_id": "HV_TEX_WALLCOMPOSITE_M",
+      "asset_name": "T_HV_WallComposite_M",
+      "asset_type": "texture",
+      "source_type": "original",
+      "source_url": "",
+      "creator": "HOLOSPHERE VIRTUAL project (procedural, Python/numpy)",
+      "license_id": "Project-Original",
+      "license_url": "",
+      "attribution_required": false,
+      "attribution_text": "",
+      "date_verified_utc": "2026-12-01T00:00:00Z",
+      "local_source_file": "Art/Textures/T_HV_WallComposite_M.png",
+      "ue_asset_path": "/Game/Textures/T_HV_WallComposite_M",
+      "caption_or_transcript": "",
+      "verification_notes": "Composite wall panel: fine fibre grain, gentle waviness; tile 120 cm; generated deterministically by Tools/Textures/generate_textures.py (sha256 2580ab50ede5ec65); no photographs or external content."
+    },
+    {
+      "asset_id": "HV_TEX_WALLCOMPOSITE_N",
+      "asset_name": "T_HV_WallComposite_N",
+      "asset_type": "texture",
+      "source_type": "original",
+      "source_url": "",
+      "creator": "HOLOSPHERE VIRTUAL project (procedural, Python/numpy)",
+      "license_id": "Project-Original",
+      "license_url": "",
+      "attribution_required": false,
+      "attribution_text": "",
+      "date_verified_utc": "2026-12-01T00:00:00Z",
+      "local_source_file": "Art/Textures/T_HV_WallComposite_N.png",
+      "ue_asset_path": "/Game/Textures/T_HV_WallComposite_N",
+      "caption_or_transcript": "",
+      "verification_notes": "Composite wall panel: fine fibre grain, gentle waviness; tile 120 cm; generated deterministically by Tools/Textures/generate_textures.py (sha256 f9fdb7bf27183608); no photographs or external content."
+    },
+    {
+      "asset_id": "HV_TEX_BRUSHEDMETAL_M",
+      "asset_name": "T_HV_BrushedMetal_M",
+      "asset_type": "texture",
+      "source_type": "original",
+      "source_url": "",
+      "creator": "HOLOSPHERE VIRTUAL project (procedural, Python/numpy)",
+      "license_id": "Project-Original",
+      "license_url": "",
+      "attribution_required": false,
+      "attribution_text": "",
+      "date_verified_utc": "2026-12-01T00:00:00Z",
+      "local_source_file": "Art/Textures/T_HV_BrushedMetal_M.png",
+      "ue_asset_path": "/Game/Textures/T_HV_BrushedMetal_M",
+      "caption_or_transcript": "",
+      "verification_notes": "Brushed / bead-blasted anodised aluminium: directional streaks; tile 20 cm; generated deterministically by Tools/Textures/generate_textures.py (sha256 f66e5e47cd571764); no photographs or external content."
+    },
+    {
+      "asset_id": "HV_TEX_BRUSHEDMETAL_N",
+      "asset_name": "T_HV_BrushedMetal_N",
+      "asset_type": "texture",
+      "source_type": "original",
+      "source_url": "",
+      "creator": "HOLOSPHERE VIRTUAL project (procedural, Python/numpy)",
+      "license_id": "Project-Original",
+      "license_url": "",
+      "attribution_required": false,
+      "attribution_text": "",
+      "date_verified_utc": "2026-12-01T00:00:00Z",
+      "local_source_file": "Art/Textures/T_HV_BrushedMetal_N.png",
+      "ue_asset_path": "/Game/Textures/T_HV_BrushedMetal_N",
+      "caption_or_transcript": "",
+      "verification_notes": "Brushed / bead-blasted anodised aluminium: directional streaks; tile 20 cm; generated deterministically by Tools/Textures/generate_textures.py (sha256 217002cba049416f); no photographs or external content."
+    },
+    {
+      "asset_id": "HV_TEX_POLYMER_M",
+      "asset_name": "T_HV_Polymer_M",
+      "asset_type": "texture",
+      "source_type": "original",
+      "source_url": "",
+      "creator": "HOLOSPHERE VIRTUAL project (procedural, Python/numpy)",
+      "license_id": "Project-Original",
+      "license_url": "",
+      "attribution_required": false,
+      "attribution_text": "",
+      "date_verified_utc": "2026-12-01T00:00:00Z",
+      "local_source_file": "Art/Textures/T_HV_Polymer_M.png",
+      "ue_asset_path": "/Game/Textures/T_HV_Polymer_M",
+      "caption_or_transcript": "",
+      "verification_notes": "Moulded polymer / rubber stipple; tile 8 cm; generated deterministically by Tools/Textures/generate_textures.py (sha256 453e0b7cdd5d1f91); no photographs or external content."
+    },
+    {
+      "asset_id": "HV_TEX_POLYMER_N",
+      "asset_name": "T_HV_Polymer_N",
+      "asset_type": "texture",
+      "source_type": "original",
+      "source_url": "",
+      "creator": "HOLOSPHERE VIRTUAL project (procedural, Python/numpy)",
+      "license_id": "Project-Original",
+      "license_url": "",
+      "attribution_required": false,
+      "attribution_text": "",
+      "date_verified_utc": "2026-12-01T00:00:00Z",
+      "local_source_file": "Art/Textures/T_HV_Polymer_N.png",
+      "ue_asset_path": "/Game/Textures/T_HV_Polymer_N",
+      "caption_or_transcript": "",
+      "verification_notes": "Moulded polymer / rubber stipple; tile 8 cm; generated deterministically by Tools/Textures/generate_textures.py (sha256 166c313a0b0ff66b); no photographs or external content."
+    },
+    {
+      "asset_id": "HV_TEX_FABRIC_M",
+      "asset_name": "T_HV_Fabric_M",
+      "asset_type": "texture",
+      "source_type": "original",
+      "source_url": "",
+      "creator": "HOLOSPHERE VIRTUAL project (procedural, Python/numpy)",
+      "license_id": "Project-Original",
+      "license_url": "",
+      "attribution_required": false,
+      "attribution_text": "",
+      "date_verified_utc": "2026-12-01T00:00:00Z",
+      "local_source_file": "Art/Textures/T_HV_Fabric_M.png",
+      "ue_asset_path": "/Game/Textures/T_HV_Fabric_M",
+      "caption_or_transcript": "",
+      "verification_notes": "Plain-weave upholstery fabric, 32 threads per tile; tile 4 cm; generated deterministically by Tools/Textures/generate_textures.py (sha256 7731cc69344ed9a5); no photographs or external content."
+    },
+    {
+      "asset_id": "HV_TEX_FABRIC_N",
+      "asset_name": "T_HV_Fabric_N",
+      "asset_type": "texture",
+      "source_type": "original",
+      "source_url": "",
+      "creator": "HOLOSPHERE VIRTUAL project (procedural, Python/numpy)",
+      "license_id": "Project-Original",
+      "license_url": "",
+      "attribution_required": false,
+      "attribution_text": "",
+      "date_verified_utc": "2026-12-01T00:00:00Z",
+      "local_source_file": "Art/Textures/T_HV_Fabric_N.png",
+      "ue_asset_path": "/Game/Textures/T_HV_Fabric_N",
+      "caption_or_transcript": "",
+      "verification_notes": "Plain-weave upholstery fabric, 32 threads per tile; tile 4 cm; generated deterministically by Tools/Textures/generate_textures.py (sha256 b2b5038eed7b6894); no photographs or external content."
+    },
+    {
+      "asset_id": "HV_TEX_BREADBOARD_M",
+      "asset_name": "T_HV_Breadboard_M",
+      "asset_type": "texture",
+      "source_type": "original",
+      "source_url": "",
+      "creator": "HOLOSPHERE VIRTUAL project (procedural, Python/numpy)",
+      "license_id": "Project-Original",
+      "license_url": "",
+      "attribution_required": false,
+      "attribution_text": "",
+      "date_verified_utc": "2026-12-01T00:00:00Z",
+      "local_source_file": "Art/Textures/T_HV_Breadboard_M.png",
+      "ue_asset_path": "/Game/Textures/T_HV_Breadboard_M",
+      "caption_or_transcript": "",
+      "verification_notes": "Optical breadboard top: M6 clearance holes (6.6 mm) on a 25 mm grid, 0.6 mm chamfer; tile 10.0 cm; generated deterministically by Tools/Textures/generate_textures.py (sha256 476da8f8afdefb64); no photographs or external content."
+    },
+    {
+      "asset_id": "HV_TEX_BREADBOARD_N",
+      "asset_name": "T_HV_Breadboard_N",
+      "asset_type": "texture",
+      "source_type": "original",
+      "source_url": "",
+      "creator": "HOLOSPHERE VIRTUAL project (procedural, Python/numpy)",
+      "license_id": "Project-Original",
+      "license_url": "",
+      "attribution_required": false,
+      "attribution_text": "",
+      "date_verified_utc": "2026-12-01T00:00:00Z",
+      "local_source_file": "Art/Textures/T_HV_Breadboard_N.png",
+      "ue_asset_path": "/Game/Textures/T_HV_Breadboard_N",
+      "caption_or_transcript": "",
+      "verification_notes": "Optical breadboard top: M6 clearance holes (6.6 mm) on a 25 mm grid, 0.6 mm chamfer; tile 10.0 cm; generated deterministically by Tools/Textures/generate_textures.py (sha256 0398cb597cbe87f1); no photographs or external content."
     },
     {
       "asset_id": "HV_AUD_AMB_RoomTone",
@@ -1259,6 +1497,142 @@
       "ue_asset_path": "/Game/Audio/Music/HV_AUD_MUS_ResearchThemeB",
       "caption_or_transcript": "[Calm ambient music]",
       "verification_notes": "Normalised to -30.0 LUFS integrated (ITU-R BS.1770-4, gated). Measured from the 16-bit file: integrated -30.00 LUFS, short-term max -29.09 LUFS, momentary max -27.76 LUFS, true peak -19.10 dBTP (4x oversampled), sample peak -19.10 dBFS, DC -162.4 dBFS. TPDF-dithered."
+    },
+    {
+      "asset_id": "HV_VOICE_TOUR_01",
+      "asset_name": "tour_step_1.wav",
+      "asset_type": "voice",
+      "source_type": "original",
+      "source_url": "",
+      "creator": "HOLOSPHERE VIRTUAL project (offline text-to-speech)",
+      "license_id": "Project-Original",
+      "license_url": "",
+      "attribution_required": false,
+      "attribution_text": "Narration: synthetic voice generated offline with Piper 1.8.0 (OHF-Voice, GPL-3.0-or-later) and the en_US-mike-medium voice (rhasspy/piper-voices, MIT; trained on the CC0 Nabu Casa voice dataset). Attribution is a courtesy, not a requirement.",
+      "date_verified_utc": "2026-12-01T00:00:00Z",
+      "local_source_file": "Art/Audio/Voice/tour_step_1.wav",
+      "ue_asset_path": "",
+      "caption_or_transcript": "Welcome to the HOLOSPHERE research laboratory. Everything here is a simulation; no physical device is modelled.",
+      "verification_notes": "Synthetic voice (en_US-mike-medium, Piper), not a recording of a person; staged as a plain WAV file and played only when the user has no recording of their own for this step; 6.23 s, -20.0 LUFS; sha256 2f515ccafdc30353. Licence evidence in voice_provenance.json."
+    },
+    {
+      "asset_id": "HV_VOICE_TOUR_02",
+      "asset_name": "tour_step_2.wav",
+      "asset_type": "voice",
+      "source_type": "original",
+      "source_url": "",
+      "creator": "HOLOSPHERE VIRTUAL project (offline text-to-speech)",
+      "license_id": "Project-Original",
+      "license_url": "",
+      "attribution_required": false,
+      "attribution_text": "Narration: synthetic voice generated offline with Piper 1.8.0 (OHF-Voice, GPL-3.0-or-later) and the en_US-mike-medium voice (rhasspy/piper-voices, MIT; trained on the CC0 Nabu Casa voice dataset). Attribution is a courtesy, not a requirement.",
+      "date_verified_utc": "2026-12-01T00:00:00Z",
+      "local_source_file": "Art/Audio/Voice/tour_step_2.wav",
+      "ue_asset_path": "",
+      "caption_or_transcript": "The optical bench shows the open project's components at true scale. Edits here and on the desktop are the same edits.",
+      "verification_notes": "Synthetic voice (en_US-mike-medium, Piper), not a recording of a person; staged as a plain WAV file and played only when the user has no recording of their own for this step; 6.70 s, -20.0 LUFS; sha256 e135508c11033789. Licence evidence in voice_provenance.json."
+    },
+    {
+      "asset_id": "HV_VOICE_TOUR_03",
+      "asset_name": "tour_step_3.wav",
+      "asset_type": "voice",
+      "source_type": "original",
+      "source_url": "",
+      "creator": "HOLOSPHERE VIRTUAL project (offline text-to-speech)",
+      "license_id": "Project-Original",
+      "license_url": "",
+      "attribution_required": false,
+      "attribution_text": "Narration: synthetic voice generated offline with Piper 1.8.0 (OHF-Voice, GPL-3.0-or-later) and the en_US-mike-medium voice (rhasspy/piper-voices, MIT; trained on the CC0 Nabu Casa voice dataset). Attribution is a courtesy, not a requirement.",
+      "date_verified_utc": "2026-12-01T00:00:00Z",
+      "local_source_file": "Art/Audio/Voice/tour_step_3.wav",
+      "ue_asset_path": "",
+      "caption_or_transcript": "The central chamber displays the latest result. In cinematic view the stacked slices are illustrative only; the data are unchanged.",
+      "verification_notes": "Synthetic voice (en_US-mike-medium, Piper), not a recording of a person; staged as a plain WAV file and played only when the user has no recording of their own for this step; 7.39 s, -20.0 LUFS; sha256 45afc403b0d0ea90. Licence evidence in voice_provenance.json."
+    },
+    {
+      "asset_id": "HV_VOICE_TOUR_04",
+      "asset_name": "tour_step_4.wav",
+      "asset_type": "voice",
+      "source_type": "original",
+      "source_url": "",
+      "creator": "HOLOSPHERE VIRTUAL project (offline text-to-speech)",
+      "license_id": "Project-Original",
+      "license_url": "",
+      "attribution_required": false,
+      "attribution_text": "Narration: synthetic voice generated offline with Piper 1.8.0 (OHF-Voice, GPL-3.0-or-later) and the en_US-mike-medium voice (rhasspy/piper-voices, MIT; trained on the CC0 Nabu Casa voice dataset). Attribution is a courtesy, not a requirement.",
+      "date_verified_utc": "2026-12-01T00:00:00Z",
+      "local_source_file": "Art/Audio/Voice/tour_step_4.wav",
+      "ue_asset_path": "",
+      "caption_or_transcript": "The wave-optics station shows field images, profiles, metrics and whether the run agrees with its analytical reference.",
+      "verification_notes": "Synthetic voice (en_US-mike-medium, Piper), not a recording of a person; staged as a plain WAV file and played only when the user has no recording of their own for this step; 6.28 s, -20.0 LUFS; sha256 a1df3ce3e5e05831. Licence evidence in voice_provenance.json."
+    },
+    {
+      "asset_id": "HV_VOICE_TOUR_05",
+      "asset_name": "tour_step_5.wav",
+      "asset_type": "voice",
+      "source_type": "original",
+      "source_url": "",
+      "creator": "HOLOSPHERE VIRTUAL project (offline text-to-speech)",
+      "license_id": "Project-Original",
+      "license_url": "",
+      "attribution_required": false,
+      "attribution_text": "Narration: synthetic voice generated offline with Piper 1.8.0 (OHF-Voice, GPL-3.0-or-later) and the en_US-mike-medium voice (rhasspy/piper-voices, MIT; trained on the CC0 Nabu Casa voice dataset). Attribution is a courtesy, not a requirement.",
+      "date_verified_utc": "2026-12-01T00:00:00Z",
+      "local_source_file": "Art/Audio/Voice/tour_step_5.wav",
+      "ue_asset_path": "",
+      "caption_or_transcript": "The CGH studio computes phase-only holograms and reconstructs them numerically. Numerical quality does not prove physical correctness.",
+      "verification_notes": "Synthetic voice (en_US-mike-medium, Piper), not a recording of a person; staged as a plain WAV file and played only when the user has no recording of their own for this step; 8.06 s, -20.0 LUFS; sha256 0958d09cb3c440f2. Licence evidence in voice_provenance.json."
+    },
+    {
+      "asset_id": "HV_VOICE_TOUR_06",
+      "asset_name": "tour_step_6.wav",
+      "asset_type": "voice",
+      "source_type": "original",
+      "source_url": "",
+      "creator": "HOLOSPHERE VIRTUAL project (offline text-to-speech)",
+      "license_id": "Project-Original",
+      "license_url": "",
+      "attribution_required": false,
+      "attribution_text": "Narration: synthetic voice generated offline with Piper 1.8.0 (OHF-Voice, GPL-3.0-or-later) and the en_US-mike-medium voice (rhasspy/piper-voices, MIT; trained on the CC0 Nabu Casa voice dataset). Attribution is a courtesy, not a requirement.",
+      "date_verified_utc": "2026-12-01T00:00:00Z",
+      "local_source_file": "Art/Audio/Voice/tour_step_6.wav",
+      "ue_asset_path": "",
+      "caption_or_transcript": "The analysis station runs parameter sweeps; every point is recorded as its own reproducible experiment.",
+      "verification_notes": "Synthetic voice (en_US-mike-medium, Piper), not a recording of a person; staged as a plain WAV file and played only when the user has no recording of their own for this step; 5.74 s, -20.0 LUFS; sha256 fd78406b542f04e6. Licence evidence in voice_provenance.json."
+    },
+    {
+      "asset_id": "HV_VOICE_TOUR_07",
+      "asset_name": "tour_step_7.wav",
+      "asset_type": "voice",
+      "source_type": "original",
+      "source_url": "",
+      "creator": "HOLOSPHERE VIRTUAL project (offline text-to-speech)",
+      "license_id": "Project-Original",
+      "license_url": "",
+      "attribution_required": false,
+      "attribution_text": "Narration: synthetic voice generated offline with Piper 1.8.0 (OHF-Voice, GPL-3.0-or-later) and the en_US-mike-medium voice (rhasspy/piper-voices, MIT; trained on the CC0 Nabu Casa voice dataset). Attribution is a courtesy, not a requirement.",
+      "date_verified_utc": "2026-12-01T00:00:00Z",
+      "local_source_file": "Art/Audio/Voice/tour_step_7.wav",
+      "ue_asset_path": "",
+      "caption_or_transcript": "The archive keeps every run with its settings, seeds, hashes and validation state, and exports reports.",
+      "verification_notes": "Synthetic voice (en_US-mike-medium, Piper), not a recording of a person; staged as a plain WAV file and played only when the user has no recording of their own for this step; 6.53 s, -20.0 LUFS; sha256 a733bfe1115d0e25. Licence evidence in voice_provenance.json."
+    },
+    {
+      "asset_id": "HV_VOICE_TOUR_08",
+      "asset_name": "tour_step_8.wav",
+      "asset_type": "voice",
+      "source_type": "original",
+      "source_url": "",
+      "creator": "HOLOSPHERE VIRTUAL project (offline text-to-speech)",
+      "license_id": "Project-Original",
+      "license_url": "",
+      "attribution_required": false,
+      "attribution_text": "Narration: synthetic voice generated offline with Piper 1.8.0 (OHF-Voice, GPL-3.0-or-later) and the en_US-mike-medium voice (rhasspy/piper-voices, MIT; trained on the CC0 Nabu Casa voice dataset). Attribution is a courtesy, not a requirement.",
+      "date_verified_utc": "2026-12-01T00:00:00Z",
+      "local_source_file": "Art/Audio/Voice/tour_step_8.wav",
+      "ue_asset_path": "",
+      "caption_or_transcript": "Demonstration complete. The scientific view is restored. Press P to replay, or F2 to return to the desktop.",
+      "verification_notes": "Synthetic voice (en_US-mike-medium, Piper), not a recording of a person; staged as a plain WAV file and played only when the user has no recording of their own for this step; 7.33 s, -20.0 LUFS; sha256 c90edd6c52e913db. Licence evidence in voice_provenance.json."
     },
     {
       "asset_id": "HV_DATA_COLORMAP_VIRIDIS_INFERNO",

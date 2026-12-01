@@ -9,7 +9,7 @@ public class HoloTests : ModuleRules
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 		FPSemantics = FPSemanticsMode.Precise; // ADR-011
 		PrivateDependencyModuleNames.AddRange(new string[] {
-			"Core", "CoreUObject", "Engine", "Json",
+			"Core", "CoreUObject", "Engine", "InputCore", "Json",
 			"HoloCore", "HoloOptics", "HoloWaveOptics", "HoloCGH", "HoloDisplayResearch", "HoloDeviceDesigner", "HoloServices", "HoloVisualization", "HoloExperiments", "HoloUI", "HoloAudio", "HoloLaboratory", "HoloCompute", "Slate", "SlateCore", "RHI"
 		});
 	}

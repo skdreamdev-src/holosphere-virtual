@@ -30,7 +30,15 @@ Implements SCIENCE/LIMITATIONS_AND_ASSUMPTIONS.md. The same information is shown
 - Phase is always shown with a cyclic constant-lightness map over (−π, π].
 - Cinematic view (glow, pulsing beams, chamber depth slices) is illustrative and never changes data; it is disabled by low effects / reduced motion.
 - A user-imported 3D model (Inspector → Custom 3D model) is a visual only. Solvers keep the component's catalogue model (thin lens, aperture, sensor plane …), so the geometry of an imported model never enters a calculation. This is stated in the Inspector and in the attach message.
-- Narration audio is optional and user-supplied; the captions are the reference content.
+- Imported models (OBJ, glTF 2.0, binary FBX): geometry only, so materials, textures, animation and skinning are ignored.
+  - Not read: ASCII or pre-2011 FBX, glTF with Draco/meshopt compression or sparse accessors.
+  - FBX inherit types other than the default parent × child multiplication are approximated by that multiplication.
+- Narration: the captions are the reference content.
+  - The bundled voice is synthetic (Piper, CC0-trained voice model) and English only; there is no language selection yet.
+  - It has been checked by automatic transcription (1.4 % word error rate) but not by a human listening pass.
+- Laboratory surface textures are procedural and illustrative (no measured materials); they never affect results.
+- VR mode (OpenXR) has been tested without a headset only: rig switching, pointer logic, captions, refusal and input mappings are automated, but rendering, comfort and controller input in a real headset are not verified.
+  - Station panels with full controls are available on the desktop only.
 - Laboratory screens are 3D surfaces seen through the camera's fixed exposure and filmic tone mapping, so their colours are approximate (for example the dark end of viridis can look more magenta). Use the desktop view or exported images for exact colour-map values.
 
 ## Numerical environment

@@ -142,8 +142,7 @@ namespace HoloComputeDetail
 			FRHIGPUBufferReadback Readback(TEXT("HoloFieldReadback"));
 			AddEnqueueCopyPass(G, &Readback, Final, Bytes);
 			G.Execute();
-			RHICmdList.SubmitCommandsAndFlushGPU();
-			RHICmdList.BlockUntilGPUIdle();
+			RHICmdList.SubmitAndBlockUntilGPUIdle();
 			if (Readback.IsReady())
 			{
 				const void* Src = Readback.Lock(Bytes);

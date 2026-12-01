@@ -2,6 +2,11 @@
 
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "Components/TextRenderComponent.h"
+#include "Engine/StaticMesh.h"
+#include "MotionControllerComponent.h"
+#include "UObject/ConstructorHelpers.h"
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/World.h"
@@ -35,6 +40,45 @@ AHoloLabPawn::AHoloLabPawn()
 	bUseControllerRotationYaw = true;
 	GetCharacterMovement()->MaxWalkSpeed = 200.0f;
 	GetCharacterMovement()->BrakingDecelerationWalking = 2000.0f;
+
+	// VR rig (ADR-016), inactive and hidden until SetVRRig(true).
+	VROrigin = CreateDefaultSubobject<USceneComponent>(TEXT("VROrigin"));
+	VROrigin->SetupAttachment(GetCapsuleComponent());
+	LeftHand = CreateDefaultSubobject<UMotionControllerComponent>(TEXT("LeftHand"));
+	LeftHand->SetupAttachment(VROrigin);
+	LeftHand->SetTrackingMotionSource(FName(TEXT("LeftAim")));
+	RightHand = CreateDefaultSubobject<UMotionControllerComponent>(TEXT("RightHand"));
+	RightHand->SetupAttachment(VROrigin);
+	RightHand->SetTrackingMotionSource(FName(TEXT("RightAim")));
+	static ConstructorHelpers::FObjectFinder<UStaticMesh> SphereMesh(TEXT("/Engine/BasicShapes/Sphere.Sphere"));
+	static ConstructorHelpers::FObjectFinder<UStaticMesh> CylinderMesh(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
+	static ConstructorHelpers::FObjectFinder<UMaterialInterface> UnlitText(TEXT("/Engine/EngineMaterials/UnlitText.UnlitText"));
+	auto Visual = [this](const TCHAR* Name, USceneComponent* Parent, UStaticMesh* InMesh, const FTransform& T)
+	{
+		UStaticMeshComponent* M = CreateDefaultSubobject<UStaticMeshComponent>(Name);
+		M->SetupAttachment(Parent);
+		M->SetStaticMesh(InMesh);
+		M->SetRelativeTransform(T);
+		M->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		M->SetCastShadow(false);
+		M->SetVisibility(false);
+		return M;
+	};
+	UStaticMesh* Sphere = SphereMesh.Succeeded() ? SphereMesh.Object : nullptr;
+	UStaticMesh* Cylinder = CylinderMesh.Succeeded() ? CylinderMesh.Object : nullptr;
+	LeftHandMesh = Visual(TEXT("LeftHandMesh"), LeftHand, Sphere, FTransform(FRotator::ZeroRotator, FVector::ZeroVector, FVector(0.06f)));
+	RightHandMesh = Visual(TEXT("RightHandMesh"), RightHand, Sphere, FTransform(FRotator::ZeroRotator, FVector::ZeroVector, FVector(0.06f)));
+	// 6 m beam along the aim direction (the cylinder's +Z turned onto +X), 4 mm thick.
+	PointerBeam = Visual(TEXT("PointerBeam"), RightHand, Cylinder, FTransform(FRotator(-90.0f, 0.0f, 0.0f), FVector(300.0f, 0.0f, 0.0f), FVector(0.004f, 0.004f, 6.0f)));
+	VRCaption = CreateDefaultSubobject<UTextRenderComponent>(TEXT("VRCaption"));
+	VRCaption->SetupAttachment(Camera);
+	VRCaption->SetRelativeLocationAndRotation(FVector(120.0f, 0.0f, -32.0f), FRotator(0.0f, 180.0f, 0.0f)); // faces the eyes
+	VRCaption->SetHorizontalAlignment(EHTA_Center);
+	VRCaption->SetVerticalAlignment(EVRTA_TextCenter);
+	VRCaption->SetWorldSize(2.4f);
+	VRCaption->SetTextRenderColor(FColor(235, 245, 255));
+	if (UnlitText.Succeeded()) { VRCaption->SetTextMaterial(UnlitText.Object); }
+	VRCaption->SetVisibility(false);
 }
 
 bool AHoloLabPawn::AllowsSmoothMotion() const
@@ -61,6 +105,9 @@ void AHoloLabPawn::SetupPlayerInputComponent(UInputComponent* In)
 	In->BindAxisKey(EKeys::A, this, &AHoloLabPawn::MoveLeft);
 	In->BindAxisKey(EKeys::MouseX, this, &AHoloLabPawn::Turn);
 	In->BindAxisKey(EKeys::MouseY, this, &AHoloLabPawn::LookUp);
+	// VR controllers (legacy axis mappings in DefaultInput.ini; OpenXR builds its actions from them).
+	In->BindAxis(TEXT("XR_MoveForward"), this, &AHoloLabPawn::VRMoveForward);
+	In->BindAxis(TEXT("XR_MoveRight"), this, &AHoloLabPawn::VRMoveRight);
 }
 
 void AHoloLabPawn::MoveForward(float V) { if (V != 0.0f && AllowsSmoothMotion()) { AddMovementInput(GetActorForwardVector(), V); } }
@@ -117,6 +164,9 @@ void AHoloLabPlayerController::BeginPlay()
 	Ctx->PlayCue = [Weak](const FString& Id) { if (Weak.IsValid()) { if (UHoloAudioSubsystem* A = UHoloAudioSubsystem::Get(Weak.Get())) { A->PlayCue(Id); } } };
 	Ctx->SetLabMode = [Weak](bool bInLab) { if (Weak.IsValid()) { Weak->SetLabMode(bInLab); } };
 	Ctx->IsLabMode = [Weak]() { return Weak.IsValid() && Weak->IsLabMode(); };
+	Ctx->SetVRMode = [Weak](bool bVR, FString& OutError) { return Weak.IsValid() && Weak->SetVRMode(bVR, OutError); };
+	Ctx->IsVRMode = [Weak]() { return Weak.IsValid() && Weak->IsVRMode(); };
+	Ctx->CanEnterVR = [](FString& OutWhy) { return AHoloLabPlayerController::IsVRAvailable(&OutWhy); };
 	Shell = SNew(SHoloDesktopShell, Ctx.ToSharedRef());
 	Hud = SNew(SHoloLabHud, Ctx.ToSharedRef());
 	Ctx->ShowCaption = [Weak](const FString& Text)
@@ -124,6 +174,7 @@ void AHoloLabPlayerController::BeginPlay()
 		if (!Weak.IsValid()) { return; }
 		if (Weak->Shell.IsValid()) { Weak->Shell->ShowCaption(Text); }
 		if (Weak->Hud.IsValid()) { Weak->Hud->ShowCaption(Text); }
+		if (AHoloLabPawn* P = Cast<AHoloLabPawn>(Weak->GetPawn()); P && Weak->IsVRMode()) { P->SetVRCaption(Text); }
 	};
 	GEngine->GameViewport->AddViewportWidgetContent(SAssignNew(HudHost, SWeakWidget).PossiblyNullContent(Hud), 5);
 	GEngine->GameViewport->AddViewportWidgetContent(SAssignNew(ShellHost, SWeakWidget).PossiblyNullContent(Shell), 10);
@@ -159,6 +210,11 @@ void AHoloLabPlayerController::ApplySettings()
 
 void AHoloLabPlayerController::SetLabMode(bool bInLab)
 {
+	if (!bInLab && bVRMode)
+	{
+		FString Ignored;
+		SetVRMode(false, Ignored); // the desktop panels are not visible in a headset
+	}
 	bLab = bInLab;
 	if (!Shell.IsValid()) { return; }
 	Shell->SetVisibility(bLab ? EVisibility::Collapsed : EVisibility::Visible);
@@ -202,6 +258,14 @@ void AHoloLabPlayerController::SetupInputComponent()
 	InputComponent->BindKey(EKeys::RightBracket, IE_Pressed, this, &AHoloLabPlayerController::NudgeForward);
 	InputComponent->BindKey(EKeys::Escape, IE_Pressed, this, &AHoloLabPlayerController::EscapeKey);
 	InputComponent->BindKey(EKeys::P, IE_Pressed, this, &AHoloLabPlayerController::ToggleDemonstration);
+	// VR controllers: legacy action/axis mappings (Config/DefaultInput.ini, XR_*), turned into OpenXR actions by the runtime.
+	InputComponent->BindAction(TEXT("XR_Select"), IE_Pressed, this, &AHoloLabPlayerController::VRSelect);
+	InputComponent->BindAction(TEXT("XR_Teleport"), IE_Pressed, this, &AHoloLabPlayerController::VRTeleport);
+	InputComponent->BindAction(TEXT("XR_Presentation"), IE_Pressed, this, &AHoloLabPlayerController::TogglePresentation);
+	InputComponent->BindAction(TEXT("XR_Demonstration"), IE_Pressed, this, &AHoloLabPlayerController::ToggleDemonstration);
+	InputComponent->BindAction(TEXT("XR_Back"), IE_Pressed, this, &AHoloLabPlayerController::VRBack);
+	InputComponent->BindAxis(TEXT("XR_Turn"), this, &AHoloLabPlayerController::VRTurnAxis);
+	InputComponent->BindAxis(TEXT("XR_Nudge"), this, &AHoloLabPlayerController::VRNudgeAxis);
 }
 
 void AHoloLabPlayerController::ToggleMode() { SetLabMode(!bLab); }
@@ -223,10 +287,16 @@ FHitResult AHoloLabPlayerController::TraceView(float DistanceCm) const
 {
 	FHitResult Hit;
 	FVector Loc;
-	FRotator Rot;
-	GetPlayerViewPoint(Loc, Rot);
+	FVector Dir;
+	const AHoloLabPawn* P = Cast<AHoloLabPawn>(GetPawn());
+	if (!(bVRMode && P && P->GetPointerRay(Loc, Dir))) // VR: the right-hand pointer; desktop: the view centre
+	{
+		FRotator Rot;
+		GetPlayerViewPoint(Loc, Rot);
+		Dir = Rot.Vector();
+	}
 	FCollisionQueryParams Params(SCENE_QUERY_STAT(HoloInteract), false, GetPawn());
-	GetWorld()->LineTraceSingleByChannel(Hit, Loc, Loc + Rot.Vector() * DistanceCm, ECC_Visibility, Params);
+	GetWorld()->LineTraceSingleByChannel(Hit, Loc, Loc + Dir * DistanceCm, ECC_Visibility, Params);
 	return Hit;
 }
 
@@ -242,7 +312,13 @@ void AHoloLabPlayerController::Interact()
 		Ctx->Cue(TEXT("HV_AUD_UI_Select"));
 		Ctx->ShowCaption(FString::Printf(TEXT("Selected %s. [ and ] move it along the bench."), *B->Label));
 	}
-	else if (AHoloStationActor* S = Cast<AHoloStationActor>(A))
+	else if (AHoloStationActor* S = Cast<AHoloStationActor>(A); S && bVRMode)
+	{
+		// Station panels are screen-space Slate and are not visible in a headset; the station screen shows the results.
+		Ctx->Cue(TEXT("HV_AUD_UI_Select"));
+		Ctx->ShowCaption(FString::Printf(TEXT("%s: its screen shows the current results. Full panels are on the desktop (F2)."), GetStationName(S->Station)));
+	}
+	else if (S)
 	{
 		Hud->OpenStationOverlay(S->Station);
 		FInputModeGameAndUI Mode;
@@ -264,7 +340,10 @@ void AHoloLabPlayerController::Teleport()
 	const FHitResult Hit = TraceView(1500.0f);
 	if (Hit.bBlockingHit && Hit.ImpactNormal.Z > 0.7f)
 	{
-		GetPawn()->TeleportTo(Hit.ImpactPoint + FVector(0, 0, 95.0f), GetPawn()->GetActorRotation());
+		// In VR the user stands somewhere inside the tracked space: put the head, not the pawn origin, on the target.
+		const AHoloLabPawn* P = Cast<AHoloLabPawn>(GetPawn());
+		const FVector Head = (bVRMode && P) ? P->GetHeadOffset() : FVector::ZeroVector;
+		GetPawn()->TeleportTo(Hit.ImpactPoint + FVector(0, 0, 95.0f) - Head, GetPawn()->GetActorRotation());
 		Ctx->Cue(TEXT("HV_AUD_UI_ToggleOn"));
 	}
 }
@@ -277,6 +356,14 @@ void AHoloLabPlayerController::SnapTurn(float Sign)
 	FRotator R = GetControlRotation();
 	R.Yaw += Sign * Deg;
 	SetControlRotation(R);
+	if (AHoloLabPawn* P = Cast<AHoloLabPawn>(GetPawn()); P && bVRMode)
+	{
+		// Turn about the head, not the pawn centre, so the view does not swing sideways.
+		const FVector Before = P->GetCamera()->GetComponentLocation();
+		P->SetActorRotation(FRotator(0.0f, R.Yaw, 0.0f));
+		const FVector After = P->GetCamera()->GetComponentLocation();
+		P->AddActorWorldOffset(FVector(Before.X - After.X, Before.Y - After.Y, 0.0f));
+	}
 }
 
 void AHoloLabPlayerController::Nudge(float Sign)
@@ -320,12 +407,14 @@ void AHoloLabPlayerController::StartGuidedDemonstration()
 
 float AHoloLabPlayerController::PlayNarration(int32 StepIndex)
 {
-	// Optional user-supplied recordings: <Documents>/HOLOSPHERE VIRTUAL/Narration/tour_step_<n>.wav. Captions always show.
-	const FString Path = FPaths::Combine(UHoloAudioSubsystem::GetNarrationDir(), FString::Printf(TEXT("tour_step_%d.wav"), StepIndex + 1));
+	// The user's recordings (<Documents>/HOLOSPHERE VIRTUAL/Narration/tour_step_<n>.wav) take precedence over the bundled
+	// synthetic voice (Art/Audio/Voice, switchable in Settings). Captions always show.
+	const UHoloUserSettings* Set = Ctx.IsValid() ? Ctx->GetSettings() : nullptr;
+	const FString Path = UHoloAudioSubsystem::FindNarrationFile(StepIndex + 1, !Set || Set->bBundledNarration);
 	UHoloAudioSubsystem* A = UHoloAudioSubsystem::Get(this);
 	if (!A) { return 0.0f; }
 	A->StopUserNarration();
-	if (!IFileManager::Get().FileExists(*Path)) { return 0.0f; }
+	if (Path.IsEmpty()) { return 0.0f; }
 	FString Error;
 	float Seconds = 0.0f;
 	if (!A->PlayUserNarration(Path, Error, &Seconds))
@@ -395,6 +484,8 @@ void AHoloLabPlayerController::PlayerTick(float DeltaTime)
 {
 	Super::PlayerTick(DeltaTime);
 	if (!Ctx.IsValid()) { return; }
+	SyncVRState();
+	if (AHoloLabPawn* LabPawn = Cast<AHoloLabPawn>(GetPawn())) { LabPawn->TickVR(DeltaTime); }
 	TickTour(DeltaTime);
 	if (ShotStep >= 0) { TickScreenshotTour(DeltaTime); }
 	if (bLab && Hud.IsValid() && !Hud->IsOverlayOpen())

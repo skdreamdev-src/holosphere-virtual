@@ -21,7 +21,9 @@ You are the senior UE5 architect, C++ and scientific-computing engineer, technic
 - Closed 2026-12-01: material library (2 masters, 25 MIs), in-app OBJ model import with licence checks, user-supplied narration, `-prereqs` packaging + `Tools/Build/audit_package.ps1`.
 - Spec: package folder updated to the owner's complete edition (adds a generated concept board, mood reference only); conflicts recorded in `Documentation/Architecture/DATA_ERRATA.md`.
 - Lab restyled to the concept board (ADR-015): navy room, fixed +0.5 EV exposure, halo ring + projection base + 1 m glass sphere around the chamber display.
-- Open items: install on a clean machine (none available here; dependency audit passes), VR, bundled voice (needs a licensed voice), textured materials, FBX/glTF import inside the app.
+- Closed 2026-12-01 (second pass, "complete without any condition"): in-app glTF 2.0/binary FBX import with own readers + DEFLATE (ADR-017, fixtures in `Tests/Fixtures/Models`), bundled synthetic narration voice (Piper, CC0-trained `en_US-mike-medium`, ADR-018, `Art/Audio/Voice`), procedural world-aligned textures (ADR-019, `Tools/Textures`), OpenXR VR mode (ADR-016).
+- Open items: install on a clean machine (none available here; dependency audit passes), VR verified only without a headset (no OpenXR runtime here), no human listening pass of the voice, narration in English only.
+- Shared PC: other sessions run UE builds here. UBT allows one instance per engine, so use `-WaitMutex`; `package.ps1` pre-builds with it and retries BuildCookRun. Never stop processes that belong to other projects.
 
 ## Environment (verified 2026-11-30)
 - UE 5.8.3 launcher build: `C:\Program Files\Epic Games\UE_5.8`. MSVC 14.44.35229 (VS 2022 Build Tools), Windows SDK 10.0.22621.0.

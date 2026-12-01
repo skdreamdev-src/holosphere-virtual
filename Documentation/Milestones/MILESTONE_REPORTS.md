@@ -8,14 +8,14 @@ Environment for every result below: UE 5.8.3 launcher build, MSVC 14.44.35229, W
 
 | Check | Command | Result |
 |---|---|---|
-| Standalone science tests | `Tools/Build/run_standalone_tests.ps1` | **79 tests, 0 failed, 8,809 checks, 2.5 s** |
+| Standalone science tests | `Tools/Build/run_standalone_tests.ps1` | **88 tests, 0 failed, 8,908 checks, 4.3 s** (includes real Blender exports in `Tests/Fixtures/Models`) |
 | Editor build | `Tools/Build/build_and_test.ps1` (UBT HoloSphereVirtualEditor Win64 Development) | **Succeeded** |
-| UE automation, headless | same script, `-nullrhi`, filter `HoloSphere` | **108 passed, 0 failed** (the GPU test reports SKIPPED without an RHI) |
-| UE automation, real GPU | `build_and_test.ps1 -RenderOffscreen -Filter HoloSphere.Gpu+HoloSphere.Lab` | **2 passed** (GPU vs CPU relative L2 2.0e-7 to 2.3e-7; desktop/lab parity) |
-| Shipping package | `Tools/Build/package.ps1 -Config Shipping` (with `-prereqs`) | **Succeeded**, 386 MB, 304 s (restyled lab) |
-| Dependency audit | `Tools/Build/audit_package.ps1 -Config Shipping` | **PASS**: 17 binaries, 129 imports (119 Windows, 6 packaged, 4 VC++ runtime); `vc_redist.x64.exe` staged (`Documentation/Release/DEPENDENCY_AUDIT_SHIPPING.txt`) |
-| Packaged smoke test | Shipping package copied to `C:\HoloInstallTest`, launcher `HoloSphereVirtual.exe -HoloScreenshotTour` | **exit 0 in 72 s**: double-slit wave run, CGH generation and lens ray trace executed, laboratory walkthrough with materials, guided demonstration start/stop, 10 screenshots (`Documentation/Media/Screenshots/PackagedShipping`), autosave written to `%LOCALAPPDATA%/HoloSphereVirtual/Saved` |
-| Screenshot tour (editor, `-game -RenderOffscreen`) | `UnrealEditor.exe … -game -HoloScreenshotTour` | 10 screenshots in `Documentation/Media/Screenshots`; with a test `tour_step_1.wav` the log shows the narration playing (10.00 s) and step 1 lasting 10.50 s |
+| UE automation, headless | `-nullrhi`, filter `HoloSphere` | **119 passed, 0 failed** (the GPU test reports SKIPPED without an RHI) |
+| UE automation, real GPU | `-RenderOffscreen`, filter `HoloSphere.GPU+HoloSphere.Lab+HoloSphere.Laboratory` | **3 passed** (GPU vs CPU angular spectrum; desktop/lab parity; VR rig, input and fallback) |
+| Shipping package | `Tools/Build/package.ps1 -Config Shipping` (with `-prereqs`; waits for other UBT/UAT instances on this shared PC) | **Succeeded**, 407 MB, 262 s (textures, voice, OpenXR) |
+| Dependency audit | `Tools/Build/audit_package.ps1 -Config Shipping` | **PASS**: 18 binaries (now including the OpenXR loader), 129 imports (119 Windows, 6 packaged, 4 VC++ runtime); `vc_redist.x64.exe` staged (`Documentation/Release/DEPENDENCY_AUDIT_SHIPPING.txt`) |
+| Packaged smoke test | Shipping package copied to `C:\HoloInstallTest`, launcher `HoloSphereVirtual.exe -HoloScreenshotTour` | **exit 0 in 70 s**: wave run, CGH generation and ray trace executed, laboratory walkthrough with textured materials, guided demonstration start/stop, 10 screenshots (`Documentation/Media/Screenshots/PackagedShipping`); bundled narration files staged under `HoloSphereVirtual/Art/Audio/Voice` |
+| Screenshot tour (editor, `-game -RenderOffscreen`) | `UnrealEditor.exe … -game -HoloScreenshotTour` | 10 screenshots in `Documentation/Media/Screenshots`; the log shows the bundled voice `Art/Audio/Voice/tour_step_1.wav` playing (6.23 s) and step 1 lasting 7.00 s |
 
 Test reports are written to `Saved/TestReports/<timestamp>/` (build log, automation log, JSON summary).
 
@@ -106,7 +106,7 @@ In-app model import (added 2026-12-01): the inspector's "Custom 3D model" sectio
 
 **Tests:** `HoloSphere.DeviceDesigner.*` (wave chain from connections or geometry, off-axis/backwards/branching/tilt/unsupported rejected, editing ops, presets round trip with validation); `HoloSphere.Science.Designer.Obj*` (parsing, malformed/unsafe input); `HoloSphere.DeviceDesigner.ModelImportLicenceAndLab` (NC, CC BY without attribution, missing source and non-OBJ refused with nothing changed; own work accepted; provenance survives save/load; bench shows the model; undo restores the catalogue mesh).
 
-**Known issues:** in the application only OBJ is accepted (no materials/textures: the model uses the instrument finish). FBX/glTF models go through the editor pipeline (`Tools/Unreal/import_content.py`) after licence registration. The model file stays at its original path; a project moved to another machine shows the catalogue mesh and a warning until the file is available.
+**Known issues:** imported models carry no materials/textures (the model uses the instrument finish). Since the second completion pass the application also reads glTF 2.0 and binary FBX (ADR-017); ASCII/pre-2011 FBX and Draco/meshopt/sparse glTF are refused with a reason. The model file stays at its original path; a project moved to another machine shows the catalogue mesh and a warning until the file is available.
 
 ## M09 Advanced display
 **Objective:** scope-labelled light-field and volumetric research demonstrations.
@@ -140,7 +140,7 @@ In-app model import (added 2026-12-01): the inspector's "Custom 3D model" sectio
 **Known issues / not done**
 - A clean second machine or VM was not available (no Windows Sandbox or Hyper-V on the development machine). In its place: (1) `Tools/Build/audit_package.ps1` lists every DLL the 17 packaged binaries import; all 129 are packaged, part of Windows, or the VC++ runtime installed by the staged prerequisite (`Documentation/Release/DEPENDENCY_AUDIT_SHIPPING.txt`); Media Foundation is only delay-loaded, so Windows N editions can start the game. (2) The final Shipping package was copied to `C:\HoloInstallTest` and ran the full scripted tour through the end-user launcher (exit 0, 10 screenshots in `Documentation/Media/Screenshots/PackagedShipping`). The prerequisite installer itself has not been run on a machine without the VC++ runtime.
 - No voice ships with the product: narration audio is user-supplied; captions are always shown.
-- No human listening pass of the audio. Materials are flat PBR instances (no textures or decals).
+- No human listening pass of the audio (including the bundled narration voice). Surface textures are procedural and world-aligned (ADR-019); no decals.
 - Performance budgets are measured on one integrated GPU only.
 
 ## Laboratory restyle (2026-12-01, complete package edition)
@@ -151,3 +151,50 @@ In-app model import (added 2026-12-01): the inspector's "Custom 3D model" sectio
 **Tests / evidence:** 79 standalone tests, 108 Unreal tests (unchanged counts; layout parsing, parity and presentation tests pass), Blender validation of HV_ENV_001/002, import/LOD/material reports with 0 errors (25 instances, 148 slots), screenshots in `Documentation/Media/Screenshots`; Shipping package rebuilt (dependency audit PASS) and its tour run from `C:\HoloInstallTest` (exit 0, `Documentation/Media/Screenshots/PackagedShipping`).
 
 **Known issues:** in-lab screen colours are approximate under exposure and tone mapping (LIMITATIONS_REGISTER); the first `-game` run after the material masters are rebuilt shows "Preparing Shaders" and the placeholder material until compilation finishes (packaged builds are precompiled).
+
+---
+## Second completion pass (2026-12-01, "complete this project without any condition")
+**Objective:** close the open items that this machine allows. Out of reach here: a clean-machine install (no clean machine) and checks inside a headset (no OpenXR runtime or headset).
+
+**Delivered:**
+- **In-app glTF 2.0 and binary FBX import (ADR-017):**
+  - engine-agnostic readers: glTF JSON/GLB/data URIs/external buffers/node hierarchy; FBX 7.1+ with 32/64-bit records, zlib arrays, pivots, pre/post rotation and geometric transforms;
+  - an RFC 1950/1951 DEFLATE decoder;
+  - a minimal strict JSON reader;
+  - a shared finaliser; the Inspector accepts `.obj/.gltf/.glb/.fbx`;
+  - buffer files are read only from the model's folder;
+  - the provenance fingerprint covers the model and its buffers.
+- **Bundled narration voice (ADR-018):**
+  - 8 lines generated offline with Piper 1.8.0 and `en_US-mike-medium` (MIT weights, CC0 training data and base model), 48 kHz mono, −20 LUFS;
+  - staged as plain WAV files; the user's recordings take precedence;
+  - Settings → Bundled narration voice;
+  - asset-registry `voice` records with captions;
+  - licence evidence in `voice_provenance.json`.
+- **Procedural surface textures (ADR-019):**
+  - 12 original tileable textures (6 sets);
+  - `M_HV_Master_Textured` with HLSL triplanar mask and whiteout normal blend, used by 8 palette materials;
+  - a new breadboard table top (M6 holes, 25 mm grid);
+  - explicit instanced-mesh usage on every master;
+  - `/Game/Materials` always cooked.
+- **VR mode on OpenXR (ADR-016):**
+  - OpenXR plugin enabled;
+  - VR rig on the lab pawn: floor origin, HMD camera, aim-pose hands, pointer beam, head-locked captions;
+  - `XR_*` action/axis mappings for Touch, Index and Mixed Reality;
+  - Settings → Enter VR / Back to desktop, which shows a reason when unavailable;
+  - teleport and snap turn keep the head position.
+- **Build robustness:**
+  - `package.ps1` pre-builds with `-WaitMutex` and retries BuildCookRun while another UnrealBuildTool on this shared PC holds the engine-wide lock;
+  - the deprecated GPU flush calls were replaced by `SubmitAndBlockUntilGPUIdle`.
+
+**Tests / evidence:**
+- **Standalone:** 88 tests, 0 failed, 8,908 checks, including 9 new Designer tests: inflate, glTF ×3, FBX ×3, dispatch, and real exporter fixtures. Six Blender exports agree on bounds, 36 triangles and outward signed volume.
+- **Unreal automation:** 119 passed, 0 failed headless. New: `DeviceDesigner.ModelImportGltfAndFbx`, `Laboratory.VRRigInputAndFallback`.
+- **With a renderer:** GPU parity, desktop/lab parity and the VR test pass (`-RenderOffscreen`).
+- **Screenshot tour:** shows the textured lab. The log shows `Art/Audio/Voice/tour_step_1.wav` playing (6.23 s) and step 1 lasting 7.00 s.
+- **Packaging:** Shipping 407 MB in 262 s; dependency audit PASS (18 binaries incl. `openxr_loader.dll`); installed copy in `C:\HoloInstallTest` ran the tour (exit 0, 70 s, 10 screenshots) with the textured materials cooked. A clean-machine run is prepared in `Tools/Build/sandbox_install_test.ps1` (needs Windows Sandbox, which requires administrator rights and a reboot).
+
+**Known issues:**
+- VR is not verified in a headset.
+- No human listening pass of the voice, and no language selection.
+- Imported models ignore materials and animation.
+- On a PC without an OpenXR runtime, the loader prints "failed to find active runtime" at start-up (harmless).

@@ -1,0 +1,1422 @@
+{
+  "schema_version": "1.0.0",
+  "set_name": "HOLOSPHERE VIRTUAL guided-demonstration narration (synthetic voice)",
+  "date_checked": "2026-12-01",
+  "synthetic_voice_statement": "Synthetic voice. Every file was generated offline by a neural text-to-speech model (Piper) from the caption text; no part of it is a recording of a person reading these lines. The model was trained on a crowdsourced, CC0-dedicated text-to-speech dataset (Nabu Casa / Open Home Foundation voice datasets; the speaker is identified by first name only), finetuned from a base model trained on a CC0 dataset. It does not imitate any public figure or any commercial voice, and it was not cloned from audio supplied by this project.",
+  "creator": "HOLOSPHERE VIRTUAL project (offline text-to-speech)",
+  "license_id": "Project-Original",
+  "attribution_text": "Narration: synthetic voice generated offline with Piper 1.8.0 (OHF-Voice, GPL-3.0-or-later) and the en_US-mike-medium voice (rhasspy/piper-voices, MIT; trained on the CC0 Nabu Casa voice dataset). Attribution is a courtesy, not a requirement.",
+  "engine": {
+    "name": "Piper",
+    "package": "piper-tts",
+    "version": "1.8.0",
+    "source_url": "https://github.com/OHF-Voice/piper1-gpl",
+    "license_id": "GPL-3.0-or-later",
+    "runtime": "onnxruntime 1.32.0 (CPUExecutionProvider, 1 thread, seeded per file)",
+    "phonemizer": "eSpeak NG bundled in piper-tts (voice 'en-us')",
+    "network_use": "None during synthesis. Network is used only by --download, which fetches the pinned files."
+  },
+  "model": {
+    "voice": "en_US-mike-medium",
+    "speaker": "mike (U.S. English, low and even pitch: median F0 about 122 Hz, interquartile range 117-129 Hz in these renders; first name only, contributor of a crowdsourced CC0 TTS dataset)",
+    "language": "en_US",
+    "quality": "medium",
+    "model_sample_rate": 22050,
+    "piper_training_version": "1.5.0",
+    "source_repo": "https://huggingface.co/rhasspy/piper-voices",
+    "revision": "a2a2ad2739cb8a08e4fca97d6d08cd635d8333b7",
+    "files": [
+      {
+        "file": "en_US-mike-medium.onnx",
+        "source_url": "https://huggingface.co/rhasspy/piper-voices/resolve/a2a2ad2739cb8a08e4fca97d6d08cd635d8333b7/en/en_US/mike/medium/en_US-mike-medium.onnx",
+        "bytes": 63221984,
+        "sha256": "6876866e3dfadc7f044bc5e4fbac16c47b5a1e79eaec04e3bb0c2c6e9da8a857"
+      },
+      {
+        "file": "en_US-mike-medium.onnx.json",
+        "source_url": "https://huggingface.co/rhasspy/piper-voices/resolve/a2a2ad2739cb8a08e4fca97d6d08cd635d8333b7/en/en_US/mike/medium/en_US-mike-medium.onnx.json",
+        "bytes": 6282,
+        "sha256": "8c6e040667a91624501e4b30c460ef389ad3c995164788c89dd9522151ecbc4c"
+      },
+      {
+        "file": "en_US-mike-medium.MODEL_CARD",
+        "source_url": "https://huggingface.co/rhasspy/piper-voices/resolve/a2a2ad2739cb8a08e4fca97d6d08cd635d8333b7/en/en_US/mike/medium/MODEL_CARD",
+        "bytes": 424,
+        "sha256": "ea592884aef014bdb262cd40f8dc1bbdfa34872de4c444b3c3a56c4cdaa8dcb2"
+      }
+    ],
+    "dataset": {
+      "name": "mike",
+      "url": "https://github.com/OHF-Voice/voice-datasets",
+      "license_id": "CC0-1.0"
+    },
+    "base_model": {
+      "name": "nl_BE-rdh-medium",
+      "dataset_url": "https://github.com/r-dh/dutch-vl-tts",
+      "license_id": "CC0-1.0"
+    },
+    "inference": {
+      "length_scale": 1.1,
+      "noise_scale": 0.5,
+      "noise_w": 0.333,
+      "source": "noise values are the voice's own defaults (.onnx.json)"
+    },
+    "why_this_voice": "Only two English Piper voices have a fully CC0 lineage: a CC0 dataset recorded for TTS plus a CC0 base model. They are en_US-joe-medium and en_US-mike-medium. Both read all eight captions through the same pipeline. mike was chosen. It is a neutral, low, even U.S. English read (median F0 about 122 Hz). At length scale 1.0, offline Whisper small.en word error rate was 2.1 % (mike) against 3.5 % (joe; e.g. 'Holosphere' heard as 'Hollister', 'field' as 'filled'). Its peaks fit the -1 dBTP ceiling at -20 LUFS without limiting, whereas joe needed 2.4-4.7 dB of peak limiting. A length scale of 1.1 slows it slightly for a calm pace."
+  },
+  "voices_evaluated": [
+    {
+      "voice": "en_US-joe-medium",
+      "used": false,
+      "files": [
+        {
+          "file": "en_US-joe-medium.onnx",
+          "source_url": "https://huggingface.co/rhasspy/piper-voices/resolve/a2a2ad2739cb8a08e4fca97d6d08cd635d8333b7/en/en_US/joe/medium/en_US-joe-medium.onnx",
+          "bytes": 63221984,
+          "sha256": "abf4b998e34045cbd00eaf050de2de620f81ded6eb8b85a24b022a1c2b3f08d2"
+        },
+        {
+          "file": "en_US-joe-medium.onnx.json",
+          "source_url": "https://huggingface.co/rhasspy/piper-voices/resolve/a2a2ad2739cb8a08e4fca97d6d08cd635d8333b7/en/en_US/joe/medium/en_US-joe-medium.onnx.json",
+          "bytes": 6284,
+          "sha256": "9b91a652090ffa8a49e36569afa9acc8ead2b3a22a950e8e6ca11914f3e85d56"
+        },
+        {
+          "file": "en_US-joe-medium.MODEL_CARD",
+          "source_url": "https://huggingface.co/rhasspy/piper-voices/resolve/a2a2ad2739cb8a08e4fca97d6d08cd635d8333b7/en/en_US/joe/medium/MODEL_CARD",
+          "bytes": 423,
+          "sha256": "4b319248135916e8f5433ce7a9fe5271026b05cb598bab05807b22cb17fd129b"
+        }
+      ]
+    },
+    {
+      "voice": "en_US-mike-medium",
+      "used": true,
+      "files": [
+        {
+          "file": "en_US-mike-medium.onnx",
+          "source_url": "https://huggingface.co/rhasspy/piper-voices/resolve/a2a2ad2739cb8a08e4fca97d6d08cd635d8333b7/en/en_US/mike/medium/en_US-mike-medium.onnx",
+          "bytes": 63221984,
+          "sha256": "6876866e3dfadc7f044bc5e4fbac16c47b5a1e79eaec04e3bb0c2c6e9da8a857"
+        },
+        {
+          "file": "en_US-mike-medium.onnx.json",
+          "source_url": "https://huggingface.co/rhasspy/piper-voices/resolve/a2a2ad2739cb8a08e4fca97d6d08cd635d8333b7/en/en_US/mike/medium/en_US-mike-medium.onnx.json",
+          "bytes": 6282,
+          "sha256": "8c6e040667a91624501e4b30c460ef389ad3c995164788c89dd9522151ecbc4c"
+        },
+        {
+          "file": "en_US-mike-medium.MODEL_CARD",
+          "source_url": "https://huggingface.co/rhasspy/piper-voices/resolve/a2a2ad2739cb8a08e4fca97d6d08cd635d8333b7/en/en_US/mike/medium/MODEL_CARD",
+          "bytes": 424,
+          "sha256": "ea592884aef014bdb262cd40f8dc1bbdfa34872de4c444b3c3a56c4cdaa8dcb2"
+        }
+      ]
+    }
+  ],
+  "licences": [
+    {
+      "subject": "Generated narration audio (this project's output)",
+      "license_id": "Project-Original (synthetic output; no third-party licence attaches to it)",
+      "urls_checked": [
+        "https://www.gnu.org/licenses/gpl-faq.html#GPLOutput",
+        "https://www.gnu.org/licenses/gpl-faq.html#WhatCaseIsOutputGPL"
+      ],
+      "quote": "The output of a program is not, in general, covered by the copyright on the code of the program. So the license of the code of the program does not apply to the output, whether you pipe it into a file, make a screenshot, screencast, or video.",
+      "note": "Piper bundles no prerecorded audio, so the FAQ's exception for programs that emit their own art/audio does not apply. The FAQ also says the output's copyright status inherits that of the input; the input is this project's own caption text. The MIT licence of the voice weights covers copies of the weights, which are neither committed nor shipped."
+    },
+    {
+      "subject": "Piper engine (piper-tts 1.8.0, used offline as a build tool; not shipped in the app)",
+      "license_id": "GPL-3.0-or-later",
+      "urls_checked": [
+        "https://pypi.org/pypi/piper-tts/1.8.0/json",
+        "https://github.com/OHF-Voice/piper1-gpl"
+      ],
+      "quote": "PyPI metadata: license \"GPL-3.0-or-later\"; GitHub licence: \"GNU General Public License v3.0\".",
+      "note": "Includes eSpeak NG (GPL-3.0-or-later), used only as a phonemizer (text -> IPA). The app neither links nor redistributes Piper or eSpeak NG."
+    },
+    {
+      "subject": "Voice model en_US-mike-medium (weights + config)",
+      "license_id": "MIT (repository licence of rhasspy/piper-voices)",
+      "urls_checked": [
+        "https://huggingface.co/rhasspy/piper-voices/blob/main/README.md",
+        "https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/mike/medium/MODEL_CARD"
+      ],
+      "quote": "README front matter: \"license: mit\". MODEL_CARD: \"Dataset * URL: https://github.com/OHF-Voice/voice-datasets * License: CC0 ... Training: Finetuned from the rdh base model (medium quality; nl_BE, one Flemish speaker, CC0), with MRD and SDP.\"",
+      "note": "The repository-wide MIT tag also covers voices whose datasets are NC/SA-licensed, so it is not relied on alone: this voice's own card shows a CC0 dataset and a CC0 base model."
+    },
+    {
+      "subject": "Training dataset of the voice (speaker 'mike', added 2026-10-24)",
+      "license_id": "CC0-1.0",
+      "urls_checked": [
+        "https://github.com/OHF-Voice/voice-datasets",
+        "https://raw.githubusercontent.com/OHF-Voice/voice-datasets/master/README.md"
+      ],
+      "quote": "\"Crowdsourced text-to-speech voice datasets collected for Home Assistant's Year of Voice by Nabu Casa.\" ... \"These datasets are licensed under CC0 (public domain).\"",
+      "note": "The recordings were contributed specifically to build TTS voices. Individual contributor consent forms are not published; the speaker is identified by first name only."
+    },
+    {
+      "subject": "Base model the voice was finetuned from (nl_BE-rdh-medium) and its dataset",
+      "license_id": "CC0-1.0",
+      "urls_checked": [
+        "https://huggingface.co/rhasspy/piper-voices/blob/main/nl/nl_BE/rdh/medium/MODEL_CARD",
+        "https://github.com/r-dh/dutch-vl-tts"
+      ],
+      "quote": "MODEL_CARD: \"License:  CC0 1.0 Universal\"; GitHub licence: \"Creative Commons Zero v1.0 Universal\"; README: \"This dataset contains 15.000 audio fragments of a male Dutch Flemish voice, the sentences read are extracted from the Mozilla Common Voice project.\""
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "candidate": "Kokoro-82M v1.0 via kokoro-onnx (first choice in the brief)",
+      "decision": "Rejected; nothing downloaded.",
+      "reason": "The weights are Apache-2.0, but the English voices are not documented and appear to be trained on synthetic audio from commercial TTS voices (OpenAI, Google, ElevenLabs). Those stock voices are based on voice actors whose authorization for this use is undocumented, and the providers' terms on using their output to train models are not addressed. The project rules require clear terms and forbid imitating a real person's voice without explicit authorization.",
+      "evidence": [
+        {
+          "url": "https://huggingface.co/hexgrad/Kokoro-82M",
+          "quote": "license: apache-2.0 ... \"Synthetic audio generated by closed TTS models from large providers\" ... footnote: \"No synthetic audio from open TTS models or \"custom voice clones\"\""
+        },
+        {
+          "url": "https://huggingface.co/hexgrad/Kokoro-82M/raw/main/VOICES.md",
+          "quote": "English voices are listed with grades only (no source, speaker or licence), e.g. af_alloy, af_nova, am_onyx, am_echo, bm_fable, af_sky (OpenAI stock voice names), af_aoede, af_kore, am_puck, am_fenrir (Google Gemini stock voice names), am_adam, af_bella, af_nicole, af_sarah, bm_george, bm_daniel (ElevenLabs stock voice names)."
+        },
+        {
+          "url": "https://huggingface.co/posts/hexgrad/418806998707773",
+          "quote": "2025-01-06: asks people who have been \"calling API endpoints from OpenAI, ElevenLabs, etc\" for \"Synthetic Audio w/ Text Labels\" in exchange for \"Trained Voicepacks\"; says nothing about provider terms or speaker consent."
+        },
+        {
+          "url": "https://openai.com/policies/row-terms-of-use/",
+          "quote": "What you cannot do: \"Use Output to develop models that compete with OpenAI.\" (effective 2026-01-01)"
+        },
+        {
+          "url": "https://github.com/thewh1teagle/kokoro-onnx",
+          "quote": "\"kokoro-onnx: MIT\", \"kokoro model: Apache 2.0\"; no separate licence statement for voices-v1.0.bin."
+        }
+      ]
+    },
+    {
+      "candidate": "Other Piper English voices",
+      "decision": "Not used.",
+      "reason": "Datasets under NC/SA or custom licences (lessac, ryan, hfc_*, semaine, l2arctic, northern/southern_english, jenny_dioco, mimic3 voices), CC BY lineages, or single LibriVox readers who are named, identifiable people (ljspeech, cori, kristin, john, norman, hifi_tts_92) and never authorized voice synthesis. en_US-kathleen-medium has CC0 data but is finetuned from hifi_tts_92 (CC BY 4.0, a named LibriVox reader).",
+      "evidence": [
+        {
+          "url": "https://huggingface.co/rhasspy/piper-voices/tree/main/en",
+          "quote": "Per-voice MODEL_CARD files, checked 2026-12-01."
+        }
+      ]
+    },
+    {
+      "candidate": "eSpeak NG (formant synthesis)",
+      "decision": "Not needed; a fully CC0-lineage neural voice was available.",
+      "reason": "Clear terms (its output is not covered by the GPL), but much less natural than the chosen voice.",
+      "evidence": []
+    }
+  ],
+  "pronunciation_substitutions": [
+    {
+      "from": "HOLOSPHERE",
+      "to": "Holosphere",
+      "reason": "All-caps product name: read as one word, never spelled out. (The eSpeak NG phonemizer bundled with piper-tts 1.8.0 already reads both spellings the same way; kept as a safeguard.)"
+    },
+    {
+      "from": "CGH",
+      "to": "C G H",
+      "reason": "Initialism (computer-generated holography): three letters, each with its own stress."
+    },
+    {
+      "from": "F2",
+      "to": "F 2",
+      "reason": "Keyboard key: letter F, then the number two. (Same phonemes as 'F2' in this build; kept as a safeguard.)"
+    }
+  ],
+  "processing": {
+    "sentence_pause_s": 0.4,
+    "sentence_edge_trim": "10 ms RMS envelope below -50.0 dB re max, 30 ms margin, 8 ms raised-cosine fades",
+    "resampling": "scipy.signal.resample_poly 22050 -> 48000 Hz",
+    "high_pass": "60 Hz 2nd-order Butterworth, zero-phase",
+    "padding_s": 0.15,
+    "loudness_target": "-20.0 LUFS integrated +- 0.5 LU",
+    "peak_ceiling": "-1.0 dBFS sample peak and -1.0 dBTP true peak; look-ahead limiter (5 ms / 80 ms release) engages above -1.5 dBTP; per-file gain reduction recorded under render",
+    "dither": "TPDF +-1 LSB inside the speech span only (padding stays digital zero), seeded per file",
+    "format": "RIFF/WAVE, PCM 16-bit, mono, 48 kHz, chunks 'fmt ' + 'data' only"
+  },
+  "loudness_method": "ITU-R BS.1770-4 K-weighting (48 kHz coefficients), 400 ms blocks, 75 % overlap, absolute gate -70 LUFS, relative gate -10 LU (meter and self-test from Tools/Audio/synthesize_audio.py). Mono files are measured as one channel (the same file on two speakers reads ~3 LU higher). rms_dbfs is the plain RMS of the whole file re a full-scale square wave (a full-scale sine reads -3.01 dBFS); rms_dbfs_speech_span excludes the leading and trailing silence.",
+  "reproducibility": "Bit-identical on re-run with the same voice files, piper-tts, onnxruntime, numpy and scipy versions on the same CPU instruction set. Other onnxruntime builds or CPUs may change low-order bits (the gates still apply).",
+  "generation_command": "python -I Tools/Audio/synthesize_narration.py --model-dir <model-dir>",
+  "setup_commands": [
+    "python -m venv <venv>",
+    "<venv>/Scripts/python -m pip install piper-tts==1.8.0 scipy==1.18.1",
+    "<venv>/Scripts/python -I Tools/Audio/synthesize_narration.py --download --model-dir <model-dir>"
+  ],
+  "generator": {
+    "script": "Tools/Audio/synthesize_narration.py",
+    "script_sha256_lf": "ee9258882134f0d40ba1764336cdcbdcc9ecde0a2ab25cc9971174488cf1833e",
+    "generator_version": "1.0.0",
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "piper_tts": "1.8.0",
+    "onnxruntime": "1.32.0"
+  },
+  "files": [
+    {
+      "id": "HV_VOICE_TOUR_01",
+      "local_file": "Art/Audio/Voice/tour_step_1.wav",
+      "station": "Arrival",
+      "caption_text": "Welcome to the HOLOSPHERE research laboratory. Everything here is a simulation; no physical device is modelled.",
+      "spoken_text": "Welcome to the Holosphere research laboratory. Everything here is a simulation; no physical device is modelled.",
+      "spoken_text_changes": [
+        {
+          "from": "HOLOSPHERE",
+          "to": "Holosphere",
+          "count": 1,
+          "reason": "All-caps product name: read as one word, never spelled out. (The eSpeak NG phonemizer bundled with piper-tts 1.8.0 already reads both spellings the same way; kept as a safeguard.)"
+        }
+      ],
+      "default_step_length_s": 7.0,
+      "duration_s": 6.227,
+      "sample_rate": 48000,
+      "channels": 1,
+      "bit_depth": 16,
+      "peak_dbfs": -3.93,
+      "true_peak_dbtp": -3.92,
+      "rms_dbfs": -19.92,
+      "rms_dbfs_speech_span": -19.67,
+      "integrated_lufs": -20.0,
+      "leading_silence_s": 0.182,
+      "trailing_silence_s": 0.165,
+      "words": 16,
+      "words_per_s": 2.72,
+      "sha256": "2f515ccafdc303539f6efb2109ca72a9a3f08f50a83cea084c874ee382a023f5",
+      "render": {
+        "seed": 996380937,
+        "model_sample_rate": 22050,
+        "sentences": 2,
+        "phonemes": [
+          "w\u02c8\u025blk\u028cm t\u0259 \u00f0\u0259 h\u02c8\u0251\u02d0l\u0259sf\u02cc\u026a\u0279 \u0279\u1d7bs\u02c8\u025c\u02d0t\u0283 l\u02c8\u00e6b\u0279\u0259t\u02cc\u0254\u02d0\u0279i.",
+          "\u02c8\u025bv\u0279\u026a\u03b8\u02cc\u026a\u014b h\u02c8\u026a\u0279 \u026az \u0250 s\u02cc\u026amj\u028al\u02c8e\u026a\u0283\u0259n; n\u02c8o\u028a f\u02c8\u026az\u026ak\u0259l d\u026av\u02c8a\u026as \u026az m\u02c8\u0251\u02d0d\u0259ld."
+        ],
+        "pre_limiter_true_peak_dbtp": -3.92,
+        "limiter_max_gain_reduction_db": 0.0,
+        "quantisation_clipped_samples": 0
+      },
+      "measurements": {
+        "duration_s": 6.227,
+        "sample_rate": 48000,
+        "channels": 1,
+        "bit_depth": 16,
+        "riff_chunks": [
+          "fmt ",
+          "data"
+        ],
+        "peak_dbfs": -3.93,
+        "true_peak_dbtp": -3.92,
+        "rms_dbfs": -19.92,
+        "rms_dbfs_speech_span": -19.67,
+        "integrated_lufs": -20.0,
+        "short_term_max_lufs": -19.87,
+        "momentary_max_lufs": -17.68,
+        "leading_silence_s": 0.182,
+        "trailing_silence_s": 0.165,
+        "leading_digital_zero_s": 0.153,
+        "trailing_digital_zero_s": 0.152,
+        "speech_span_s": 5.88,
+        "words": 16,
+        "words_per_s": 2.72,
+        "full_scale_samples": 0,
+        "dc_offset_dbfs": -154.81
+      },
+      "gates": [
+        {
+          "gate": "format",
+          "pass": true,
+          "value": "48000 Hz/16-bit/1 ch/tag 1",
+          "limit": "48000 Hz/16-bit/1 ch/PCM tag 1"
+        },
+        {
+          "gate": "riff_chunks_fmt_data_only",
+          "pass": true,
+          "value": [
+            "fmt ",
+            "data"
+          ],
+          "limit": "['fmt ', 'data'], consistent RIFF size"
+        },
+        {
+          "gate": "duration",
+          "pass": true,
+          "value": 6.227,
+          "limit": "< 60.0 s"
+        },
+        {
+          "gate": "sample_peak",
+          "pass": true,
+          "value": -3.93,
+          "limit": "<= -1.0 dBFS"
+        },
+        {
+          "gate": "true_peak",
+          "pass": true,
+          "value": -3.92,
+          "limit": "<= -1.0 dBTP"
+        },
+        {
+          "gate": "no_clipping",
+          "pass": true,
+          "value": 0,
+          "limit": "0 full-scale samples"
+        },
+        {
+          "gate": "loudness_integrated",
+          "pass": true,
+          "value": -20.0,
+          "limit": "-20.0 +- 0.5 LU"
+        },
+        {
+          "gate": "leading_silence",
+          "pass": true,
+          "value": 0.182,
+          "limit": "0.14-0.3 s below -60.0 dBFS"
+        },
+        {
+          "gate": "trailing_silence",
+          "pass": true,
+          "value": 0.165,
+          "limit": "0.14-0.3 s below -60.0 dBFS"
+        },
+        {
+          "gate": "starts_and_ends_at_zero",
+          "pass": true,
+          "value": [
+            0,
+            0
+          ],
+          "limit": "first/last sample 0"
+        },
+        {
+          "gate": "speaking_rate",
+          "pass": true,
+          "value": 2.72,
+          "limit": "2.0-3.5 words/s (caption words / speech span)"
+        },
+        {
+          "gate": "dc_offset",
+          "pass": true,
+          "value": -154.81,
+          "limit": "<= -80.0 dBFS"
+        }
+      ],
+      "gates_passed": true
+    },
+    {
+      "id": "HV_VOICE_TOUR_02",
+      "local_file": "Art/Audio/Voice/tour_step_2.wav",
+      "station": "Optical bench",
+      "caption_text": "The optical bench shows the open project's components at true scale. Edits here and on the desktop are the same edits.",
+      "spoken_text": "The optical bench shows the open project's components at true scale. Edits here and on the desktop are the same edits.",
+      "spoken_text_changes": [],
+      "default_step_length_s": 8.0,
+      "duration_s": 6.703,
+      "sample_rate": 48000,
+      "channels": 1,
+      "bit_depth": 16,
+      "peak_dbfs": -3.28,
+      "true_peak_dbtp": -3.28,
+      "rms_dbfs": -20.02,
+      "rms_dbfs_speech_span": -19.79,
+      "integrated_lufs": -20.0,
+      "leading_silence_s": 0.181,
+      "trailing_silence_s": 0.17,
+      "words": 21,
+      "words_per_s": 3.31,
+      "sha256": "e135508c1103378910665ed9fca005ed156ad67c31d531f017e2dbc6c60d0877",
+      "render": {
+        "seed": 3382778663,
+        "model_sample_rate": 22050,
+        "sentences": 2,
+        "phonemes": [
+          "\u00f0\u026a\u02b2 \u02c8\u0251\u02d0pt\u026ak\u0259l b\u02c8\u025bnt\u0283 \u0283\u02c8o\u028az \u00f0\u026a\u02b2 \u02c8o\u028ap\u0259n p\u0279\u02c8\u0251\u02d0d\u0292\u025bkts k\u0259mp\u02c8o\u028an\u0259nts \u00e6t t\u0279\u02c8u\u02d0 sk\u02c8e\u026al.",
+          "\u02c8\u025bd\u026ats h\u02c8\u026a\u0279 \u00e6nd \u0254n\u00f0\u0259 d\u02c8\u025bskt\u0251\u02d0p \u0251\u02d0\u0279 \u00f0\u0259 s\u02c8e\u026am \u02c8\u025bd\u026ats."
+        ],
+        "pre_limiter_true_peak_dbtp": -3.28,
+        "limiter_max_gain_reduction_db": 0.0,
+        "quantisation_clipped_samples": 0
+      },
+      "measurements": {
+        "duration_s": 6.703,
+        "sample_rate": 48000,
+        "channels": 1,
+        "bit_depth": 16,
+        "riff_chunks": [
+          "fmt ",
+          "data"
+        ],
+        "peak_dbfs": -3.28,
+        "true_peak_dbtp": -3.28,
+        "rms_dbfs": -20.02,
+        "rms_dbfs_speech_span": -19.79,
+        "integrated_lufs": -20.0,
+        "short_term_max_lufs": -19.77,
+        "momentary_max_lufs": -15.82,
+        "leading_silence_s": 0.181,
+        "trailing_silence_s": 0.17,
+        "leading_digital_zero_s": 0.153,
+        "trailing_digital_zero_s": 0.153,
+        "speech_span_s": 6.352,
+        "words": 21,
+        "words_per_s": 3.31,
+        "full_scale_samples": 0,
+        "dc_offset_dbfs": -152.96
+      },
+      "gates": [
+        {
+          "gate": "format",
+          "pass": true,
+          "value": "48000 Hz/16-bit/1 ch/tag 1",
+          "limit": "48000 Hz/16-bit/1 ch/PCM tag 1"
+        },
+        {
+          "gate": "riff_chunks_fmt_data_only",
+          "pass": true,
+          "value": [
+            "fmt ",
+            "data"
+          ],
+          "limit": "['fmt ', 'data'], consistent RIFF size"
+        },
+        {
+          "gate": "duration",
+          "pass": true,
+          "value": 6.703,
+          "limit": "< 60.0 s"
+        },
+        {
+          "gate": "sample_peak",
+          "pass": true,
+          "value": -3.28,
+          "limit": "<= -1.0 dBFS"
+        },
+        {
+          "gate": "true_peak",
+          "pass": true,
+          "value": -3.28,
+          "limit": "<= -1.0 dBTP"
+        },
+        {
+          "gate": "no_clipping",
+          "pass": true,
+          "value": 0,
+          "limit": "0 full-scale samples"
+        },
+        {
+          "gate": "loudness_integrated",
+          "pass": true,
+          "value": -20.0,
+          "limit": "-20.0 +- 0.5 LU"
+        },
+        {
+          "gate": "leading_silence",
+          "pass": true,
+          "value": 0.181,
+          "limit": "0.14-0.3 s below -60.0 dBFS"
+        },
+        {
+          "gate": "trailing_silence",
+          "pass": true,
+          "value": 0.17,
+          "limit": "0.14-0.3 s below -60.0 dBFS"
+        },
+        {
+          "gate": "starts_and_ends_at_zero",
+          "pass": true,
+          "value": [
+            0,
+            0
+          ],
+          "limit": "first/last sample 0"
+        },
+        {
+          "gate": "speaking_rate",
+          "pass": true,
+          "value": 3.31,
+          "limit": "2.0-3.5 words/s (caption words / speech span)"
+        },
+        {
+          "gate": "dc_offset",
+          "pass": true,
+          "value": -152.96,
+          "limit": "<= -80.0 dBFS"
+        }
+      ],
+      "gates_passed": true
+    },
+    {
+      "id": "HV_VOICE_TOUR_03",
+      "local_file": "Art/Audio/Voice/tour_step_3.wav",
+      "station": "Central chamber (cinematic view)",
+      "caption_text": "The central chamber displays the latest result. In cinematic view the stacked slices are illustrative only; the data are unchanged.",
+      "spoken_text": "The central chamber displays the latest result. In cinematic view the stacked slices are illustrative only; the data are unchanged.",
+      "spoken_text_changes": [],
+      "default_step_length_s": 9.0,
+      "duration_s": 7.394,
+      "sample_rate": 48000,
+      "channels": 1,
+      "bit_depth": 16,
+      "peak_dbfs": -4.74,
+      "true_peak_dbtp": -4.74,
+      "rms_dbfs": -20.08,
+      "rms_dbfs_speech_span": -19.88,
+      "integrated_lufs": -20.0,
+      "leading_silence_s": 0.182,
+      "trailing_silence_s": 0.164,
+      "words": 20,
+      "words_per_s": 2.84,
+      "sha256": "45afc403b0d0ea906f22ae83f81788678d76c9a811169c9d26fea0fbe50a7b4e",
+      "render": {
+        "seed": 3324701760,
+        "model_sample_rate": 22050,
+        "sentences": 2,
+        "phonemes": [
+          "\u00f0\u0259 s\u02c8\u025bnt\u0279\u0259l t\u0283\u02c8e\u026amb\u025a d\u026aspl\u02c8e\u026az \u00f0\u0259 l\u02c8e\u026a\u027e\u026ast \u0279\u026az\u02c8\u028clt.",
+          "\u026an s\u02cc\u026an\u026am\u02c8\u00e6\u027e\u026ak vj\u02c8u\u02d0 \u00f0\u0259 st\u02c8\u00e6kt sl\u02c8a\u026as\u1d7bz \u0251\u02d0\u0279 \u02c8\u026al\u0259st\u0279\u0259t\u02cc\u026av \u02c8o\u028anli; \u00f0\u0259 d\u02c8e\u026a\u027e\u0259 \u0251\u02d0\u0279 \u028cnt\u0283\u02c8e\u026and\u0292d."
+        ],
+        "pre_limiter_true_peak_dbtp": -4.74,
+        "limiter_max_gain_reduction_db": 0.0,
+        "quantisation_clipped_samples": 0
+      },
+      "measurements": {
+        "duration_s": 7.394,
+        "sample_rate": 48000,
+        "channels": 1,
+        "bit_depth": 16,
+        "riff_chunks": [
+          "fmt ",
+          "data"
+        ],
+        "peak_dbfs": -4.74,
+        "true_peak_dbtp": -4.74,
+        "rms_dbfs": -20.08,
+        "rms_dbfs_speech_span": -19.88,
+        "integrated_lufs": -20.0,
+        "short_term_max_lufs": -19.63,
+        "momentary_max_lufs": -17.03,
+        "leading_silence_s": 0.182,
+        "trailing_silence_s": 0.164,
+        "leading_digital_zero_s": 0.153,
+        "trailing_digital_zero_s": 0.152,
+        "speech_span_s": 7.049,
+        "words": 20,
+        "words_per_s": 2.84,
+        "full_scale_samples": 0,
+        "dc_offset_dbfs": -159.95
+      },
+      "gates": [
+        {
+          "gate": "format",
+          "pass": true,
+          "value": "48000 Hz/16-bit/1 ch/tag 1",
+          "limit": "48000 Hz/16-bit/1 ch/PCM tag 1"
+        },
+        {
+          "gate": "riff_chunks_fmt_data_only",
+          "pass": true,
+          "value": [
+            "fmt ",
+            "data"
+          ],
+          "limit": "['fmt ', 'data'], consistent RIFF size"
+        },
+        {
+          "gate": "duration",
+          "pass": true,
+          "value": 7.394,
+          "limit": "< 60.0 s"
+        },
+        {
+          "gate": "sample_peak",
+          "pass": true,
+          "value": -4.74,
+          "limit": "<= -1.0 dBFS"
+        },
+        {
+          "gate": "true_peak",
+          "pass": true,
+          "value": -4.74,
+          "limit": "<= -1.0 dBTP"
+        },
+        {
+          "gate": "no_clipping",
+          "pass": true,
+          "value": 0,
+          "limit": "0 full-scale samples"
+        },
+        {
+          "gate": "loudness_integrated",
+          "pass": true,
+          "value": -20.0,
+          "limit": "-20.0 +- 0.5 LU"
+        },
+        {
+          "gate": "leading_silence",
+          "pass": true,
+          "value": 0.182,
+          "limit": "0.14-0.3 s below -60.0 dBFS"
+        },
+        {
+          "gate": "trailing_silence",
+          "pass": true,
+          "value": 0.164,
+          "limit": "0.14-0.3 s below -60.0 dBFS"
+        },
+        {
+          "gate": "starts_and_ends_at_zero",
+          "pass": true,
+          "value": [
+            0,
+            0
+          ],
+          "limit": "first/last sample 0"
+        },
+        {
+          "gate": "speaking_rate",
+          "pass": true,
+          "value": 2.84,
+          "limit": "2.0-3.5 words/s (caption words / speech span)"
+        },
+        {
+          "gate": "dc_offset",
+          "pass": true,
+          "value": -159.95,
+          "limit": "<= -80.0 dBFS"
+        }
+      ],
+      "gates_passed": true
+    },
+    {
+      "id": "HV_VOICE_TOUR_04",
+      "local_file": "Art/Audio/Voice/tour_step_4.wav",
+      "station": "Wave-optics station",
+      "caption_text": "The wave-optics station shows field images, profiles, metrics and whether the run agrees with its analytical reference.",
+      "spoken_text": "The wave-optics station shows field images, profiles, metrics and whether the run agrees with its analytical reference.",
+      "spoken_text_changes": [],
+      "default_step_length_s": 8.0,
+      "duration_s": 6.275,
+      "sample_rate": 48000,
+      "channels": 1,
+      "bit_depth": 16,
+      "peak_dbfs": -2.61,
+      "true_peak_dbtp": -2.61,
+      "rms_dbfs": -19.73,
+      "rms_dbfs_speech_span": -19.49,
+      "integrated_lufs": -20.0,
+      "leading_silence_s": 0.18,
+      "trailing_silence_s": 0.159,
+      "words": 17,
+      "words_per_s": 2.86,
+      "sha256": "a1df3ce3e5e0583110ef00f10b1e9cbc974cbb0041696c2c2d773fc868fa8d25",
+      "render": {
+        "seed": 812810961,
+        "model_sample_rate": 22050,
+        "sentences": 1,
+        "phonemes": [
+          "\u00f0\u0259 w\u02c8e\u026av\u02c8\u0251\u02d0pt\u026aks st\u02c8e\u026a\u0283\u0259n \u0283\u02c8o\u028az f\u02c8i\u02d0ld \u02c8\u026am\u026ad\u0292\u1d7bz, p\u0279\u02c8o\u028afa\u026alz, m\u02c8\u025bt\u0279\u026aks \u00e6nd w\u02c8\u025b\u00f0\u025a \u00f0\u0259 \u0279\u02c8\u028cn \u0250\u0261\u0279\u02c8i\u02d0z w\u026a\u00f0 \u026ats \u02cc\u00e6n\u0250l\u02c8\u026a\u027e\u026ak\u0259l \u0279\u02c8\u025bf\u0279\u0259ns."
+        ],
+        "pre_limiter_true_peak_dbtp": -2.61,
+        "limiter_max_gain_reduction_db": 0.0,
+        "quantisation_clipped_samples": 0
+      },
+      "measurements": {
+        "duration_s": 6.275,
+        "sample_rate": 48000,
+        "channels": 1,
+        "bit_depth": 16,
+        "riff_chunks": [
+          "fmt ",
+          "data"
+        ],
+        "peak_dbfs": -2.61,
+        "true_peak_dbtp": -2.61,
+        "rms_dbfs": -19.73,
+        "rms_dbfs_speech_span": -19.49,
+        "integrated_lufs": -20.0,
+        "short_term_max_lufs": -19.05,
+        "momentary_max_lufs": -14.29,
+        "leading_silence_s": 0.18,
+        "trailing_silence_s": 0.159,
+        "leading_digital_zero_s": 0.153,
+        "trailing_digital_zero_s": 0.152,
+        "speech_span_s": 5.936,
+        "words": 17,
+        "words_per_s": 2.86,
+        "full_scale_samples": 0,
+        "dc_offset_dbfs": -141.93
+      },
+      "gates": [
+        {
+          "gate": "format",
+          "pass": true,
+          "value": "48000 Hz/16-bit/1 ch/tag 1",
+          "limit": "48000 Hz/16-bit/1 ch/PCM tag 1"
+        },
+        {
+          "gate": "riff_chunks_fmt_data_only",
+          "pass": true,
+          "value": [
+            "fmt ",
+            "data"
+          ],
+          "limit": "['fmt ', 'data'], consistent RIFF size"
+        },
+        {
+          "gate": "duration",
+          "pass": true,
+          "value": 6.275,
+          "limit": "< 60.0 s"
+        },
+        {
+          "gate": "sample_peak",
+          "pass": true,
+          "value": -2.61,
+          "limit": "<= -1.0 dBFS"
+        },
+        {
+          "gate": "true_peak",
+          "pass": true,
+          "value": -2.61,
+          "limit": "<= -1.0 dBTP"
+        },
+        {
+          "gate": "no_clipping",
+          "pass": true,
+          "value": 0,
+          "limit": "0 full-scale samples"
+        },
+        {
+          "gate": "loudness_integrated",
+          "pass": true,
+          "value": -20.0,
+          "limit": "-20.0 +- 0.5 LU"
+        },
+        {
+          "gate": "leading_silence",
+          "pass": true,
+          "value": 0.18,
+          "limit": "0.14-0.3 s below -60.0 dBFS"
+        },
+        {
+          "gate": "trailing_silence",
+          "pass": true,
+          "value": 0.159,
+          "limit": "0.14-0.3 s below -60.0 dBFS"
+        },
+        {
+          "gate": "starts_and_ends_at_zero",
+          "pass": true,
+          "value": [
+            0,
+            0
+          ],
+          "limit": "first/last sample 0"
+        },
+        {
+          "gate": "speaking_rate",
+          "pass": true,
+          "value": 2.86,
+          "limit": "2.0-3.5 words/s (caption words / speech span)"
+        },
+        {
+          "gate": "dc_offset",
+          "pass": true,
+          "value": -141.93,
+          "limit": "<= -80.0 dBFS"
+        }
+      ],
+      "gates_passed": true
+    },
+    {
+      "id": "HV_VOICE_TOUR_05",
+      "local_file": "Art/Audio/Voice/tour_step_5.wav",
+      "station": "CGH studio",
+      "caption_text": "The CGH studio computes phase-only holograms and reconstructs them numerically. Numerical quality does not prove physical correctness.",
+      "spoken_text": "The C G H studio computes phase-only holograms and reconstructs them numerically. Numerical quality does not prove physical correctness.",
+      "spoken_text_changes": [
+        {
+          "from": "CGH",
+          "to": "C G H",
+          "count": 1,
+          "reason": "Initialism (computer-generated holography): three letters, each with its own stress."
+        }
+      ],
+      "default_step_length_s": 8.0,
+      "duration_s": 8.064,
+      "sample_rate": 48000,
+      "channels": 1,
+      "bit_depth": 16,
+      "peak_dbfs": -3.29,
+      "true_peak_dbtp": -3.29,
+      "rms_dbfs": -20.02,
+      "rms_dbfs_speech_span": -19.82,
+      "integrated_lufs": -20.0,
+      "leading_silence_s": 0.18,
+      "trailing_silence_s": 0.17,
+      "words": 17,
+      "words_per_s": 2.2,
+      "sha256": "0958d09cb3c440f2ed7fc8466f1890a29809cccbaf4663048830bc7843128ba3",
+      "render": {
+        "seed": 2621084511,
+        "model_sample_rate": 22050,
+        "sentences": 2,
+        "phonemes": [
+          "\u00f0\u0259 s\u02c8i\u02d0 d\u0292\u02c8i\u02d0\u02b2 \u02c8e\u026at\u0283 st\u02c8u\u02d0d\u026a\u02b2\u02cco\u028a k\u0259mpj\u02c8u\u02d0ts f\u02c8e\u026az\u02c8o\u028anli h\u02c8\u0251\u02d0l\u0259\u0261\u0279\u02cc\u00e6mz \u00e6nd \u0279\u02cci\u02d0k\u02c8\u0251\u02d0nst\u0279\u028ckts \u00f0\u02cc\u025bm nu\u02d0m\u02c8\u025b\u0279\u026akli.",
+          "nu\u02d0m\u02c8\u025b\u0279\u026ak\u0259l kw\u02c8\u0254l\u1d7b\u027ei d\u028czn\u02cc\u0251\u02d0t p\u0279\u02c8u\u02d0v f\u02c8\u026az\u026ak\u0259l k\u025a\u0279\u02c8\u025bktn\u0259s."
+        ],
+        "pre_limiter_true_peak_dbtp": -3.29,
+        "limiter_max_gain_reduction_db": 0.0,
+        "quantisation_clipped_samples": 0
+      },
+      "measurements": {
+        "duration_s": 8.064,
+        "sample_rate": 48000,
+        "channels": 1,
+        "bit_depth": 16,
+        "riff_chunks": [
+          "fmt ",
+          "data"
+        ],
+        "peak_dbfs": -3.29,
+        "true_peak_dbtp": -3.29,
+        "rms_dbfs": -20.02,
+        "rms_dbfs_speech_span": -19.82,
+        "integrated_lufs": -20.0,
+        "short_term_max_lufs": -19.69,
+        "momentary_max_lufs": -16.51,
+        "leading_silence_s": 0.18,
+        "trailing_silence_s": 0.17,
+        "leading_digital_zero_s": 0.153,
+        "trailing_digital_zero_s": 0.153,
+        "speech_span_s": 7.715,
+        "words": 17,
+        "words_per_s": 2.2,
+        "full_scale_samples": 0,
+        "dc_offset_dbfs": -152.55
+      },
+      "gates": [
+        {
+          "gate": "format",
+          "pass": true,
+          "value": "48000 Hz/16-bit/1 ch/tag 1",
+          "limit": "48000 Hz/16-bit/1 ch/PCM tag 1"
+        },
+        {
+          "gate": "riff_chunks_fmt_data_only",
+          "pass": true,
+          "value": [
+            "fmt ",
+            "data"
+          ],
+          "limit": "['fmt ', 'data'], consistent RIFF size"
+        },
+        {
+          "gate": "duration",
+          "pass": true,
+          "value": 8.064,
+          "limit": "< 60.0 s"
+        },
+        {
+          "gate": "sample_peak",
+          "pass": true,
+          "value": -3.29,
+          "limit": "<= -1.0 dBFS"
+        },
+        {
+          "gate": "true_peak",
+          "pass": true,
+          "value": -3.29,
+          "limit": "<= -1.0 dBTP"
+        },
+        {
+          "gate": "no_clipping",
+          "pass": true,
+          "value": 0,
+          "limit": "0 full-scale samples"
+        },
+        {
+          "gate": "loudness_integrated",
+          "pass": true,
+          "value": -20.0,
+          "limit": "-20.0 +- 0.5 LU"
+        },
+        {
+          "gate": "leading_silence",
+          "pass": true,
+          "value": 0.18,
+          "limit": "0.14-0.3 s below -60.0 dBFS"
+        },
+        {
+          "gate": "trailing_silence",
+          "pass": true,
+          "value": 0.17,
+          "limit": "0.14-0.3 s below -60.0 dBFS"
+        },
+        {
+          "gate": "starts_and_ends_at_zero",
+          "pass": true,
+          "value": [
+            0,
+            0
+          ],
+          "limit": "first/last sample 0"
+        },
+        {
+          "gate": "speaking_rate",
+          "pass": true,
+          "value": 2.2,
+          "limit": "2.0-3.5 words/s (caption words / speech span)"
+        },
+        {
+          "gate": "dc_offset",
+          "pass": true,
+          "value": -152.55,
+          "limit": "<= -80.0 dBFS"
+        }
+      ],
+      "gates_passed": true
+    },
+    {
+      "id": "HV_VOICE_TOUR_06",
+      "local_file": "Art/Audio/Voice/tour_step_6.wav",
+      "station": "Analysis",
+      "caption_text": "The analysis station runs parameter sweeps; every point is recorded as its own reproducible experiment.",
+      "spoken_text": "The analysis station runs parameter sweeps; every point is recorded as its own reproducible experiment.",
+      "spoken_text_changes": [],
+      "default_step_length_s": 7.0,
+      "duration_s": 5.738,
+      "sample_rate": 48000,
+      "channels": 1,
+      "bit_depth": 16,
+      "peak_dbfs": -3.24,
+      "true_peak_dbtp": -3.23,
+      "rms_dbfs": -19.83,
+      "rms_dbfs_speech_span": -19.56,
+      "integrated_lufs": -20.0,
+      "leading_silence_s": 0.178,
+      "trailing_silence_s": 0.174,
+      "words": 15,
+      "words_per_s": 2.79,
+      "sha256": "fd78406b542f04e6ffff231bffc7e7e74c9c3df306b5c3605688af7e1d376453",
+      "render": {
+        "seed": 1900074237,
+        "model_sample_rate": 22050,
+        "sentences": 1,
+        "phonemes": [
+          "\u00f0\u026a\u02b2 \u0250n\u02c8\u00e6l\u0259s\u02cc\u026as st\u02c8e\u026a\u0283\u0259n \u0279\u02c8\u028cnz p\u025a\u0279\u02c8\u00e6m\u026a\u027e\u025a sw\u02c8i\u02d0ps; \u02c8\u025bv\u0279i p\u02c8\u0254\u026ant \u026az \u0279\u1d7bk\u02c8\u0254\u02d0\u0279d\u1d7bd \u00e6z \u026ats \u02c8o\u028an \u0279\u1d7bp\u0279\u0259d\u02c8u\u02d0s\u1d7bb\u0259l \u025bksp\u02c8\u025b\u0279\u026am\u0259nt."
+        ],
+        "pre_limiter_true_peak_dbtp": -3.23,
+        "limiter_max_gain_reduction_db": 0.0,
+        "quantisation_clipped_samples": 0
+      },
+      "measurements": {
+        "duration_s": 5.738,
+        "sample_rate": 48000,
+        "channels": 1,
+        "bit_depth": 16,
+        "riff_chunks": [
+          "fmt ",
+          "data"
+        ],
+        "peak_dbfs": -3.24,
+        "true_peak_dbtp": -3.23,
+        "rms_dbfs": -19.83,
+        "rms_dbfs_speech_span": -19.56,
+        "integrated_lufs": -20.0,
+        "short_term_max_lufs": -19.83,
+        "momentary_max_lufs": -17.14,
+        "leading_silence_s": 0.178,
+        "trailing_silence_s": 0.174,
+        "leading_digital_zero_s": 0.153,
+        "trailing_digital_zero_s": 0.153,
+        "speech_span_s": 5.385,
+        "words": 15,
+        "words_per_s": 2.79,
+        "full_scale_samples": 0,
+        "dc_offset_dbfs": -148.33
+      },
+      "gates": [
+        {
+          "gate": "format",
+          "pass": true,
+          "value": "48000 Hz/16-bit/1 ch/tag 1",
+          "limit": "48000 Hz/16-bit/1 ch/PCM tag 1"
+        },
+        {
+          "gate": "riff_chunks_fmt_data_only",
+          "pass": true,
+          "value": [
+            "fmt ",
+            "data"
+          ],
+          "limit": "['fmt ', 'data'], consistent RIFF size"
+        },
+        {
+          "gate": "duration",
+          "pass": true,
+          "value": 5.738,
+          "limit": "< 60.0 s"
+        },
+        {
+          "gate": "sample_peak",
+          "pass": true,
+          "value": -3.24,
+          "limit": "<= -1.0 dBFS"
+        },
+        {
+          "gate": "true_peak",
+          "pass": true,
+          "value": -3.23,
+          "limit": "<= -1.0 dBTP"
+        },
+        {
+          "gate": "no_clipping",
+          "pass": true,
+          "value": 0,
+          "limit": "0 full-scale samples"
+        },
+        {
+          "gate": "loudness_integrated",
+          "pass": true,
+          "value": -20.0,
+          "limit": "-20.0 +- 0.5 LU"
+        },
+        {
+          "gate": "leading_silence",
+          "pass": true,
+          "value": 0.178,
+          "limit": "0.14-0.3 s below -60.0 dBFS"
+        },
+        {
+          "gate": "trailing_silence",
+          "pass": true,
+          "value": 0.174,
+          "limit": "0.14-0.3 s below -60.0 dBFS"
+        },
+        {
+          "gate": "starts_and_ends_at_zero",
+          "pass": true,
+          "value": [
+            0,
+            0
+          ],
+          "limit": "first/last sample 0"
+        },
+        {
+          "gate": "speaking_rate",
+          "pass": true,
+          "value": 2.79,
+          "limit": "2.0-3.5 words/s (caption words / speech span)"
+        },
+        {
+          "gate": "dc_offset",
+          "pass": true,
+          "value": -148.33,
+          "limit": "<= -80.0 dBFS"
+        }
+      ],
+      "gates_passed": true
+    },
+    {
+      "id": "HV_VOICE_TOUR_07",
+      "local_file": "Art/Audio/Voice/tour_step_7.wav",
+      "station": "Archive",
+      "caption_text": "The archive keeps every run with its settings, seeds, hashes and validation state, and exports reports.",
+      "spoken_text": "The archive keeps every run with its settings, seeds, hashes and validation state, and exports reports.",
+      "spoken_text_changes": [],
+      "default_step_length_s": 7.0,
+      "duration_s": 6.533,
+      "sample_rate": 48000,
+      "channels": 1,
+      "bit_depth": 16,
+      "peak_dbfs": -3.3,
+      "true_peak_dbtp": -3.29,
+      "rms_dbfs": -19.83,
+      "rms_dbfs_speech_span": -19.6,
+      "integrated_lufs": -20.0,
+      "leading_silence_s": 0.176,
+      "trailing_silence_s": 0.17,
+      "words": 16,
+      "words_per_s": 2.59,
+      "sha256": "a733bfe1115d0e254b88dc090d0bd855b56ebff65020c6660bdc2753e86a0f98",
+      "render": {
+        "seed": 4122418854,
+        "model_sample_rate": 22050,
+        "sentences": 1,
+        "phonemes": [
+          "\u00f0\u026a\u02b2 \u02c8\u0251\u02d0\u0279ka\u026av k\u02c8i\u02d0ps \u02c8\u025bv\u0279i \u0279\u02c8\u028cn w\u026a\u00f0 \u026ats s\u02c8\u025b\u027e\u026a\u014bz, s\u02c8i\u02d0dz, h\u02c8\u00e6\u0283\u1d7bz \u00e6nd v\u02cc\u00e6l\u026ad\u02c8e\u026a\u0283\u0259n st\u02c8e\u026at, \u00e6nd \u02c8\u025bksp\u0254\u02d0\u0279ts \u0279\u1d7bp\u02c8\u0254\u02d0\u0279ts."
+        ],
+        "pre_limiter_true_peak_dbtp": -3.29,
+        "limiter_max_gain_reduction_db": 0.0,
+        "quantisation_clipped_samples": 0
+      },
+      "measurements": {
+        "duration_s": 6.533,
+        "sample_rate": 48000,
+        "channels": 1,
+        "bit_depth": 16,
+        "riff_chunks": [
+          "fmt ",
+          "data"
+        ],
+        "peak_dbfs": -3.3,
+        "true_peak_dbtp": -3.29,
+        "rms_dbfs": -19.83,
+        "rms_dbfs_speech_span": -19.6,
+        "integrated_lufs": -20.0,
+        "short_term_max_lufs": -19.33,
+        "momentary_max_lufs": -15.56,
+        "leading_silence_s": 0.176,
+        "trailing_silence_s": 0.17,
+        "leading_digital_zero_s": 0.153,
+        "trailing_digital_zero_s": 0.152,
+        "speech_span_s": 6.186,
+        "words": 16,
+        "words_per_s": 2.59,
+        "full_scale_samples": 0,
+        "dc_offset_dbfs": -171.94
+      },
+      "gates": [
+        {
+          "gate": "format",
+          "pass": true,
+          "value": "48000 Hz/16-bit/1 ch/tag 1",
+          "limit": "48000 Hz/16-bit/1 ch/PCM tag 1"
+        },
+        {
+          "gate": "riff_chunks_fmt_data_only",
+          "pass": true,
+          "value": [
+            "fmt ",
+            "data"
+          ],
+          "limit": "['fmt ', 'data'], consistent RIFF size"
+        },
+        {
+          "gate": "duration",
+          "pass": true,
+          "value": 6.533,
+          "limit": "< 60.0 s"
+        },
+        {
+          "gate": "sample_peak",
+          "pass": true,
+          "value": -3.3,
+          "limit": "<= -1.0 dBFS"
+        },
+        {
+          "gate": "true_peak",
+          "pass": true,
+          "value": -3.29,
+          "limit": "<= -1.0 dBTP"
+        },
+        {
+          "gate": "no_clipping",
+          "pass": true,
+          "value": 0,
+          "limit": "0 full-scale samples"
+        },
+        {
+          "gate": "loudness_integrated",
+          "pass": true,
+          "value": -20.0,
+          "limit": "-20.0 +- 0.5 LU"
+        },
+        {
+          "gate": "leading_silence",
+          "pass": true,
+          "value": 0.176,
+          "limit": "0.14-0.3 s below -60.0 dBFS"
+        },
+        {
+          "gate": "trailing_silence",
+          "pass": true,
+          "value": 0.17,
+          "limit": "0.14-0.3 s below -60.0 dBFS"
+        },
+        {
+          "gate": "starts_and_ends_at_zero",
+          "pass": true,
+          "value": [
+            0,
+            0
+          ],
+          "limit": "first/last sample 0"
+        },
+        {
+          "gate": "speaking_rate",
+          "pass": true,
+          "value": 2.59,
+          "limit": "2.0-3.5 words/s (caption words / speech span)"
+        },
+        {
+          "gate": "dc_offset",
+          "pass": true,
+          "value": -171.94,
+          "limit": "<= -80.0 dBFS"
+        }
+      ],
+      "gates_passed": true
+    },
+    {
+      "id": "HV_VOICE_TOUR_08",
+      "local_file": "Art/Audio/Voice/tour_step_8.wav",
+      "station": "Presentation theatre",
+      "caption_text": "Demonstration complete. The scientific view is restored. Press P to replay, or F2 to return to the desktop.",
+      "spoken_text": "Demonstration complete. The scientific view is restored. Press P to replay, or F 2 to return to the desktop.",
+      "spoken_text_changes": [
+        {
+          "from": "F2",
+          "to": "F 2",
+          "count": 1,
+          "reason": "Keyboard key: letter F, then the number two. (Same phonemes as 'F2' in this build; kept as a safeguard.)"
+        }
+      ],
+      "default_step_length_s": 6.0,
+      "duration_s": 7.332,
+      "sample_rate": 48000,
+      "channels": 1,
+      "bit_depth": 16,
+      "peak_dbfs": -2.69,
+      "true_peak_dbtp": -2.67,
+      "rms_dbfs": -20.18,
+      "rms_dbfs_speech_span": -19.97,
+      "integrated_lufs": -20.0,
+      "leading_silence_s": 0.177,
+      "trailing_silence_s": 0.175,
+      "words": 18,
+      "words_per_s": 2.58,
+      "sha256": "c90edd6c52e913db4d696066f243887f92bb04468cec14d2f31a094e3dd6be8c",
+      "render": {
+        "seed": 505559597,
+        "model_sample_rate": 22050,
+        "sentences": 3,
+        "phonemes": [
+          "d\u02cc\u025bm\u0259nst\u0279\u02c8e\u026a\u0283\u0259n k\u0259mpl\u02c8i\u02d0t.",
+          "\u00f0\u0259 sa\u026a\u0259nt\u02c8\u026af\u026ak vj\u02c8u\u02d0 \u026az \u0279\u1d7bst\u02c8\u0254\u02d0\u0279d.",
+          "p\u0279\u02c8\u025bs p\u02c8i\u02d0 t\u0259 \u0279\u02c8i\u02d0ple\u026a, \u0254\u02d0\u0279 \u02c8\u025bf t\u02c8u\u02d0 t\u0259 \u0279\u1d7bt\u02c8\u025c\u02d0n t\u0259 \u00f0\u0259 d\u02c8\u025bskt\u0251\u02d0p."
+        ],
+        "pre_limiter_true_peak_dbtp": -2.67,
+        "limiter_max_gain_reduction_db": 0.0,
+        "quantisation_clipped_samples": 0
+      },
+      "measurements": {
+        "duration_s": 7.332,
+        "sample_rate": 48000,
+        "channels": 1,
+        "bit_depth": 16,
+        "riff_chunks": [
+          "fmt ",
+          "data"
+        ],
+        "peak_dbfs": -2.69,
+        "true_peak_dbtp": -2.67,
+        "rms_dbfs": -20.18,
+        "rms_dbfs_speech_span": -19.97,
+        "integrated_lufs": -20.0,
+        "short_term_max_lufs": -19.21,
+        "momentary_max_lufs": -17.37,
+        "leading_silence_s": 0.177,
+        "trailing_silence_s": 0.175,
+        "leading_digital_zero_s": 0.152,
+        "trailing_digital_zero_s": 0.153,
+        "speech_span_s": 6.979,
+        "words": 18,
+        "words_per_s": 2.58,
+        "full_scale_samples": 0,
+        "dc_offset_dbfs": -154.92
+      },
+      "gates": [
+        {
+          "gate": "format",
+          "pass": true,
+          "value": "48000 Hz/16-bit/1 ch/tag 1",
+          "limit": "48000 Hz/16-bit/1 ch/PCM tag 1"
+        },
+        {
+          "gate": "riff_chunks_fmt_data_only",
+          "pass": true,
+          "value": [
+            "fmt ",
+            "data"
+          ],
+          "limit": "['fmt ', 'data'], consistent RIFF size"
+        },
+        {
+          "gate": "duration",
+          "pass": true,
+          "value": 7.332,
+          "limit": "< 60.0 s"
+        },
+        {
+          "gate": "sample_peak",
+          "pass": true,
+          "value": -2.69,
+          "limit": "<= -1.0 dBFS"
+        },
+        {
+          "gate": "true_peak",
+          "pass": true,
+          "value": -2.67,
+          "limit": "<= -1.0 dBTP"
+        },
+        {
+          "gate": "no_clipping",
+          "pass": true,
+          "value": 0,
+          "limit": "0 full-scale samples"
+        },
+        {
+          "gate": "loudness_integrated",
+          "pass": true,
+          "value": -20.0,
+          "limit": "-20.0 +- 0.5 LU"
+        },
+        {
+          "gate": "leading_silence",
+          "pass": true,
+          "value": 0.177,
+          "limit": "0.14-0.3 s below -60.0 dBFS"
+        },
+        {
+          "gate": "trailing_silence",
+          "pass": true,
+          "value": 0.175,
+          "limit": "0.14-0.3 s below -60.0 dBFS"
+        },
+        {
+          "gate": "starts_and_ends_at_zero",
+          "pass": true,
+          "value": [
+            0,
+            0
+          ],
+          "limit": "first/last sample 0"
+        },
+        {
+          "gate": "speaking_rate",
+          "pass": true,
+          "value": 2.58,
+          "limit": "2.0-3.5 words/s (caption words / speech span)"
+        },
+        {
+          "gate": "dc_offset",
+          "pass": true,
+          "value": -154.92,
+          "limit": "<= -80.0 dBFS"
+        }
+      ],
+      "gates_passed": true
+    }
+  ],
+  "summary": {
+    "files": 8,
+    "integrated_lufs_spread_lu": 0.0,
+    "failures": [],
+    "all_passed": true
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "textures": [
+    {
+      "surface": "Dark resin floor: mottling, orange peel, sparse light aggregate flecks",
+      "tile_cm": 200,
+      "file": "Art/Textures/T_HV_ResinFloor_M.png",
+      "sha256": "080695ef1e7d0387fa3fced80ee862a2af08f1da4a9d14c3a29754d832e8c80c",
+      "licence": "Project-Original",
+      "generator": "Tools/Textures/generate_textures.py"
+    },
+    {
+      "surface": "Dark resin floor: mottling, orange peel, sparse light aggregate flecks",
+      "tile_cm": 200,
+      "file": "Art/Textures/T_HV_ResinFloor_N.png",
+      "sha256": "2fcf31d041588cf620811b0e3e67aa2b0154b5174280596842287bccd83dcb61",
+      "licence": "Project-Original",
+      "generator": "Tools/Textures/generate_textures.py"
+    },
+    {
+      "surface": "Composite wall panel: fine fibre grain, gentle waviness",
+      "tile_cm": 120,
+      "file": "Art/Textures/T_HV_WallComposite_M.png",
+      "sha256": "2580ab50ede5ec65c054427a83278ec782488379f0c2896fe5b4658fabe56e54",
+      "licence": "Project-Original",
+      "generator": "Tools/Textures/generate_textures.py"
+    },
+    {
+      "surface": "Composite wall panel: fine fibre grain, gentle waviness",
+      "tile_cm": 120,
+      "file": "Art/Textures/T_HV_WallComposite_N.png",
+      "sha256": "f9fdb7bf271836084e7274fe74419b76a543339c58420584931ff0b11eb8b110",
+      "licence": "Project-Original",
+      "generator": "Tools/Textures/generate_textures.py"
+    },
+    {
+      "surface": "Brushed / bead-blasted anodised aluminium: directional streaks",
+      "tile_cm": 20,
+      "file": "Art/Textures/T_HV_BrushedMetal_M.png",
+      "sha256": "f66e5e47cd57176431422470603eef534797ae9a92b392b7ce01a26169b7cf41",
+      "licence": "Project-Original",
+      "generator": "Tools/Textures/generate_textures.py"
+    },
+    {
+      "surface": "Brushed / bead-blasted anodised aluminium: directional streaks",
+      "tile_cm": 20,
+      "file": "Art/Textures/T_HV_BrushedMetal_N.png",
+      "sha256": "217002cba049416fa0d501aea78275c93f9a726c9555bd7cc392269f6d6add41",
+      "licence": "Project-Original",
+      "generator": "Tools/Textures/generate_textures.py"
+    },
+    {
+      "surface": "Moulded polymer / rubber stipple",
+      "tile_cm": 8,
+      "file": "Art/Textures/T_HV_Polymer_M.png",
+      "sha256": "453e0b7cdd5d1f9173135d5544ae23e57f4251ffb215b16e179445f63b9c5393",
+      "licence": "Project-Original",
+      "generator": "Tools/Textures/generate_textures.py"
+    },
+    {
+      "surface": "Moulded polymer / rubber stipple",
+      "tile_cm": 8,
+      "file": "Art/Textures/T_HV_Polymer_N.png",
+      "sha256": "166c313a0b0ff66b54642bde51f769b84f366e89777cfc0be974cfdb2ed40ac7",
+      "licence": "Project-Original",
+      "generator": "Tools/Textures/generate_textures.py"
+    },
+    {
+      "surface": "Plain-weave upholstery fabric, 32 threads per tile",
+      "tile_cm": 4,
+      "file": "Art/Textures/T_HV_Fabric_M.png",
+      "sha256": "7731cc69344ed9a5defb83e4811293c44b86d4c4f09ddfb4a5645821f57912af",
+      "licence": "Project-Original",
+      "generator": "Tools/Textures/generate_textures.py"
+    },
+    {
+      "surface": "Plain-weave upholstery fabric, 32 threads per tile",
+      "tile_cm": 4,
+      "file": "Art/Textures/T_HV_Fabric_N.png",
+      "sha256": "b2b5038eed7b68946989f0c66eb5b2e50a5e8c264f5cabd2c621fbebc3550bb3",
+      "licence": "Project-Original",
+      "generator": "Tools/Textures/generate_textures.py"
+    },
+    {
+      "surface": "Optical breadboard top: M6 clearance holes (6.6 mm) on a 25 mm grid, 0.6 mm chamfer",
+      "tile_cm": 10.0,
+      "file": "Art/Textures/T_HV_Breadboard_M.png",
+      "sha256": "476da8f8afdefb6454d381e5e10f996793fa00ed9a1e61605ca11d9574e211ec",
+      "licence": "Project-Original",
+      "generator": "Tools/Textures/generate_textures.py"
+    },
+    {
+      "surface": "Optical breadboard top: M6 clearance holes (6.6 mm) on a 25 mm grid, 0.6 mm chamfer",
+      "tile_cm": 10.0,
+      "file": "Art/Textures/T_HV_Breadboard_N.png",
+      "sha256": "0398cb597cbe87f156ff775469c228bd8f40ea13edd9e9f49bf8b949ce419a42",
+      "licence": "Project-Original",
+      "generator": "Tools/Textures/generate_textures.py"
+    }
+  ]
+}

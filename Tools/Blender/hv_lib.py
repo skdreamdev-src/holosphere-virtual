@@ -91,6 +91,8 @@ MATERIALS: dict[str, dict] = {
                             note="Visualisation volume (clear, faint cyan glow). Preview only; UE uses its own "
                                  "translucent material."),
     "M_HV_FloorResin": dict(color="#1C242C", metallic=0.0, roughness=0.45, note="Dark resin floor."),
+    "M_HV_Breadboard": dict(color="#8C969E", metallic=1.0, roughness=0.38,
+                            note="Stainless optical breadboard top (laboratory table, spawned in C++; texture adds the M6 hole grid)."),
     "M_HV_WallComposite": dict(color="#1D2836", metallic=0.0, roughness=0.55,
                                note="Matte architectural composite, deep navy (art direction from the master concept "
                                     "board, 2026-12-01; was cool grey #C9D3D9)."),

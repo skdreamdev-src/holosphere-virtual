@@ -49,6 +49,11 @@ public:
 	/** Stops a playing user narration (guided demonstration stopped, or the next step starts). */
 	void StopUserNarration();
 
+	/** Bundled narration (synthetic voice, Art/Audio/Voice/tour_step_<n>.wav, staged with the application). */
+	static FString GetBundledNarrationDir();
+	/** Narration file for a guided-demonstration step (1-based): the user's recording first, then the bundled voice if allowed; empty if none. */
+	static FString FindNarrationFile(int32 StepNumber, bool bAllowBundled, bool* bOutBundled = nullptr);
+
 	/** Folder for optional narration files: <Documents>/HOLOSPHERE VIRTUAL/Narration (tour_step_<n>.wav). */
 	static FString GetNarrationDir();
 

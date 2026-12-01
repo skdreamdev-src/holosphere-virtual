@@ -19,7 +19,10 @@ Run `HoloSphereVirtual.exe`. The application opens on the **desktop** view. Pres
 - **Auto-connect** links components in order along the beam; **Align to source axis** puts every component on the optical axis (the wave solver models coaxial systems).
 - **Undo / Redo** (Ctrl+Z / Ctrl+Y) cover all design edits. Recorded experiments are never changed by undo.
 - **Custom 3D model** (bottom of the Inspector): replace the laboratory look of the selected component with your own model.
-  - Format: Wavefront `.obj` in **metres**, origin at the base of the mount, +X along the optical axis, +Z up. At most 64 MB, 500 000 triangles and 2 m across. Materials and textures in the file are ignored; the model uses the instrument finish.
+  - Formats: Wavefront `.obj` in **metres** with +Z up; **glTF 2.0** (`.glb`, or `.gltf` with its `.bin` buffer files next to it); **binary FBX** (`.fbx`, FBX 2011 or newer). glTF and FBX are converted from their own units and axes, so export them with your tool's defaults.
+  - Model the part with its origin at the base of the mount, +X along the optical axis and +Z up. At most 64 MB (a `.gltf` and its buffer files together), 500 000 triangles and 2 m across.
+  - Materials, textures, animation and skinning in the file are ignored; the model uses the instrument finish.
+  - Not accepted: ASCII FBX, FBX older than 2011, glTF with Draco or meshopt mesh compression or with sparse accessors. Export again without these options, or as `.obj`.
   - Licence: choose *My own work*, *CC0-1.0* or *CC-BY-4.0*, name the creator, and for models you did not make give the web page where you checked the licence. CC BY also needs the attribution text. Models under NonCommercial or NoDerivatives licences, or with terms you cannot verify, are refused, and nothing changes.
   - The licence, creator, source and a SHA-256 fingerprint of the file are saved in the project and appear in reports.
   - The model is only a visual. The solvers keep using the component's catalogue model, so results do not change.
@@ -58,10 +61,40 @@ Enter a sweep parameter such as `sensor.intensity/position_x_m` or `Slit/width_m
 
 Stations: arrival, optical bench (your layout at true scale), central chamber (latest reconstruction inside a decorative glass sphere; cinematic slices are illustrative), wave-optics station, CGH studio, analysis, archive and presentation theatre.
 
-**Narration for the guided demonstration (optional).** The demonstration has 8 steps and always shows captions. HOLOSPHERE VIRTUAL ships no recorded voice. To add one, put your own recordings in `Documents/HOLOSPHERE VIRTUAL/Narration` as `tour_step_1.wav` … `tour_step_8.wav` (16-bit PCM, mono or stereo, 8–192 kHz, at most 50 MB each). Each step plays its file on the voice volume, lowers the music, and waits until the recording ends (up to two minutes). Steps without a file just show their caption. A file that cannot be played is reported in the log. You are responsible for the rights to any recording you add. The caption texts are listed in `Documentation/User/NARRATION_SCRIPT.md`.
+**Narration for the guided demonstration.** The demonstration has 8 steps and always shows captions.
+- **Bundled voice.** The steps are spoken by a synthetic English voice. It was generated offline with the Piper text-to-speech engine from a voice model trained on public-domain (CC0) recordings; it is not a recording of a person reading these lines.
+  - **Settings → Bundled narration voice** turns it off.
+  - The voice plays on the voice volume and lowers the music.
+- **Your own recordings.** Put them in `Documents/HOLOSPHERE VIRTUAL/Narration` as `tour_step_1.wav` … `tour_step_8.wav`: 16-bit PCM, mono or stereo, 8–192 kHz, at most 50 MB each.
+  - A recording of your own always replaces the bundled voice for its step.
+  - Each step waits until its recording ends, for up to two minutes.
+  - A file that cannot be played is reported in the log.
+  - You are responsible for the rights to any recording you add.
+- The caption texts are listed in `Documentation/User/NARRATION_SCRIPT.md`.
+
+**Virtual reality (OpenXR headset).**
+- **Setup:** connect the headset and start its OpenXR runtime (for example SteamVR or Meta Quest Link) *before* starting HOLOSPHERE VIRTUAL.
+- **Start:** **Settings → Virtual reality → Enter VR**. If nothing can be used, the panel says why (no runtime, or no headset connected), and nothing changes. You can also start with `-vr` on the command line.
+- **What you see:** the headset shows the same laboratory and project; the window mirrors it.
+- **Controls:**
+
+| Controller | Action |
+|---|---|
+| Right trigger | select a bench component or a station (point with the beam) |
+| Right stick click | teleport to the floor point under the beam |
+| Right stick left / right | snap turn (angle from Settings) |
+| Right stick up / down | move the selected component along the bench |
+| Left stick | walk (when locomotion is set to smooth) |
+| A or X | scientific / cinematic view |
+| Menu | guided demonstration |
+| B or Y | stop the demonstration |
+
+- **Station panels:** the full panels with their controls are screen panels on the desktop; in VR each station's 3D screen shows its results, and captions appear in front of you.
+- **Leaving VR:** **Settings → Back to desktop**, or press F2.
+- **Not yet verified:** VR has been tested without a headset only; see the limitations register.
 
 ## 8. Settings
-Bottom panel → **Settings**: UI scale, high contrast, colour map (viridis, cividis for colour-vision deficiency, inferno, grayscale), reduced motion, low effects, captions, master mute and six volume sliders, locomotion (smooth/teleport), snap turning, walking speed, mouse sensitivity, invert Y, field of view and layout snap.
+Bottom panel → **Settings**: UI scale, high contrast, colour map (viridis, cividis for colour-vision deficiency, inferno, grayscale), reduced motion, low effects, captions, bundled narration voice, master mute and six volume sliders, locomotion (smooth/teleport), snap turning, walking speed, mouse sensitivity, invert Y, field of view, layout snap, and virtual reality (enter / leave).
 
 ## 9. Files
 | What | Where |

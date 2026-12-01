@@ -19,6 +19,11 @@ ADR-001 to ADR-009 were proposed in the Milestone 00 audit (§8) and accepted on
 | 012 | Resolution of the audit's blocking questions (Q1–Q3) | Accepted |
 | 013 | UI technology: Slate in C++, shared by desktop and lab | Accepted |
 | 014 | Laboratory built procedurally from data at runtime | Accepted |
+| 015 | Laboratory art direction from the master concept board | Accepted |
+| 016 | VR mode on OpenXR, alongside the desktop laboratory | Accepted (not verified on a headset) |
+| 017 | In-app glTF 2.0 and binary FBX import with own readers | Accepted |
+| 018 | Bundled synthetic narration voice (Piper, CC0-trained voice) | Accepted |
+| 019 | Procedural world-aligned surface textures | Accepted |
 
 ---
 
@@ -73,3 +78,59 @@ Status: accepted 2026-12-01 (owner chose "restyle the lab").
 Context: the complete package edition adds an AI-generated concept board, a mood reference whose technical labels are not requirements (DATA_ERRATA, "Complete edition"). The laboratory looked overexposed and white next to it.
 Decision: deep navy wall composite (`#1D2836`), cool blue-white diffusers, cool and violet point lights at 30 % of their former output, a light blue height fog beyond 5 m, and a fixed exposure of +0.5 EV100 (`lab_layout.json` `atmosphere`). The fixed exposure keeps the unlit station screens readable; the dimmer room light sets the mood. The central chamber gains the existing halo ring, a new projection base with cyan rings and light engine, and a 1 m glass presentation sphere (HV_ENV_002) that encloses the chamber display. The display's depth slices are centred on the sphere. The glass master has an optional Fresnel rim (RimOpacity, RimGlow). The chamber caption uses the engine's unlit text material.
 Consequences: every new piece is decorative and labelled as such; data, solvers and the scientific/cinematic separation are unchanged. Not adopted from the board: hardware, display specifications, AI or multi-user features, Lumen or Nanite.
+
+## ADR-016 VR mode on OpenXR, alongside the desktop laboratory
+Status: accepted 2026-12-01 (owner: "complete this project without any condition"); amends ADR-012 Q2, which deferred XR.
+Context: the spec asks for an immersive laboratory and testing "in both UX modes". ADR-012 kept the interaction layer input-agnostic so an XR rig could be added. No headset or OpenXR runtime is available on the development PC.
+Decision:
+- **Plugin:** the engine's OpenXR plugin is enabled. With no runtime present it reports that and the application continues without VR.
+- **Rig:** the existing laboratory pawn gets a second rig: a camera locked to the headset on a floor-level origin, two aim-pose motion controllers, a pointer beam and a head-locked caption line. Selecting, teleporting, snap turning, moving the selection, the presentation toggle and the guided demonstration reuse the desktop code paths, with the trace starting from the right hand.
+- **Input:** legacy action/axis mappings (`XR_*` in `Config/DefaultInput.ini`) for Touch, Index and Mixed Reality controllers. UE 5.8's OpenXR input still builds actions from them when no Enhanced Input contexts are configured; that path is deprecated, and moving to Enhanced Input mapping contexts is the upgrade path.
+- **Entry and exit:** VR is entered from Settings → Virtual reality, which shows the reason when it is unavailable, or with `-vr`. It is left with Back to desktop or F2.
+- **Station panels:** they stay screen-space Slate on the desktop. In VR, each station's 3D screen and captions carry the information.
+
+Consequences: science, services and the desktop shell are unchanged. The rig, the refusal path and the input mappings are covered by automation (`HoloSphere.Laboratory.VRRigInputAndFallback`, with and without a renderer). Rendering and input inside a real headset are **not verified**; this is recorded in the limitations register and QA status.
+
+## ADR-017 In-app glTF 2.0 and binary FBX import with own readers
+Status: accepted 2026-12-01.
+Context: users could attach only OBJ models in the application; FBX and glTF had to go through the editor pipeline. The engine's FBX SDK and Interchange importers are editor-side and not available in a shipped game.
+Decision:
+- **Readers:** engine-agnostic readers in `HoloDeviceDesigner/Science`, beside the OBJ reader (ADR-010):
+  - glTF 2.0 `.gltf` and `.glb`: JSON, data URIs and external buffers, node hierarchy, triangle lists, strips and fans;
+  - binary FBX 7.1+: 32- and 64-bit records, zlib-compressed arrays through an in-house DEFLATE decoder written from RFC 1950/1951, pivots, pre/post rotation, geometric transforms and the axis/unit system stored in the file.
+- **Common frame:** all formats are converted to the OBJ component frame (metres, +Z up, +X optical axis).
+- **Validation:** shared limits and diagnostics (64 MB, 500 000 triangles, 2 m).
+- **Refused with a clear reason:**
+  - Draco/meshopt compression and sparse accessors;
+  - ASCII and pre-2011 FBX;
+  - buffer files outside the model's folder.
+- **Provenance:** the fingerprint covers the model file and its buffer files.
+
+Consequences: the solver models are unchanged (imported models are visuals). The readers are tested on in-memory fixtures and on real Blender exports, which give identical bounds and outward winding across three FBX settings, GLB, glTF+bin and OBJ: `Tests/Fixtures/Models`, `Tools/Blender/make_import_fixtures.py`. Materials, textures, animation and skinning in imported files remain ignored.
+
+## ADR-018 Bundled synthetic narration voice
+Status: accepted 2026-12-01.
+Context: MUSIC_AND_VOICE asks for optional narration with captions, prefers bundled licensed voice assets, and forbids imitating a real person without authorization and any non-opt-in cloud TTS.
+Decision:
+- **Generation:** the 8 caption lines are synthesised offline with Piper 1.8.0 (GPL-3.0 tool; its output is not covered) and the `en_US-mike-medium` voice. The voice weights are MIT; it was trained on the CC0 Nabu Casa / OHF crowdsourced TTS dataset and fine-tuned from a CC0 base model.
+- **Format:** 48 kHz mono PCM, normalised to −20 LUFS, staged as plain WAV files.
+- **Playback:** the user's own recordings take precedence, and Settings → Bundled narration voice turns the voice off.
+- **Rejected alternatives:**
+  - Kokoro-82M: its voices are partly derived from closed-provider TTS output and named after stock commercial voices.
+  - Piper voices trained on named audiobook readers or on non-commercial data.
+
+Consequences:
+- **Provenance:** licence evidence, quotes, URLs and checksums are in `Art/Audio/Voice/voice_provenance.json`, and the files appear in the asset registry as `voice` records with their caption text.
+- **Not covered:** English only (no language selection yet), and no human listening pass; an automatic Whisper transcription gave a 1.4 % word error rate.
+
+## ADR-019 Procedural world-aligned surface textures
+Status: accepted 2026-12-01.
+Context: materials were flat PBR instances. The meshes are generated without production UVs, and the public repository may contain only original or CC0/CC-BY assets (ADR-009).
+Decision:
+- **Textures:** six original texture sets (mask + normal; resin floor, wall composite, brushed metal, polymer, fabric weave, optical breadboard with M6 holes on a 25 mm grid) are generated deterministically by `Tools/Textures/generate_textures.py`. They tile seamlessly because the noise is periodic.
+- **Material:** a third master, `M_HV_Master_Textured`, projects them in world space (triplanar HLSL; whiteout normal blend) at physical tile sizes, so no UVs are needed.
+- **Assignment:** eight palette materials use it, including a new breadboard top on the optical table.
+- **Usage flags:** all masters set the instanced-static-mesh usage explicitly, since walls and floors are instanced.
+
+Consequences: the textures are recorded in the asset registry (`texture` records). Glass and emissive materials stay flat. Triplanar mapping costs six texture samples per pixel; this was acceptable on the development iGPU at SM5.
+

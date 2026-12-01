@@ -37,7 +37,7 @@ void FHoloAssetRegistry::ValidateRecord(const FHoloAssetRecord& A, holo::Validat
 	{
 		R.Error("asset.date", holo::Format("%s: the licence verification date is missing.", Id.c_str()));
 	}
-	if (A.AssetType == TEXT("audio") && A.Caption.IsEmpty())
+	if ((A.AssetType == TEXT("audio") || A.AssetType == TEXT("voice")) && A.Caption.IsEmpty()) // spoken lines need their text
 	{
 		R.Warn("asset.caption", holo::Format("%s: audio without a caption/visual equivalent.", Id.c_str()));
 	}

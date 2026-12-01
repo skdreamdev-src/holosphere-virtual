@@ -255,6 +255,7 @@ void SHoloSettingsPanel::Rebuild()
 	Content->AddSlot().AutoHeight()[Check(TEXT("Reduced motion"), TEXT("No pulsing beams or animated transitions"), &UHoloUserSettings::bReducedMotion)];
 	Content->AddSlot().AutoHeight()[Check(TEXT("Low effects (recommended on SM5 / integrated GPUs)"), TEXT("Disables cinematic glow and particles"), &UHoloUserSettings::bLowEffects)];
 	Content->AddSlot().AutoHeight()[Check(TEXT("Captions for sounds and narration"), TEXT("Every audio cue has a text equivalent"), &UHoloUserSettings::bCaptions)];
+	Content->AddSlot().AutoHeight()[Check(TEXT("Bundled narration voice (guided demonstration)"), TEXT("Synthetic voice made with Piper from a CC0 voice model. Your own recordings in Documents/HOLOSPHERE VIRTUAL/Narration always take precedence; captions are always shown"), &UHoloUserSettings::bBundledNarration)];
 	TSharedRef<SWrapBox> Maps = SNew(SWrapBox).UseAllottedSize(true);
 	Maps->AddSlot().Padding(0, 2, 6, 2)[HoloUI::Label(T(TEXT("Colour map:")), true, 9)];
 	for (const TPair<EHoloColorMap, const TCHAR*>& M : TArray<TPair<EHoloColorMap, const TCHAR*>>{ { EHoloColorMap::Viridis, TEXT("Viridis") }, { EHoloColorMap::Cividis, TEXT("Cividis (CVD optimised)") },
@@ -295,4 +296,25 @@ void SHoloSettingsPanel::Rebuild()
 	Content->AddSlot().AutoHeight()[Slider(TEXT("Field of view"), 60.0f, 110.0f, &UHoloUserSettings::FieldOfViewDegrees, TEXT(" deg"))];
 	Content->AddSlot().AutoHeight()[Slider(TEXT("Layout snap"), 0.0f, 0.05f, &UHoloUserSettings::LayoutSnapMetres, TEXT(" m"))];
 	Content->AddSlot().AutoHeight().Padding(0, 6)[HoloUI::Label(T(TEXT("Desktop keys: F2 switches to the laboratory; Ctrl+Z / Ctrl+Y undo / redo; Ctrl+S save; F5 run; Esc cancels a run. Layout view: arrows nudge, R rotates, Delete removes, Tab cycles selection, F fits. Laboratory keys: WASD move, mouse look, E select or use a station, Space teleport (teleport mode), Z / X snap turn, [ and ] move the selected component along the bench, C scientific/cinematic, H help, F2 or Tab back to the desktop.")), true, 8)];
+
+	// Virtual reality (ADR-016): OpenXR headset view of the same laboratory; the comfort settings above apply.
+	Content->AddSlot().AutoHeight().Padding(0, 10, 0, 2)[Header(TEXT("Virtual reality (OpenXR headset)"))];
+	const bool bInVR = C->IsVRMode && C->IsVRMode();
+	FString Why;
+	const bool bCanVR = C->CanEnterVR && C->CanEnterVR(Why);
+	Content->AddSlot().AutoHeight()[HoloUI::Label(T(bInVR ? FString(TEXT("VR is on. The headset shows the laboratory; this window mirrors it."))
+		: bCanVR ? FString(TEXT("A headset is ready.")) : (C->CanEnterVR ? Why : FString(TEXT("VR is available in the application only.")))), true, 8)];
+	if (C->SetVRMode && (bInVR || bCanVR))
+	{
+		Content->AddSlot().AutoHeight().HAlign(HAlign_Left).Padding(0, 2)
+		[
+			HoloUI::Button(T(bInVR ? TEXT("Back to desktop") : TEXT("Enter VR")), T(TEXT("Switch the laboratory view between this screen and the headset")), [this, C, bInVR]()
+			{
+				FString Error;
+				if (!C->SetVRMode(!bInVR, Error) && C->ShowCaption) { C->ShowCaption(Error); }
+				Rebuild();
+			})
+		];
+	}
+	Content->AddSlot().AutoHeight().Padding(0, 4)[HoloUI::Label(T(TEXT("VR controls: right trigger select / use, right stick click teleport, right stick left/right snap turn, right stick up/down move the selected component along the bench, left stick walk (smooth locomotion), A or X cinematic view, menu guided demonstration, B or Y back. Station panels with full controls are on the desktop. Tested without a headset only (see Limitations).")), true, 8)];
 }

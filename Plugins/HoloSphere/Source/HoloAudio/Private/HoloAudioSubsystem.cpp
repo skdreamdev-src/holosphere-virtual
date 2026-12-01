@@ -163,6 +163,26 @@ void UHoloAudioSubsystem::ApplySettings()
 	if (Music) { Music->AdjustVolume(0.5f, GetEffectiveGain(EHoloAudioBus::Music)); }
 }
 
+FString UHoloAudioSubsystem::GetBundledNarrationDir()
+{
+	return FPaths::Combine(FPaths::ProjectDir(), TEXT("Art"), TEXT("Audio"), TEXT("Voice"));
+}
+
+FString UHoloAudioSubsystem::FindNarrationFile(int32 StepNumber, bool bAllowBundled, bool* bOutBundled)
+{
+	const FString Name = FString::Printf(TEXT("tour_step_%d.wav"), StepNumber);
+	if (bOutBundled) { *bOutBundled = false; }
+	const FString User = FPaths::Combine(GetNarrationDir(), Name);
+	if (IFileManager::Get().FileExists(*User)) { return User; }
+	const FString Bundled = FPaths::ConvertRelativePathToFull(FPaths::Combine(GetBundledNarrationDir(), Name));
+	if (bAllowBundled && IFileManager::Get().FileExists(*Bundled))
+	{
+		if (bOutBundled) { *bOutBundled = true; }
+		return Bundled;
+	}
+	return FString();
+}
+
 FString UHoloAudioSubsystem::GetNarrationDir()
 {
 	return FPaths::Combine(FPlatformProcess::UserDir(), TEXT("HOLOSPHERE VIRTUAL"), TEXT("Narration"));

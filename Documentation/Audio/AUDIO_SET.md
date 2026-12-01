@@ -6,7 +6,7 @@
 | Assets | 32 WAV files: 8 ambience loops, 12 equipment cues (11 one-shots + 1 loop), 10 UI cues, 2 music loops |
 | Location | `Art/Audio/<Category>/<ID>.wav` with a `<ID>.json` manifest beside each file; `Art/Audio/audio_manifest.json`, `Art/Audio/loudness_report.json` |
 | Format | 48 kHz, 16-bit PCM, TPDF-dithered. Mono except music (stereo) |
-| Licence | `Project-Original`. The sounds are procedurally synthesised by project code. They contain no recorded, downloaded, marketplace or AI-service audio and no voice |
+| Licence | `Project-Original`. The sounds are procedurally synthesised by project code. They contain no recorded, downloaded, marketplace or AI-service audio and no voice. The narration voice is a separate set (`Art/Audio/Voice`, synthetic, see Voice below) |
 | Regenerate | `python Tools/Audio/synthesize_audio.py` from the repository root (see `Tools/Audio/README.md`) |
 | Status | Generated and verified offline (all gates pass). **Not yet imported into Unreal Engine** and not yet tested in Desktop or Lab mode. That integration belongs to the M02 audio foundation and M11 audio polish |
 
@@ -19,7 +19,7 @@ Governing requirements: `PROJECT_RULES.md` #8 (polished, safe-loudness audio wit
 - Melodic material is limited to generic intervals and triad arpeggios in D major (cyan cues), a descending minor third (amber cues) and tritone dyads (error cues). The cues were not modelled on any product's system sounds, any broadcast or brand jingle, or any game or film score.
 - Each manifest follows `DATA/audio_manifest_template.json` (category, creator *"HOLOSPHERE VIRTUAL project (procedural synthesis)"*, `license_id` `Project-Original`, empty `source_url` and `attribution_text`, `date_verified_utc`, looping, loudness notes, caption, `local_file`). Extra fields: `duration_s`, channels, sample rate, bit depth, seed, measurements, gate result, intended mix, WAV SHA-256 and generator provenance.
 - `date_verified_utc` is a fixed constant in the script (`PROVENANCE_DATE_UTC`), so regeneration stays idempotent. Update it deliberately when the licence status is re-verified.
-- Voice: none shipped. The guided demonstration plays optional **user-supplied** recordings (`Documents/HOLOSPHERE VIRTUAL/Narration/tour_step_<n>.wav`, 16-bit PCM) on the voice bus; the user is responsible for their rights. No voice is bundled and no TTS service is called (`AUDIO/MUSIC_AND_VOICE.md`: prefer local/user-provided audio).
+- Voice: the guided demonstration ships a **bundled synthetic voice** (`Art/Audio/Voice/tour_step_<n>.wav`, 8 lines, 48 kHz mono, -20 LUFS, generated offline with Piper and the CC0-trained `en_US-mike-medium` voice; not a recording of a person; evidence in `voice_provenance.json`; ADR-018). User recordings in `Documents/HOLOSPHERE VIRTUAL/Narration/tour_step_<n>.wav` (16-bit PCM) take precedence; Settings → Bundled narration voice turns the voice off. Both play on the voice bus with the narration duck.
 
 ## 2. Sonic grammar (mirrors the visual status colours)
 
@@ -139,7 +139,7 @@ Hierarchy: `SC_HV_Master` → `SC_HV_Ambience`, `SC_HV_Equipment`, `SC_HV_UI`, `
 | Equipment | 90 % | |
 | UI | 70 % | Compensates for the high momentary level of short cues |
 | Music | **Low = 35 %** (-9 dB) | Settings offer Off (0 %), Low (35 %) and Medium (60 %, -4.4 dB), as `AUDIO/MUSIC_AND_VOICE.md` requires. A free slider is optional |
-| Voice | 100 % | No voice assets shipped; applies to user-supplied narration files |
+| Voice | 100 % | Bundled synthetic narration (8 lines, -20 LUFS) and any user-supplied narration files |
 
 Each cue also has a per-asset default volume multiplier, listed in the mix table below. Expected levels at default settings, before distance attenuation:
 
@@ -228,7 +228,7 @@ The per-cue limits are listed in the mix table. In particular:
 - **Persistent alerts.** Warnings and failures stay on screen (amber or red status strip, Diagnostics entry with code and remedy) until they are acknowledged; the sound is only a prompt.
 - **Captions for sounds.** An optional "Caption sound effects" setting shows the bracketed `caption_or_transcript` text for equipment and UI cues, e.g. *[Warning tone] Validation warning*. Hover, progress tick, ambience and music captions are hidden by default because they would be noise, but every cue still has a text equivalent in its manifest and can be shown in a 'caption all sounds' mode.
 - **Loudness.** True peak is at most -3 dBTP everywhere, the loudest momentary level is about -18 LUFS before bus gain, and there are no sudden peaks: every attack is a raised-cosine ramp of at least 2.5 ms, and loops are seam-verified.
-- **Narration.** Captions are always shown; user-supplied recordings are optional. The script is `Documentation/User/NARRATION_SCRIPT.md`.
+- **Narration.** Captions are always shown; the bundled synthetic voice speaks them unless turned off, and user recordings replace it per step. The script is `Documentation/User/NARRATION_SCRIPT.md`.
 
 ## 7. Engine import notes (for the M02 audio foundation)
 
@@ -245,7 +245,7 @@ The per-cue limits are listed in the mix table. In particular:
 5. **Stylised, not realistic.** The sounds are abstract procedural sounds, not recordings of real HVAC, servos or lasers. This is deliberate for a virtual instrument lab, but it is not a physically measured acoustic simulation.
 6. **Mono beds.** Ambience beds are mono, so their spatial impression depends on engine placement and reverb.
 7. **Limited music.** There are two short ambient themes (64 s and 72 s loops). Long sessions will notice the repetition; offer Off or Low, and add themes later if needed.
-8. **No bundled voice.** No voice assets ship with the project; narration is user-supplied.
+8. **Synthetic voice, English only.** The bundled narration is synthetic and English only (no language selection yet) and has had no human listening pass; an automatic transcription check gave 1.4 % word error rate.
 
 ## 9. Regeneration
 

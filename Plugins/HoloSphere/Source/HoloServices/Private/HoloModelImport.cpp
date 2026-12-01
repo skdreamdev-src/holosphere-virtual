@@ -10,10 +10,18 @@
 
 namespace HoloModelImportDetail
 {
-	struct FCacheEntry
+	struct FFileStamp
 	{
+		FString Path;
 		int64 Size = -1;
 		FDateTime Stamp;
+		bool IsCurrent() const { return IFileManager::Get().FileSize(*Path) == Size && IFileManager::Get().GetTimeStamp(*Path) == Stamp; }
+		static FFileStamp Of(const FString& P) { return { P, IFileManager::Get().FileSize(*P), IFileManager::Get().GetTimeStamp(*P) }; }
+	};
+
+	struct FCacheEntry
+	{
+		TArray<FFileStamp> Files; // the model file first, then any glTF buffer files
 		TSharedPtr<const holo::mesh::MeshData> Mesh;
 	};
 	static TMap<FString, FCacheEntry>& Cache()
@@ -22,16 +30,25 @@ namespace HoloModelImportDetail
 		return C;
 	}
 
+	static bool HasSupportedExtension(const FString& Path)
+	{
+		for (const std::string& Ext : holo::mesh::SupportedModelExtensions())
+		{
+			if (Path.EndsWith(UTF8_TO_TCHAR(Ext.c_str()), ESearchCase::IgnoreCase)) { return true; }
+		}
+		return false;
+	}
+
 	static bool ReadFile(const FString& Path, TArray<uint8>& Bytes, holo::ValidationReport& R)
 	{
 		if (Path.StartsWith(TEXT("\\\\")) || FPaths::IsRelative(Path))
 		{
-			R.Error("model.path", "Give the full local path of the .obj file (network and relative paths are not accepted).");
+			R.Error("model.path", "Give the full local path of the model file (network and relative paths are not accepted).");
 			return false;
 		}
-		if (!Path.EndsWith(TEXT(".obj"), ESearchCase::IgnoreCase))
+		if (!HasSupportedExtension(Path))
 		{
-			R.Error("model.format", "Only Wavefront OBJ files (.obj, in metres) can be imported in the application. Use the editor pipeline (Tools/Unreal/import_content.py) for FBX/glTF.");
+			R.Error("model.format", TCHAR_TO_UTF8(*(TEXT("Supported model files: ") + FHoloModelImport::SupportedFormatsText() + TEXT("."))));
 			return false;
 		}
 		const int64 Size = IFileManager::Get().FileSize(*Path);
@@ -52,29 +69,90 @@ namespace HoloModelImportDetail
 		}
 		return true;
 	}
+
+	/**
+	 * Parses the file with the reader for its extension. glTF buffer files are read only from the model's folder or
+	 * its subfolders (no absolute paths, drive letters, URL schemes or '..'), within the same 64 MB limit in total.
+	 */
+	static bool Parse(const FString& Path, const TArray<uint8>& Bytes, holo::mesh::MeshData& Mesh, holo::ValidationReport& R, TArray<FString>& OutDependencies, TArray<uint8>* OutAllBytes)
+	{
+		const FString Dir = FPaths::GetPath(Path);
+		int64 Total = Bytes.Num();
+		if (OutAllBytes) { *OutAllBytes = Bytes; }
+		const holo::mesh::ResourceResolver Resolve = [&](const std::string& Uri, std::vector<uint8_t>& Out, std::string& Error)
+		{
+			const FString Rel = UTF8_TO_TCHAR(Uri.c_str());
+			TArray<FString> Parts;
+			Rel.ParseIntoArray(Parts, TEXT("/"), true);
+			const bool bUnsafe = Rel.IsEmpty() || Rel.Contains(TEXT(":")) || Rel.StartsWith(TEXT("/")) || Rel.Contains(TEXT("\\")) ||
+				Parts.ContainsByPredicate([](const FString& Part) { return Part == TEXT(".."); });
+			if (bUnsafe)
+			{
+				Error = "The model refers to the buffer file '" + Uri + "' outside its folder; only files next to the model (or in its subfolders) are read.";
+				return false;
+			}
+			const FString Full = FPaths::ConvertRelativePathToFull(Dir / Rel);
+			const int64 Size = IFileManager::Get().FileSize(*Full);
+			if (Size < 0)
+			{
+				Error = "The buffer file '" + Uri + "' is missing; keep it next to the model file.";
+				return false;
+			}
+			Total += Size;
+			if (Total > FHoloModelImport::MaxFileBytes)
+			{
+				Error = "The model and its buffer files are larger than 64 MB.";
+				return false;
+			}
+			TArray<uint8> Data;
+			if (!FFileHelper::LoadFileToArray(Data, *Full))
+			{
+				Error = "The buffer file '" + Uri + "' could not be read.";
+				return false;
+			}
+			Out.assign(Data.GetData(), Data.GetData() + Data.Num());
+			OutDependencies.Add(Full);
+			if (OutAllBytes) { OutAllBytes->Append(Data); }
+			return true;
+		};
+		R.Append(holo::mesh::ParseModelFile(TCHAR_TO_UTF8(*FPaths::GetCleanFilename(Path)), Bytes.GetData(), static_cast<size_t>(Bytes.Num()), Resolve, Mesh));
+		return !R.HasErrors();
+	}
+
+	static void Remember(const FString& Path, const TArray<FString>& Dependencies, const TSharedPtr<const holo::mesh::MeshData>& Mesh)
+	{
+		FCacheEntry E;
+		E.Files.Add(FFileStamp::Of(Path));
+		for (const FString& D : Dependencies) { E.Files.Add(FFileStamp::Of(D)); }
+		E.Mesh = Mesh;
+		Cache().Add(Path, E);
+	}
+}
+
+FString FHoloModelImport::SupportedFormatsText()
+{
+	return TEXT("Wavefront OBJ (.obj, in metres), glTF 2.0 (.gltf with its buffer files, or .glb) and binary FBX (.fbx)");
 }
 
 TSharedPtr<const holo::mesh::MeshData> FHoloModelImport::LoadCached(const FString& Path, holo::ValidationReport* OutReport)
 {
 	using namespace HoloModelImportDetail;
-	const int64 Size = IFileManager::Get().FileSize(*Path);
-	const FDateTime Stamp = IFileManager::Get().GetTimeStamp(*Path);
 	if (const FCacheEntry* E = Cache().Find(Path))
 	{
-		if (E->Size == Size && E->Stamp == Stamp) { return E->Mesh; }
+		if (!E->Files.ContainsByPredicate([](const FFileStamp& F) { return !F.IsCurrent(); })) { return E->Mesh; }
 	}
 	holo::ValidationReport Local;
 	holo::ValidationReport& R = OutReport ? *OutReport : Local;
 	TArray<uint8> Bytes;
 	if (!ReadFile(Path, Bytes, R)) { return nullptr; }
 	TSharedPtr<holo::mesh::MeshData> Mesh = MakeShared<holo::mesh::MeshData>();
-	R.Append(holo::mesh::ParseObj(std::string(reinterpret_cast<const char*>(Bytes.GetData()), Bytes.Num()), *Mesh));
-	if (R.HasErrors()) { return nullptr; }
-	Cache().Add(Path, { Size, Stamp, Mesh });
+	TArray<FString> Deps;
+	if (!Parse(Path, Bytes, *Mesh, R, Deps, nullptr)) { return nullptr; }
+	Remember(Path, Deps, Mesh);
 	return Mesh;
 }
 
-bool FHoloModelImport::AttachObj(FHoloProjectService& Service, const FGuid& ComponentId, const FString& Path, const FHoloModelLicence& L, holo::ValidationReport& R)
+bool FHoloModelImport::AttachModel(FHoloProjectService& Service, const FGuid& ComponentId, const FString& Path, const FHoloModelLicence& L, holo::ValidationReport& R)
 {
 	using namespace HoloModelImportDetail;
 	if (!Service.GetProject().FindComponent(ComponentId))
@@ -84,7 +162,13 @@ bool FHoloModelImport::AttachObj(FHoloProjectService& Service, const FGuid& Comp
 	}
 	TArray<uint8> Bytes;
 	if (!ReadFile(Path, Bytes, R)) { return false; }
-	const FString Sha = HoloToFString(holo::Sha256::HexDigest(Bytes.GetData(), static_cast<size_t>(Bytes.Num())));
+	// Geometry first (it may pull in glTF buffer files); the fingerprint covers the file and those buffers.
+	TSharedPtr<holo::mesh::MeshData> Mesh = MakeShared<holo::mesh::MeshData>();
+	TArray<FString> Deps;
+	TArray<uint8> AllBytes;
+	holo::ValidationReport Geometry;
+	const bool bGeometryOk = Parse(Path, Bytes, *Mesh, Geometry, Deps, &AllBytes);
+	const FString Sha = HoloToFString(holo::Sha256::HexDigest(AllBytes.GetData(), static_cast<size_t>(AllBytes.Num())));
 	// Licence first: an asset whose terms cannot be verified is never used (ASSET_LICENSE_POLICY #7).
 	FHoloAssetRecord Rec;
 	Rec.AssetId = TEXT("USER_MODEL_") + Sha.Left(12).ToUpper();
@@ -100,9 +184,8 @@ bool FHoloModelImport::AttachObj(FHoloProjectService& Service, const FGuid& Comp
 	FHoloAssetRegistry::ValidateRecord(Rec, R);
 	if (Rec.Creator.IsEmpty()) { R.Error("asset.creator", "Name the creator of the model."); }
 	if (R.HasErrors()) { return false; }
-	TSharedPtr<holo::mesh::MeshData> Mesh = MakeShared<holo::mesh::MeshData>();
-	R.Append(holo::mesh::ParseObj(std::string(reinterpret_cast<const char*>(Bytes.GetData()), Bytes.Num()), *Mesh));
-	if (R.HasErrors()) { return false; }
+	R.Append(Geometry);
+	if (!bGeometryOk || R.HasErrors()) { return false; }
 	const bool bOk = Service.Edit(TEXT("Attach model"), [&](FHoloProject& P, holo::ValidationReport&)
 	{
 		FHoloComponent* C = P.FindComponent(ComponentId);
@@ -115,7 +198,7 @@ bool FHoloModelImport::AttachObj(FHoloProjectService& Service, const FGuid& Comp
 	}, R);
 	if (bOk)
 	{
-		Cache().Add(Path, { IFileManager::Get().FileSize(*Path), IFileManager::Get().GetTimeStamp(*Path), Mesh });
+		Remember(Path, Deps, Mesh);
 		R.Info("model.attached", holo::Format("%s attached (%zu triangles, %.3g x %.3g x %.3g m). It is a visual only; the solver model of the component is unchanged.",
 			TCHAR_TO_UTF8(*Rec.Name), Mesh->NumTriangles(), Mesh->Extent().X, Mesh->Extent().Y, Mesh->Extent().Z));
 	}

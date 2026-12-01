@@ -46,6 +46,11 @@ struct HOLOUI_API FHoloUIContext
 	/** Switches between the desktop shell and the laboratory. */
 	TFunction<void(bool bLab)> SetLabMode;
 	TFunction<bool()> IsLabMode;
+	/** Enters/leaves VR (OpenXR headset); false with a user-facing reason when unavailable. Unset outside the game. */
+	TFunction<bool(bool bVR, FString& OutError)> SetVRMode;
+	TFunction<bool()> IsVRMode;
+	/** True when a headset can be used now; otherwise false and the reason. */
+	TFunction<bool(FString& OutWhy)> CanEnterVR;
 
 	UHoloUserSettings* GetSettings() const { return SettingsSubsystem.IsValid() ? SettingsSubsystem->GetSettings() : nullptr; }
 	void SaveSettings() const { if (SettingsSubsystem.IsValid()) { SettingsSubsystem->SaveAndApply(); } }

@@ -369,7 +369,7 @@ void SHoloInspector::AddModelSection(const FGuid& Id)
 		})];
 		return;
 	}
-	Content->AddSlot().AutoHeight()[HoloUI::Label(T(TEXT("Wavefront OBJ in metres; origin at the mount base, +X = optical axis, +Z up. The solver model is not changed.")), true, 8)];
+	Content->AddSlot().AutoHeight()[HoloUI::Label(T(TEXT("OBJ (metres, +Z up), glTF 2.0 (.gltf/.glb) or binary FBX; glTF and FBX units and axes are converted. Origin at the mount base, +X = optical axis, +Z up. The solver model is not changed.")), true, 8)];
 	auto Field = [this](const TCHAR* Hint, FString* Value)
 	{
 		Content->AddSlot().AutoHeight().Padding(0, 1)
@@ -377,7 +377,7 @@ void SHoloInspector::AddModelSection(const FGuid& Id)
 			SNew(SEditableTextBox).HintText(T(Hint)).Text(T(*Value)).OnTextCommitted_Lambda([Value](const FText& V, ETextCommit::Type) { *Value = V.ToString().TrimStartAndEnd().TrimQuotes(); })
 		];
 	};
-	Field(TEXT("Full path of the .obj file"), &ModelPath);
+	Field(TEXT("Full path of the model file (.obj, .gltf, .glb or .fbx)"), &ModelPath);
 	TSharedRef<SWrapBox> Licences = SNew(SWrapBox).UseAllottedSize(true);
 	for (const TPair<FString, FString>& L : TArray<TPair<FString, FString>>{ { TEXT("own"), TEXT("My own work") }, { TEXT("CC0-1.0"), TEXT("CC0-1.0") }, { TEXT("CC-BY-4.0"), TEXT("CC-BY-4.0") } })
 	{
@@ -397,7 +397,7 @@ void SHoloInspector::AddModelSection(const FGuid& Id)
 		L.SourceUrl = ModelSourceUrl;
 		L.AttributionText = ModelAttribution;
 		holo::ValidationReport R;
-		const bool bOk = FHoloModelImport::AttachObj(*Ctx->Project, Id, ModelPath, L, R);
+		const bool bOk = FHoloModelImport::AttachModel(*Ctx->Project, Id, ModelPath, L, R);
 		ModelStatus.Reset();
 		for (const holo::Diagnostic& D : R.Items) { if (D.Severity != holo::ESeverity::Info || bOk) { ModelStatus += UTF8_TO_TCHAR(D.Message.c_str()); ModelStatus += TEXT(" "); } }
 		Report(Ctx, R, TEXT("Attach model"));

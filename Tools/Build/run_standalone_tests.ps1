@@ -80,6 +80,8 @@ if ($LASTEXITCODE -ne 0) { Write-Host "BUILD FAILED ($([int]$sw.Elapsed.TotalSec
 Write-Host "Build OK ($([int]$sw.Elapsed.TotalSeconds) s)"
 if ($NoRun) { exit 0 }
 
+# Exporter fixtures for the model-import tests (TestDesignerFixtures.cpp).
+$env:HOLO_FIXTURE_DIR = Join-Path $Root 'Tests\Fixtures'
 $runArgs = @()
 if ($Filter) { $runArgs += $Filter }
 if ($Verbose) { $runArgs += '--verbose' }

@@ -1,4 +1,4 @@
-// Device-designer model import (licence-checked OBJ visuals) and user narration WAV parsing.
+// Device-designer model import (licence-checked OBJ / glTF / FBX visuals) and user narration WAV parsing.
 #include "CoreMinimal.h"
 #include "Engine/World.h"
 #include "HAL/FileManager.h"
@@ -14,8 +14,21 @@
 #include "Misc/AutomationTest.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
+#include "Science/HoloSha256.h"
 
 #if WITH_AUTOMATION_TESTS
+
+namespace HoloModelImportTestDetail
+{
+	FHoloModelLicence Own0()
+	{
+		FHoloModelLicence L;
+		L.bOwnWork = true;
+		L.Creator = TEXT("Test author");
+		return L;
+	}
+}
+using HoloModelImportTestDetail::Own0;
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FHoloModelImportTest, "HoloSphere.DeviceDesigner.ModelImportLicenceAndLab",
 	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ClientContext | EAutomationTestFlags::EngineFilter)
@@ -56,7 +69,8 @@ bool FHoloModelImportTest::RunTest(const FString&)
 	holo::ValidationReport R3;
 	TestFalse(TEXT("external model without source URL refused"), FHoloModelImport::AttachObj(*Ctx->Project, Lens, Obj, Ext, R3));
 	holo::ValidationReport R4;
-	TestFalse(TEXT("non-OBJ refused"), FHoloModelImport::AttachObj(*Ctx->Project, Lens, Dir / TEXT("prism.fbx"), Ext, R4));
+	TestFalse(TEXT("unsupported format refused"), FHoloModelImport::AttachModel(*Ctx->Project, Lens, Dir / TEXT("prism.stl"), Own0(), R4));
+	TestTrue(TEXT("format reason"), R4.HasCode("model.format"));
 	TestFalse(TEXT("nothing attached after refusals"), Ctx->Project->GetProject().FindComponent(Lens)->Metadata.Contains(FHoloModelImport::MetadataKey()));
 
 	FHoloModelLicence Own;
@@ -132,6 +146,73 @@ bool FHoloNarrationWavTest::RunTest(const FString&)
 	TArray<uint8> Garbage;
 	Garbage.Init(7, 100);
 	TestFalse(TEXT("non-RIFF refused"), UHoloAudioSubsystem::ParseWavPcm16(Garbage, Ch, Rate, Pcm, Err));
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FHoloModelFormatsTest, "HoloSphere.DeviceDesigner.ModelImportGltfAndFbx",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ClientContext | EAutomationTestFlags::EngineFilter)
+bool FHoloModelFormatsTest::RunTest(const FString&)
+{
+	// Real exporter output (Tools/Blender/make_import_fixtures.py): the same part as FBX, glTF and OBJ.
+	const FString Src = FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / TEXT("Tests/Fixtures/Models"));
+	const FString Dir = FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("AutomationTests/ModelFormats"));
+	IFileManager::Get().DeleteDirectory(*Dir, false, true);
+	IFileManager::Get().MakeDirectory(*Dir, true);
+	const TCHAR* Files[] = { TEXT("fixture_fbx_default.fbx"), TEXT("fixture_fbx_zup_scale_all.fbx"), TEXT("fixture.glb"), TEXT("fixture_separate.gltf"), TEXT("fixture_separate.bin"), TEXT("fixture.obj") };
+	for (const TCHAR* F : Files)
+	{
+		if (!TestEqual(*FString::Printf(TEXT("copy %s"), F), IFileManager::Get().Copy(*(Dir / F), *(Src / F)), static_cast<uint32>(COPY_OK))) { return false; }
+	}
+
+	TSharedRef<FHoloProjectService> Service = MakeShared<FHoloProjectService>();
+	holo::ValidationReport R0;
+	Service->NewFromTemplate(TEXT("exp_lens_focus"), R0);
+	const FGuid Lens = Service->GetProject().Components[1].Id;
+	TMap<FString, FString> Sha;
+	for (const TCHAR* F : { TEXT("fixture_fbx_default.fbx"), TEXT("fixture_fbx_zup_scale_all.fbx"), TEXT("fixture.glb"), TEXT("fixture_separate.gltf"), TEXT("fixture.obj") })
+	{
+		holo::ValidationReport R;
+		const FString Path = Dir / F;
+		const bool bOk = FHoloModelImport::AttachModel(*Service, Lens, Path, Own0(), R);
+		TestTrue(*FString::Printf(TEXT("%s attached: %s"), F, UTF8_TO_TCHAR(R.ToText().c_str())), bOk);
+		const TSharedPtr<const holo::mesh::MeshData> M = FHoloModelImport::LoadCached(Path);
+		if (!TestTrue(*FString::Printf(TEXT("%s loads"), F), M.IsValid())) { continue; }
+		TestEqual(*FString::Printf(TEXT("%s triangles"), F), static_cast<int32>(M->NumTriangles()), 36);
+		TestTrue(*FString::Printf(TEXT("%s bounds in the component frame"), F),
+			FMath::IsNearlyEqual(M->BoundsMax.X, 0.040, 1e-6) && FMath::IsNearlyEqual(M->BoundsMin.Y, -0.010, 1e-6) &&
+			FMath::IsNearlyEqual(M->BoundsMax.Y, 0.015, 1e-6) && FMath::IsNearlyEqual(M->BoundsMax.Z, 0.020, 1e-6) && FMath::IsNearlyEqual(M->BoundsMin.Z, 0.0, 1e-6));
+		const FHoloAssetRef* Ref = Service->GetProject().AssetRefs.FindByPredicate([&Path](const FHoloAssetRef& A) { return A.UePath == Path; });
+		TestTrue(*FString::Printf(TEXT("%s provenance"), F), Ref && Ref->Sha256.Len() == 64);
+		if (Ref) { Sha.Add(F, Ref->Sha256); }
+	}
+
+	// The glTF fingerprint covers the external buffer, not only the JSON file.
+	TArray<uint8> GltfBytes;
+	FFileHelper::LoadFileToArray(GltfBytes, *(Dir / TEXT("fixture_separate.gltf")));
+	const FString JsonOnly = HoloToFString(holo::Sha256::HexDigest(GltfBytes.GetData(), static_cast<size_t>(GltfBytes.Num())));
+	TestTrue(TEXT("glTF fingerprint includes its .bin"), Sha.Contains(TEXT("fixture_separate.gltf")) && Sha[TEXT("fixture_separate.gltf")] != JsonOnly);
+
+	// Buffer files outside the model's folder are never read.
+	FString Json;
+	FFileHelper::LoadFileToString(Json, *(Dir / TEXT("fixture_separate.gltf")));
+	FFileHelper::SaveStringToFile(Json.Replace(TEXT("\"fixture_separate.bin\""), TEXT("\"../fixture_separate.bin\"")), *(Dir / TEXT("escape.gltf")));
+	holo::ValidationReport Escape;
+	TestFalse(TEXT("'..' buffer refused"), FHoloModelImport::AttachModel(*Service, Lens, Dir / TEXT("escape.gltf"), Own0(), Escape));
+	TestTrue(TEXT("'..' reason"), Escape.HasCode("mesh.gltf.external"));
+
+	// Removing the buffer file invalidates the cached mesh (the laboratory then falls back to the catalogue mesh).
+	IFileManager::Get().Delete(*(Dir / TEXT("fixture_separate.bin")));
+	holo::ValidationReport Gone;
+	TestFalse(TEXT("cache notices the missing buffer"), FHoloModelImport::LoadCached(Dir / TEXT("fixture_separate.gltf"), &Gone).IsValid());
+	TestTrue(TEXT("missing buffer reported"), Gone.HasCode("mesh.gltf.external"));
+
+	// An ASCII FBX is refused with a clear reason and nothing changes.
+	FFileHelper::SaveStringToFile(TEXT("; FBX 7.4.0 project file\nFBXHeaderExtension:  {\n}\n"), *(Dir / TEXT("ascii.fbx")));
+	const FString Before = Service->GetProject().FindComponent(Lens)->Metadata.FindRef(FHoloModelImport::MetadataKey());
+	holo::ValidationReport Ascii;
+	TestFalse(TEXT("ASCII FBX refused"), FHoloModelImport::AttachModel(*Service, Lens, Dir / TEXT("ascii.fbx"), Own0(), Ascii));
+	TestTrue(TEXT("ASCII reason"), Ascii.HasCode("mesh.fbx.ascii"));
+	TestEqual(TEXT("previous model kept"), Service->GetProject().FindComponent(Lens)->Metadata.FindRef(FHoloModelImport::MetadataKey()), Before);
 	return true;
 }
 

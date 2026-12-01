@@ -1,10 +1,19 @@
 # Guided demonstration — narration script
 
-HOLOSPHERE VIRTUAL ships no recorded voice. The captions below are always shown. To add a voice, record these lines and
-save them as `Documents/HOLOSPHERE VIRTUAL/Narration/tour_step_<n>.wav` (16-bit PCM WAV, mono or stereo, 8–192 kHz,
-at most 50 MB per file). A step lasts at least its default length and waits for its recording to finish (up to two
-minutes). Only use recordings you have the rights to: your own voice, or a voice or text-to-speech output whose
-licence allows this use. If you redistribute a project with recordings, keep a note of that licence with it.
+The captions below are always shown.
+
+**Bundled voice**
+- The application speaks them with a bundled synthetic voice (`Art/Audio/Voice/tour_step_<n>.wav`, 48 kHz mono, −20 LUFS).
+- It was generated offline by `Tools/Audio/synthesize_narration.py` with Piper and the `en_US-mike-medium` voice model, which was trained on CC0 recordings. It is not a recording of a person reading these lines.
+- Licence evidence and checksums are in `Art/Audio/Voice/voice_provenance.json`.
+- The only spoken-text changes are for pronunciation: "HOLOSPHERE" → "Holosphere", "CGH" → "C G H", "F2" → "F 2".
+- Settings → **Bundled narration voice** turns it off.
+
+**Your own recordings**
+- Record these lines and save them as `Documents/HOLOSPHERE VIRTUAL/Narration/tour_step_<n>.wav`: 16-bit PCM WAV, mono or stereo, 8–192 kHz, at most 50 MB per file.
+- A recording of your own replaces the bundled voice for its step.
+- A step lasts at least its default length and waits for its recording to finish, for up to two minutes.
+- Only use recordings you have the rights to: your own voice, or a voice or text-to-speech output whose licence allows this use. If you redistribute a project with recordings, keep a note of that licence with it.
 
 Source of truth: `Tour` in `Plugins/HoloSphere/Source/HoloLaboratory/Private/HoloLabGameFramework.cpp`.
 

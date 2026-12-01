@@ -1,5 +1,7 @@
 #include "Science/HoloObjImport.h"
 
+#include "Science/HoloMeshImport.h"
+
 #include <cmath>
 #include <cstdlib>
 #include <cstring>
@@ -154,56 +156,7 @@ namespace holo::mesh
 				R.Info("mesh.obj.ignored", "Materials, groups, smoothing and curves are ignored; the model is shown with the instrument material.");
 			}
 		}
-		if (Out.Indices.empty())
-		{
-			R.Error("mesh.obj.empty", "The OBJ file contains no faces.");
-			Out = MeshData();
-			return R;
-		}
-		// Flat normals for corners without file normals.
-		if (!bHasNormals || [&]() { for (const Vec3& Nv : Out.Normals) { if (Nv.LengthSquared() == 0.0) { return true; } } return false; }())
-		{
-			std::vector<Vec3> Acc(Out.Positions.size());
-			for (size_t I = 0; I + 2 < Out.Indices.size(); I += 3)
-			{
-				const Vec3& A = Out.Positions[Out.Indices[I]];
-				const Vec3& B = Out.Positions[Out.Indices[I + 1]];
-				const Vec3& Cc = Out.Positions[Out.Indices[I + 2]];
-				const Vec3 Fn = (B - A).Cross(Cc - A);
-				for (int K = 0; K < 3; ++K) { Acc[Out.Indices[I + K]] += Fn; }
-			}
-			for (size_t I = 0; I < Out.Normals.size(); ++I)
-			{
-				if (Out.Normals[I].LengthSquared() == 0.0)
-				{
-					Vec3 Nrm(0, 0, 1);
-					Acc[I].TryNormalized(Nrm);
-					Out.Normals[I] = Nrm;
-				}
-			}
-		}
-		Out.BoundsMin = Out.BoundsMax = Out.Positions[0];
-		for (const Vec3& V : Out.Positions)
-		{
-			Out.BoundsMin = Vec3(std::fmin(Out.BoundsMin.X, V.X), std::fmin(Out.BoundsMin.Y, V.Y), std::fmin(Out.BoundsMin.Z, V.Z));
-			Out.BoundsMax = Vec3(std::fmax(Out.BoundsMax.X, V.X), std::fmax(Out.BoundsMax.Y, V.Y), std::fmax(Out.BoundsMax.Z, V.Z));
-		}
-		const Vec3 Ext = Out.Extent();
-		const double Largest = std::fmax(Ext.X, std::fmax(Ext.Y, Ext.Z));
-		if (Largest > Limits.MaxExtentM)
-		{
-			R.Error("mesh.obj.too_big", Format("The model is %.3g m across (limit %.3g m). OBJ files are read in metres: export in metres or scale the model.", Largest, Limits.MaxExtentM));
-			Out = MeshData();
-			return R;
-		}
-		if (Largest > Limits.WarnExtentM)
-		{
-			R.Warn("mesh.obj.large", Format("The model is %.3g m across, large for a bench component (check that it was exported in metres).", Largest));
-		}
-		if (Largest < 1e-4)
-		{
-			R.Warn("mesh.obj.tiny", "The model is smaller than 0.1 mm (check that it was exported in metres, not kilometres).");
-		}
+		FinalizeMesh(Out, Limits, R, "mesh.obj", "OBJ files are read in metres: export in metres or scale the model.");
 		return R;
 	}
 }

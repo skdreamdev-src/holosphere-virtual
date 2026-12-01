@@ -13,5 +13,8 @@ public class HoloSphereVirtual : ModuleRules
 		RuntimeDependencies.Add("$(ProjectDir)/Documentation/User/USER_GUIDE.md", StagedFileType.NonUFS);
 		RuntimeDependencies.Add("$(ProjectDir)/Documentation/User/TROUBLESHOOTING.md", StagedFileType.NonUFS);
 		RuntimeDependencies.Add("$(ProjectDir)/Documentation/User/NARRATION_SCRIPT.md", StagedFileType.NonUFS);
+		// Bundled narration voice (synthetic, Piper + CC0 voice model; provenance in voice_provenance.json), read as plain WAV files.
+		RuntimeDependencies.Add("$(ProjectDir)/Art/Audio/Voice/*.wav", StagedFileType.NonUFS);
+		RuntimeDependencies.Add("$(ProjectDir)/Art/Audio/Voice/voice_provenance.json", StagedFileType.NonUFS);
 	}
 }

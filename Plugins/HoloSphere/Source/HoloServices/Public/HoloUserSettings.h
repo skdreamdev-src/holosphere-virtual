@@ -52,6 +52,7 @@ public:
 	UPROPERTY() bool bReducedMotion = false;
 	UPROPERTY() bool bLowEffects = false;         // also the default when the GPU is SM5-class (ADR-002)
 	UPROPERTY() bool bCaptions = true;
+	UPROPERTY() bool bBundledNarration = true;    // spoken guided demonstration with the bundled synthetic voice
 
 	// Audio (linear gain 0..1)
 	UPROPERTY() bool bMuteAll = false;

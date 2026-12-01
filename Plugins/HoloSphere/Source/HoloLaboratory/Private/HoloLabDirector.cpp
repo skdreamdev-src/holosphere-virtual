@@ -107,7 +107,12 @@ void AHoloLabDirector::BuildEnvironment()
 	// Optical bench: table + rail.
 	const FVector B = Layout.BenchSurfaceOrigin;
 	const FVector Table = Layout.BenchTableSize;
-	AddMeshComponent(Cube, FTransform(FRotator::ZeroRotator, FVector(B.X + Table.X * 0.5f - 20.0f, B.Y, B.Z * 0.5f), FVector(Table.X / 100.0f, Table.Y / 100.0f, B.Z / 100.0f)), HoloLab::Tint(this, FLinearColor(0.03f, 0.04f, 0.05f)));
+	// Table body plus a 6 cm breadboard top (M6 holes on a 25 mm grid, world-aligned texture; tinted cube if missing).
+	const float TopCm = FMath::Min(6.0f, B.Z * 0.5f);
+	AddMeshComponent(Cube, FTransform(FRotator::ZeroRotator, FVector(B.X + Table.X * 0.5f - 20.0f, B.Y, (B.Z - TopCm) * 0.5f), FVector(Table.X / 100.0f, Table.Y / 100.0f, (B.Z - TopCm) / 100.0f)), HoloLab::Tint(this, FLinearColor(0.03f, 0.04f, 0.05f)));
+	UMaterialInterface* Breadboard = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Materials/MI_HV_Breadboard.MI_HV_Breadboard"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	AddMeshComponent(Cube, FTransform(FRotator::ZeroRotator, FVector(B.X + Table.X * 0.5f - 20.0f, B.Y, B.Z - TopCm * 0.5f), FVector(Table.X / 100.0f, Table.Y / 100.0f, TopCm / 100.0f)),
+		Breadboard ? Breadboard : HoloLab::Tint(this, FLinearColor(0.35f, 0.38f, 0.41f)));
 	if (UStaticMesh* Rail = HoloLab::LoadMesh(Layout.RailMesh))
 	{
 		AddMeshComponent(Rail, FTransform(FRotator::ZeroRotator, B + Layout.RailOffset - FVector(0, 0, 6.5f)));

@@ -13,8 +13,15 @@ class AHoloLabDirector;
 class SHoloDesktopShell;
 class SHoloLabHud;
 class UCameraComponent;
+class UMotionControllerComponent;
+class UStaticMeshComponent;
+class UTextRenderComponent;
 
-/** Desktop first-person laboratory pawn (ADR-012 Q2). Comfort options come from user settings. */
+/**
+ * Laboratory pawn (ADR-012 Q2, ADR-016). Desktop rig: eye-height camera with mouse look. VR rig (OpenXR): the camera
+ * follows the headset from a floor-level origin, two tracked hands (aim pose), a pointer beam from the right hand and a
+ * head-locked caption line. Comfort options (smooth/teleport, snap angle, speed) come from user settings in both rigs.
+ */
 UCLASS()
 class HOLOLABORATORY_API AHoloLabPawn : public ACharacter
 {
@@ -26,7 +33,20 @@ public:
 	void ApplySettings();
 	UCameraComponent* GetCamera() const { return Camera; }
 
+	/** Switches between the desktop rig and the VR rig (does not enable the headset itself; see the controller). */
+	void SetVRRig(bool bVR);
+	bool IsVRRig() const { return bVRRig; }
+	/** Right-hand pointer ray in VR; false on the desktop rig. */
+	bool GetPointerRay(FVector& OutOrigin, FVector& OutDirection) const;
+	/** Head-locked caption shown in the headset (Slate captions are not visible in VR); hidden after a few seconds. */
+	void SetVRCaption(const FString& Text);
+	void TickVR(float DeltaTime);
+	/** Head position relative to the pawn, horizontal only (VR: where the user stands inside the tracked space). */
+	FVector GetHeadOffset() const;
+
 private:
+	void VRMoveForward(float V);
+	void VRMoveRight(float V);
 	void MoveForward(float V);
 	void MoveRight(float V);
 	void MoveBackward(float V);
@@ -36,12 +56,23 @@ private:
 	bool AllowsSmoothMotion() const;
 
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UCameraComponent> Camera;
+	UPROPERTY(VisibleAnywhere) TObjectPtr<USceneComponent> VROrigin;
+	UPROPERTY(VisibleAnywhere) TObjectPtr<UMotionControllerComponent> LeftHand;
+	UPROPERTY(VisibleAnywhere) TObjectPtr<UMotionControllerComponent> RightHand;
+	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> LeftHandMesh;
+	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> RightHandMesh;
+	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> PointerBeam;
+	UPROPERTY(VisibleAnywhere) TObjectPtr<UTextRenderComponent> VRCaption;
+	bool bVRRig = false;
+	float VRCaptionSeconds = 0.0f;
 };
 
 /**
  * Owns the UI context, the desktop shell and the laboratory HUD, and switches between desktop and laboratory modes.
  * Laboratory keys: WASD, mouse, E use/select, Space teleport, Z/X snap turn, [ ] move selection, C view, H help,
- * P guided demonstration, F2/Tab desktop, Esc close panel.
+ * P guided demonstration, F2/Tab desktop, Esc close panel. VR (OpenXR controllers): right trigger select, right stick
+ * click teleport, right stick left/right snap turn, up/down move the selection, left stick smooth move, A/X cinematic
+ * view, menu guided demonstration, B/Y back.
  */
 UCLASS()
 class HOLOLABORATORY_API AHoloLabPlayerController : public APlayerController
@@ -63,7 +94,20 @@ public:
 	void StopGuidedDemonstration();
 	bool IsDemonstrationRunning() const { return TourIndex >= 0; }
 
+	/** Enters or leaves VR (OpenXR). Fails with a reason when no runtime or headset is available; the desktop is unaffected. */
+	bool SetVRMode(bool bVR, FString& OutError);
+	bool IsVRMode() const { return bVRMode; }
+	/** True when an OpenXR runtime with a connected headset is active; otherwise false with a user-facing reason. */
+	static bool IsVRAvailable(FString* OutWhy = nullptr);
+
 private:
+	void ApplyVRMode(bool bVR);
+	void SyncVRState();
+	void VRSelect();
+	void VRTeleport();
+	void VRBack();
+	void VRTurnAxis(float V);
+	void VRNudgeAxis(float V);
 	void ToggleMode();
 	void TogglePresentation();
 	void ToggleHelp();
@@ -93,6 +137,9 @@ private:
 	TSharedPtr<SWidget> HudHost;
 	UPROPERTY() TObjectPtr<AHoloLabDirector> Director;
 	bool bLab = false;
+	bool bVRMode = false;
+	bool bTurnLatched = false;
+	bool bNudgeLatched = false;
 
 	struct FTourStep { EHoloStation Station; FString Caption; float Seconds; bool bCinematic; };
 	TArray<FTourStep> Tour;

@@ -1,6 +1,6 @@
-HOLOSPHERE VIRTUAL package dependency audit (Shipping), 2026-12-01 06:04
+HOLOSPHERE VIRTUAL package dependency audit (Shipping), 2026-12-01 09:31
 Package: Saved\Packages\Shipping\Windows (Tools\Build\package.ps1 -Config Shipping)
-Binaries scanned: 17; distinct imports: 129; tool: dumpbin.exe (MSVC 14.44)
+Binaries scanned: 18; distinct imports: 129; tool: dumpbin.exe (MSVC 14.44)
 Prerequisite installer staged: Engine\Extras\Redist\en-us\vc_redist.x64.exe
 
 [packaged] 6
@@ -16,7 +16,7 @@ Prerequisite installer staged: Engine\Extras\Redist\en-us\vc_redist.x64.exe
   VCRUNTIME140.dll                         Microsoft® Visual Studio®  <- HoloSphereVirtual-Win64-Shipping.exe, libogg_64.dll, libvorbis_64.dll, libvorbisfile_64.dll, onnxruntime.dll, tbb12.dll, tbbmalloc.dll
   VCRUNTIME140_1.dll                       Microsoft® Visual Studio®  <- HoloSphereVirtual-Win64-Shipping.exe, onnxruntime.dll, tbb12.dll, tbbmalloc.dll
 [windows] 119
-  ADVAPI32.dll                             Microsoft® Windows® Operating System  <- GFSDK_Aftermath_Lib.x64.dll, HoloSphereVirtual.exe, HoloSphereVirtual-Win64-Shipping.exe, msquic.dll, onnxruntime.dll, vc_redist.arm64.exe, vc_redist.x64.exe, xaudio2_9redist.dll
+  ADVAPI32.dll                             Microsoft® Windows® Operating System  <- GFSDK_Aftermath_Lib.x64.dll, HoloSphereVirtual.exe, HoloSphereVirtual-Win64-Shipping.exe, msquic.dll, onnxruntime.dll, openxr_loader.dll, vc_redist.arm64.exe, vc_redist.x64.exe, xaudio2_9redist.dll
   api-ms-win-appmodel-runtime-l1-1-0.dll   API set  <- DirectML.dll
   api-ms-win-core-apiquery-l2-1-0.dll      API set  <- D3D12Core.dll
   api-ms-win-core-com-l1-1-0.dll           API set  <- D3D12Core.dll, d3d12SDKLayers.dll, dbghelp.dll
@@ -108,7 +108,7 @@ Prerequisite installer staged: Engine\Extras\Redist\en-us\vc_redist.x64.exe
   GDI32.dll                                Microsoft® Windows® Operating System  <- HoloSphereVirtual-Win64-Shipping.exe, vc_redist.arm64.exe, vc_redist.x64.exe
   IMM32.dll                                Microsoft® Windows® Operating System  <- HoloSphereVirtual-Win64-Shipping.exe
   IPHLPAPI.DLL                             Microsoft® Windows® Operating System  <- HoloSphereVirtual-Win64-Shipping.exe, msquic.dll
-  KERNEL32.dll                             Microsoft® Windows® Operating System  <- GFSDK_Aftermath_Lib.x64.dll, HoloSphereVirtual.exe, HoloSphereVirtual-Win64-Shipping.exe, libogg_64.dll, libvorbis_64.dll, libvorbisfile_64.dll, msquic.dll, onnxruntime.dll, tbb12.dll, tbbmalloc.dll, vc_redist.arm64.exe, vc_redist.x64.exe, xaudio2_9redist.dll
+  KERNEL32.dll                             Microsoft® Windows® Operating System  <- GFSDK_Aftermath_Lib.x64.dll, HoloSphereVirtual.exe, HoloSphereVirtual-Win64-Shipping.exe, libogg_64.dll, libvorbis_64.dll, libvorbisfile_64.dll, msquic.dll, onnxruntime.dll, openxr_loader.dll, tbb12.dll, tbbmalloc.dll, vc_redist.arm64.exe, vc_redist.x64.exe, xaudio2_9redist.dll
   MF.dll                                   (delay-load) Microsoft® Windows® Operating System  <- HoloSphereVirtual-Win64-Shipping.exe
   MFPlat.DLL                               (delay-load) Microsoft® Windows® Operating System  <- HoloSphereVirtual-Win64-Shipping.exe
   MFReadWrite.dll                          (delay-load) Microsoft® Windows® Operating System  <- HoloSphereVirtual-Win64-Shipping.exe

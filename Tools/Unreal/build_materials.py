@@ -5,6 +5,8 @@
 * /Game/Materials/M_HV_Master_Opaque   BaseColor, Metallic, Roughness, EmissiveColor x EmissiveStrength
 * /Game/Materials/M_HV_Master_Glass    translucent: the same parameters + Opacity, plus an optional Fresnel rim
                                        (RimOpacity, RimGlow; 0 by default) and per-pixel surface lighting
+* /Game/Materials/M_HV_Master_Textured opaque + world-aligned (triplanar) mask/normal textures from Art/Textures
+                                       (imported to /Game/Textures first); used by the TEXTURED surfaces below
 * /Game/Materials/MI_HV_<Name>         one instance per Blender material (values parsed from Tools/Blender/hv_lib.py
                                        PALETTE, the single source of truth)
 Mesh material slots named M_HV_<Name> are re-pointed to MI_HV_<Name>; the per-mesh duplicate materials created by
@@ -18,7 +20,7 @@ import traceback
 import unreal
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-REPORT = {"materials": [], "slots_assigned": 0, "duplicates_deleted": 0, "errors": []}
+REPORT = {"materials": [], "textures": [], "slots_assigned": 0, "duplicates_deleted": 0, "errors": []}
 GLASS = {"M_HV_CoatedGlass": 0.18, "M_HV_SplitterCoating": 0.45, "M_HV_HoloVolume": 0.08, "M_HV_ChamberGlass": 0.04}
 # Fresnel rim for glass that must read as a shape while staying clear in the middle: (RimOpacity, RimGlow, rim colour)
 RIM = {"M_HV_ChamberGlass": (0.22, 0.5, "#7FD8F0")}
@@ -45,6 +47,17 @@ def srgb_to_linear(hex_color):
     h = hex_color.lstrip("#")
     c = [int(h[i:i + 2], 16) / 255.0 for i in (0, 2, 4)]
     return [x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
+
+
+def set_usage(m):
+    """Explicit usage flags: the laboratory draws floors, walls and ceilings as instanced static meshes and spawns
+    procedural meshes for user models. Without the flag a game session falls back to the engine's default material."""
+    for usage in ("MATUSAGE_INSTANCED_STATIC_MESHES", "MATUSAGE_STATIC_LIGHTING"):
+        try:
+            mel.set_material_usage(m, getattr(unreal.MaterialUsage, usage))
+        except Exception as e:  # noqa: BLE001 - optional usage on older engines
+            REPORT["errors"].append("usage %s on %s: %s" % (usage, m.get_name(), e))
+    m.set_editor_property("used_with_instanced_static_meshes", True)
 
 
 def master(name, translucent):
@@ -99,12 +112,199 @@ def master(name, translucent):
     else:
         mel.connect_material_expressions(strength, "", mul, "B")
     mel.connect_material_property(mul, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+    set_usage(m)
     mel.recompile_material(m)
     unreal.EditorAssetLibrary.save_loaded_asset(m)
     return m
 
 
-def instance(name, parent, values):
+# --- textures (Art/Textures, Tools/Textures/generate_textures.py) -------------------------------------------------
+# Surfaces that get world-aligned detail: palette material -> texture set and parameters.
+#   tile: texture repeat in cm; normal: normal-map strength; rough: roughness variation (+/-);
+#   mask/mask_color/mask_rough: feature mask (holes, flecks) amount, colour and roughness; cavity: darkening amount;
+#   up_only: features only on upward faces (breadboard holes on the top, not on the slab edges).
+TEXTURED = {
+    "M_HV_FloorResin": dict(set="ResinFloor", tile=200.0, normal=0.5, rough=0.12, mask=0.55, mask_color="#3A4652", mask_rough=0.40, cavity=1.0),
+    "M_HV_WallComposite": dict(set="WallComposite", tile=120.0, normal=0.6, rough=0.10, cavity=1.0),
+    "M_HV_GraphiteAnodized": dict(set="BrushedMetal", tile=20.0, normal=0.35, rough=0.08),
+    "M_HV_InstrumentGray": dict(set="BrushedMetal", tile=20.0, normal=0.4, rough=0.10),
+    "M_HV_MattePolymer": dict(set="Polymer", tile=8.0, normal=0.5, rough=0.08, cavity=1.0),
+    "M_HV_Rubber": dict(set="Polymer", tile=5.0, normal=0.6, rough=0.05, cavity=1.0),
+    "M_HV_Fabric": dict(set="Fabric", tile=4.0, normal=1.0, rough=0.03, cavity=1.0),
+    "M_HV_Breadboard": dict(set="Breadboard", tile=10.0, normal=1.0, rough=0.06, mask=1.0, mask_color="#08090B", mask_rough=0.9, cavity=1.0, up_only=1.0),
+}
+
+# Triplanar sampling (whiteout blend for normals, after B. Golus, "Normal Mapping for a Triplanar Shader").
+HLSL_PREAMBLE = """
+float3 n = normalize(N);
+float3 w = pow(abs(n), Sharp);
+w /= max(w.x + w.y + w.z, 1e-5);
+float3 s = sign(n); s += (s == 0);
+float2 uvX = P.zy / Tile; uvX.x *= s.x;
+float2 uvY = P.xz / Tile; uvY.x *= s.y;
+float2 uvZ = P.xy / Tile; uvZ.x *= -s.z;
+float up = lerp(1.0, saturate((n.z - 0.6) / 0.3), UpOnly);
+"""
+HLSL_MASK = HLSL_PREAMBLE + """
+float4 m = Texture2DSample(Tex, TexSampler, uvX) * w.x + Texture2DSample(Tex, TexSampler, uvY) * w.y + Texture2DSample(Tex, TexSampler, uvZ) * w.z;
+m.r *= up;
+return m;
+"""
+HLSL_NORMAL = HLSL_PREAMBLE + """
+float side = 1.0 - UpOnly;
+float3 tX, tY, tZ;
+tX.xy = (Texture2DSample(Tex, TexSampler, uvX).xy * 2 - 1) * Strength * side;
+tY.xy = (Texture2DSample(Tex, TexSampler, uvY).xy * 2 - 1) * Strength * side;
+tZ.xy = (Texture2DSample(Tex, TexSampler, uvZ).xy * 2 - 1) * Strength * lerp(1.0, up, UpOnly);
+tX.x *= s.x; tY.x *= s.y; tZ.x *= -s.z;
+tX.z = sqrt(saturate(1 - dot(tX.xy, tX.xy)));
+tY.z = sqrt(saturate(1 - dot(tY.xy, tY.xy)));
+tZ.z = sqrt(saturate(1 - dot(tZ.xy, tZ.xy)));
+tX = float3(tX.xy + n.zy, abs(tX.z) * n.x);
+tY = float3(tY.xy + n.xz, abs(tY.z) * n.y);
+tZ = float3(tZ.xy + n.xy, abs(tZ.z) * n.z);
+return normalize(tX.zyx * w.x + tY.xzy * w.y + tZ.xyz * w.z);
+"""
+HLSL_BASE = """
+float3 c = BaseColor * lerp(1.0, M.b, Cavity);
+return lerp(c, MaskColor, saturate(M.r * MaskAmount));
+"""
+HLSL_ROUGH = """
+float r = Roughness + (M.g - 0.5) * 2.0 * RoughVar;
+return clamp(lerp(r, MaskRoughness, saturate(M.r * MaskAmount)), 0.02, 1.0);
+"""
+HLSL_METAL = """
+return lerp(Metallic, 0.0, saturate(M.r * MaskAmount));
+"""
+
+
+def import_textures():
+    """Imports Art/Textures/*.png into /Game/Textures: *_M as linear masks, *_N as normal maps."""
+    folder = os.path.join(ROOT, "Art", "Textures")
+    tasks = []
+    for name in sorted(os.listdir(folder)):
+        if not name.endswith(".png"):
+            continue
+        t = unreal.AssetImportTask()
+        t.set_editor_property("filename", os.path.join(folder, name))
+        t.set_editor_property("destination_path", "/Game/Textures")
+        t.set_editor_property("replace_existing", True)
+        t.set_editor_property("automated", True)
+        t.set_editor_property("save", False)
+        tasks.append(t)
+    tools.import_asset_tasks(tasks)
+    out = {}
+    for t in tasks:
+        for path in t.get_editor_property("imported_object_paths"):
+            tex = unreal.load_asset(path)
+            if not isinstance(tex, unreal.Texture2D):
+                continue
+            name = tex.get_name()
+            if name.endswith("_N"):
+                tex.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_NORMALMAP)
+                tex.set_editor_property("srgb", False)
+                tex.set_editor_property("flip_green_channel", False)
+            else:
+                tex.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_MASKS)
+                tex.set_editor_property("srgb", False)
+            unreal.EditorAssetLibrary.save_loaded_asset(tex)
+            out[name] = tex
+    REPORT["textures"] = sorted(out)
+    return out
+
+
+def textured_master(textures):
+    """M_HV_Master_Textured: the opaque parameters plus world-aligned (triplanar) mask and normal textures."""
+    name = "M_HV_Master_Textured"
+    path = "/Game/Materials/" + name
+    if unreal.EditorAssetLibrary.does_asset_exist(path):
+        unreal.EditorAssetLibrary.delete_asset(path)
+    m = tools.create_asset(name, "/Game/Materials", unreal.Material, unreal.MaterialFactoryNew())
+    m.set_editor_property("tangent_space_normal", False)  # the triplanar node outputs a world-space normal
+
+    def vec(param, x, y, default):
+        e = mel.create_material_expression(m, unreal.MaterialExpressionVectorParameter, x, y)
+        e.set_editor_property("parameter_name", param)
+        e.set_editor_property("default_value", unreal.LinearColor(*default))
+        return e
+
+    def scalar(param, x, y, default):
+        e = mel.create_material_expression(m, unreal.MaterialExpressionScalarParameter, x, y)
+        e.set_editor_property("parameter_name", param)
+        e.set_editor_property("default_value", default)
+        return e
+
+    def texparam(param, x, y, tex, sampler):
+        e = mel.create_material_expression(m, unreal.MaterialExpressionTextureObjectParameter, x, y)
+        e.set_editor_property("parameter_name", param)
+        e.set_editor_property("texture", tex)
+        e.set_editor_property("sampler_type", sampler)
+        return e
+
+    def custom(code, out_type, inputs, x, y):
+        c = mel.create_material_expression(m, unreal.MaterialExpressionCustom, x, y)
+        c.set_editor_property("code", code)
+        c.set_editor_property("output_type", out_type)
+        pins = []
+        for k, _ in inputs:
+            pin = unreal.CustomInput()
+            pin.set_editor_property("input_name", k)
+            pins.append(pin)
+        c.set_editor_property("inputs", pins)
+        for k, src in inputs:
+            mel.connect_material_expressions(src, "", c, k)
+        return c
+
+    pos = mel.create_material_expression(m, unreal.MaterialExpressionWorldPosition, -1600, 0)
+    nrm = mel.create_material_expression(m, unreal.MaterialExpressionVertexNormalWS, -1600, 150)
+    tile = scalar("TileSizeCm", -1600, 300, 20.0)
+    sharp = scalar("Sharpness", -1600, 400, 4.0)
+    up = scalar("FeatureUpOnly", -1600, 500, 0.0)
+    mask_tex = texparam("MaskTexture", -1600, -300, textures["T_HV_BrushedMetal_M"], unreal.MaterialSamplerType.SAMPLERTYPE_MASKS)
+    norm_tex = texparam("NormalTexture", -1600, 650, textures["T_HV_BrushedMetal_N"], unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL)
+    common = [("P", pos), ("N", nrm), ("Tile", tile), ("Sharp", sharp), ("UpOnly", up)]
+    mask = custom(HLSL_MASK, unreal.CustomMaterialOutputType.CMOT_FLOAT4, [("Tex", mask_tex)] + common, -1200, -200)
+    normal = custom(HLSL_NORMAL, unreal.CustomMaterialOutputType.CMOT_FLOAT3,
+                    [("Tex", norm_tex)] + common + [("Strength", scalar("NormalStrength", -1600, 800, 0.5))], -1200, 600)
+    mask_amount = scalar("MaskAmount", -900, 200, 0.0)
+    base = custom(HLSL_BASE, unreal.CustomMaterialOutputType.CMOT_FLOAT3,
+                  [("BaseColor", vec("BaseColor", -900, -400, (0.5, 0.5, 0.5, 1.0))), ("MaskColor", vec("MaskColor", -900, -250, (0.0, 0.0, 0.0, 1.0))),
+                   ("M", mask), ("MaskAmount", mask_amount), ("Cavity", scalar("Cavity", -900, -100, 0.0))], -500, -300)
+    rough = custom(HLSL_ROUGH, unreal.CustomMaterialOutputType.CMOT_FLOAT1,
+                   [("Roughness", scalar("Roughness", -900, 0, 0.5)), ("MaskRoughness", scalar("MaskRoughness", -900, 100, 0.8)),
+                    ("M", mask), ("RoughVar", scalar("RoughnessVariation", -900, 300, 0.1)), ("MaskAmount", mask_amount)], -500, 0)
+    metal = custom(HLSL_METAL, unreal.CustomMaterialOutputType.CMOT_FLOAT1,
+                   [("Metallic", scalar("Metallic", -900, 400, 0.0)), ("M", mask), ("MaskAmount", mask_amount)], -500, 150)
+    mel.connect_material_property(base, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    mel.connect_material_property(rough, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    mel.connect_material_property(metal, "", unreal.MaterialProperty.MP_METALLIC)
+    mel.connect_material_property(normal, "", unreal.MaterialProperty.MP_NORMAL)
+    mul = mel.create_material_expression(m, unreal.MaterialExpressionMultiply, -500, 400)
+    mel.connect_material_expressions(vec("EmissiveColor", -800, 450, (0.0, 0.0, 0.0, 1.0)), "", mul, "A")
+    mel.connect_material_expressions(scalar("EmissiveStrength", -800, 600, 0.0), "", mul, "B")
+    mel.connect_material_property(mul, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+    set_usage(m)
+    mel.recompile_material(m)
+    unreal.EditorAssetLibrary.save_loaded_asset(m)
+    return m
+
+
+def apply_texture_params(mi, spec, textures):
+    mel.set_material_instance_texture_parameter_value(mi, "MaskTexture", textures["T_HV_%s_M" % spec["set"]])
+    mel.set_material_instance_texture_parameter_value(mi, "NormalTexture", textures["T_HV_%s_N" % spec["set"]])
+    mel.set_material_instance_scalar_parameter_value(mi, "TileSizeCm", float(spec["tile"]))
+    mel.set_material_instance_scalar_parameter_value(mi, "NormalStrength", float(spec.get("normal", 0.5)))
+    mel.set_material_instance_scalar_parameter_value(mi, "RoughnessVariation", float(spec.get("rough", 0.1)))
+    mel.set_material_instance_scalar_parameter_value(mi, "MaskAmount", float(spec.get("mask", 0.0)))
+    mel.set_material_instance_scalar_parameter_value(mi, "MaskRoughness", float(spec.get("mask_rough", 0.8)))
+    mel.set_material_instance_scalar_parameter_value(mi, "Cavity", float(spec.get("cavity", 0.0)))
+    mel.set_material_instance_scalar_parameter_value(mi, "FeatureUpOnly", float(spec.get("up_only", 0.0)))
+    if "mask_color" in spec:
+        r, g, b = srgb_to_linear(spec["mask_color"])
+        mel.set_material_instance_vector_parameter_value(mi, "MaskColor", unreal.LinearColor(r, g, b, 1.0))
+
+
+def instance(name, parent, values, textures=None):
     mi_name = "MI_" + name[2:]  # M_HV_X -> MI_HV_X
     path = "/Game/Materials/" + mi_name
     if unreal.EditorAssetLibrary.does_asset_exist(path):
@@ -128,6 +328,8 @@ def instance(name, parent, values):
         if "emission" not in values:
             cr, cg, cb = srgb_to_linear(rim_color)
             mel.set_material_instance_vector_parameter_value(mi, "EmissiveColor", unreal.LinearColor(cr, cg, cb, 1.0))
+    if name in TEXTURED and textures:
+        apply_texture_params(mi, TEXTURED[name], textures)
     unreal.EditorAssetLibrary.save_loaded_asset(mi)
     REPORT["materials"].append({"name": mi_name, "parent": parent.get_name()})
     return mi
@@ -135,9 +337,12 @@ def instance(name, parent, values):
 
 def main():
     pal = palette()
+    textures = import_textures()
     opaque = master("M_HV_Master_Opaque", False)
     glass = master("M_HV_Master_Glass", True)
-    instances = {name: instance(name, glass if name in GLASS else opaque, values) for name, values in pal.items()}
+    textured = textured_master(textures)
+    instances = {name: instance(name, glass if name in GLASS else textured if name in TEXTURED else opaque, values, textures)
+                 for name, values in pal.items()}
     registry = unreal.AssetRegistryHelpers.get_asset_registry()
     duplicates = set()
     for folder in ("/Game/OpticalComponents", "/Game/Environments"):

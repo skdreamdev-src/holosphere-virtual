@@ -51,6 +51,8 @@ def import_audio():
     tasks = []
     for wav in sorted(glob.glob(os.path.join(ROOT, "Art", "Audio", "*", "*.wav"))):
         category = os.path.basename(os.path.dirname(wav))
+        if category == "Voice":
+            continue  # bundled narration is staged as plain WAV files (HoloSphereVirtual.Build.cs), not imported
         task = unreal.AssetImportTask()
         task.set_editor_property("filename", wav)
         task.set_editor_property("destination_path", "/Game/Audio/" + category)

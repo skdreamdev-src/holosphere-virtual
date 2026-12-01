@@ -1,0 +1,25 @@
+{
+  "description": "Expected component-frame bounds (metres) of every fixture; original work of the HOLOSPHERE VIRTUAL project.",
+  "licence": "Project-Original",
+  "generator": "Tools/Blender/make_import_fixtures.py",
+  "blender": "5.3.0",
+  "triangles": 36,
+  "bounds_min": [
+    -0.0,
+    -0.01,
+    0.0
+  ],
+  "bounds_max": [
+    0.04,
+    0.015,
+    0.02
+  ],
+  "files": {
+    "fixture_fbx_default.fbx": "Blender FBX defaults (forward -Z, up Y, FBX_SCALE_NONE)",
+    "fixture_fbx_zup_scale_all.fbx": "FBX, forward Y, up Z, FBX_SCALE_ALL",
+    "fixture_fbx_baked.fbx": "FBX, space transform baked into the vertices",
+    "fixture.glb": "glTF binary, +Y up (Blender default)",
+    "fixture_separate.gltf": "glTF JSON + external .bin",
+    "fixture.obj": "OBJ, forward Y, up Z (the OBJ import convention)"
+  }
+}
