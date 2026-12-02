@@ -267,5 +267,164 @@
       ],
       "shadows": false
     }
-  ]
+  ],
+  "hologram_diorama": {
+    "notes": "Illustrative 3D hologram display in the chamber sphere, shown in the cinematic view after a picture hologram (wild_world, t_rex, savanna). Models are real size in metres (HV_FAUNA_001); scale 0.042 makes the 40 m island 1.7 m across inside the 2 m sphere. Not computed from the hologram.",
+    "scale": 0.042,
+    "island_offset_cm": -40,
+    "spin_deg_per_s": 5,
+    "orbit_deg_per_s": 25,
+    "models": [
+      {
+        "mesh": "/Game/Environments/ResearchLaboratory/Chamber/Hologram/SM_HV_Holo_Terrain_01",
+        "location_m": [
+          0,
+          0,
+          0
+        ],
+        "yaw_deg": 0,
+        "orbit": false,
+        "scenes": [
+          "wild_world",
+          "savanna"
+        ]
+      },
+      {
+        "mesh": "/Game/Environments/ResearchLaboratory/Chamber/Hologram/SM_HV_Holo_Sauropod_01",
+        "location_m": [
+          -2,
+          -6,
+          0
+        ],
+        "yaw_deg": 15,
+        "orbit": false,
+        "scenes": [
+          "wild_world"
+        ]
+      },
+      {
+        "mesh": "/Game/Environments/ResearchLaboratory/Chamber/Hologram/SM_HV_Holo_TRex_01",
+        "location_m": [
+          7,
+          -1,
+          0
+        ],
+        "yaw_deg": 200,
+        "orbit": false,
+        "scenes": [
+          "wild_world",
+          "t_rex"
+        ]
+      },
+      {
+        "mesh": "/Game/Environments/ResearchLaboratory/Chamber/Hologram/SM_HV_Holo_Triceratops_01",
+        "location_m": [
+          1,
+          7,
+          0
+        ],
+        "yaw_deg": -30,
+        "orbit": false,
+        "scenes": [
+          "wild_world"
+        ]
+      },
+      {
+        "mesh": "/Game/Environments/ResearchLaboratory/Chamber/Hologram/SM_HV_Holo_Stegosaurus_01",
+        "location_m": [
+          -8,
+          -3,
+          0
+        ],
+        "yaw_deg": -60,
+        "orbit": false,
+        "scenes": [
+          "wild_world"
+        ]
+      },
+      {
+        "mesh": "/Game/Environments/ResearchLaboratory/Chamber/Hologram/SM_HV_Holo_Elephant_01",
+        "location_m": [
+          11,
+          -10,
+          0
+        ],
+        "yaw_deg": 135,
+        "orbit": false,
+        "scenes": [
+          "wild_world",
+          "savanna"
+        ]
+      },
+      {
+        "mesh": "/Game/Environments/ResearchLaboratory/Chamber/Hologram/SM_HV_Holo_Giraffe_01",
+        "location_m": [
+          14,
+          -3,
+          0
+        ],
+        "yaw_deg": 160,
+        "orbit": false,
+        "scenes": [
+          "wild_world",
+          "savanna"
+        ]
+      },
+      {
+        "mesh": "/Game/Environments/ResearchLaboratory/Chamber/Hologram/SM_HV_Holo_Pterosaur_01",
+        "location_m": [
+          3,
+          2,
+          14
+        ],
+        "yaw_deg": 40,
+        "orbit": true,
+        "scenes": [
+          "wild_world"
+        ]
+      },
+      {
+        "mesh": "/Game/Environments/ResearchLaboratory/Chamber/Hologram/SM_HV_Holo_Palm_01",
+        "location_m": [
+          -12,
+          -9,
+          0
+        ],
+        "yaw_deg": 0,
+        "orbit": false,
+        "scenes": [
+          "wild_world",
+          "savanna"
+        ]
+      },
+      {
+        "mesh": "/Game/Environments/ResearchLaboratory/Chamber/Hologram/SM_HV_Holo_Fern_01",
+        "location_m": [
+          4,
+          -8,
+          0
+        ],
+        "yaw_deg": 0,
+        "orbit": false,
+        "scenes": [
+          "wild_world",
+          "savanna"
+        ]
+      },
+      {
+        "mesh": "/Game/Environments/ResearchLaboratory/Chamber/Hologram/SM_HV_Holo_Acacia_01",
+        "location_m": [
+          11,
+          6,
+          0
+        ],
+        "yaw_deg": 0,
+        "orbit": false,
+        "scenes": [
+          "wild_world",
+          "savanna"
+        ]
+      }
+    ]
+  }
 }

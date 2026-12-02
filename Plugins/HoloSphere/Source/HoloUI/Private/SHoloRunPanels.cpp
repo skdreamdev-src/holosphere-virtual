@@ -310,6 +310,7 @@ void SHoloStudioPanel::Construct(const FArguments& InArgs, FHoloUIContextRef InC
 		+ SScrollBox::Slot().Padding(0, 6)
 		[
 			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 4, 0)[HoloUI::Button(T(TEXT("View in 3D (laboratory)")), T(TEXT("Picture holograms appear as 3D models in the central chamber's glass sphere (cinematic view, illustrative)")), [C]() { if (C->ShowHologramChamber) { C->ShowHologramChamber(); } })]
 			+ SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 4, 0)[HoloUI::Button(T(TEXT("Generate hologram")), T(TEXT("Compute the hologram and its numerical reconstruction")), [C]()
 			{
 				C->Experiments->EditRequest().Kind = EHoloRunKind::CghGeneration;

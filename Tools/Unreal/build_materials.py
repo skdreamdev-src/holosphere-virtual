@@ -5,6 +5,8 @@
 * /Game/Materials/M_HV_Master_Opaque   BaseColor, Metallic, Roughness, EmissiveColor x EmissiveStrength
 * /Game/Materials/M_HV_Master_Glass    translucent: the same parameters + Opacity, plus an optional Fresnel rim
                                        (RimOpacity, RimGlow; 0 by default) and per-pixel surface lighting
+* /Game/Materials/M_HV_Master_Hologram additive, unlit, two-sided glow with a Fresnel rim, scan lines and a faint
+                                       flicker (Motion = 0 stops both): the chamber's 3D hologram display (HV_FAUNA_001)
 * /Game/Materials/M_HV_Master_Textured opaque + world-aligned (triplanar) mask/normal textures from Art/Textures
                                        (imported to /Game/Textures first); used by the TEXTURED surfaces below
 * /Game/Materials/MI_HV_<Name>         one instance per Blender material (values parsed from Tools/Blender/hv_lib.py
@@ -289,6 +291,73 @@ def textured_master(textures):
     return m
 
 
+# Hologram display materials (HV_FAUNA_001): palette material -> (strength, rim, scan lines per cm, scan amount).
+HOLOGRAM = {
+    "M_HV_HoloFauna": (1.7, 3.4, 0.45, 0.4),
+    "M_HV_HoloFlora": (1.1, 2.8, 0.45, 0.35),
+    "M_HV_HoloTerrain": (0.14, 1.6, 0.3, 0.3),   # dim, so the animals stand out against the island
+}
+HLSL_HOLOGRAM = """
+float3 n = normalize(N);
+float3 v = normalize(V);
+float fres = pow(1.0 - saturate(abs(dot(n, v))), 2.0);
+float scan = 0.5 + 0.5 * sin(P.z * Scan * 6.2831853 - T * 2.5 * Motion);
+float lines = lerp(1.0, 0.55 + 0.45 * scan, ScanAmount);
+float flick = 1.0 - 0.18 * Motion * step(0.93, frac(sin(floor(T * 6.0)) * 43758.5453));
+return Color * Strength * (0.22 + Rim * fres) * lines * flick;
+"""
+
+
+def hologram_master():
+    name = "M_HV_Master_Hologram"
+    path = "/Game/Materials/" + name
+    if unreal.EditorAssetLibrary.does_asset_exist(path):
+        unreal.EditorAssetLibrary.delete_asset(path)
+    m = tools.create_asset(name, "/Game/Materials", unreal.Material, unreal.MaterialFactoryNew())
+    m.set_editor_property("blend_mode", unreal.BlendMode.BLEND_ADDITIVE)
+    m.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_UNLIT)
+    m.set_editor_property("two_sided", True)
+
+    def vec(param, x, y, default):
+        e = mel.create_material_expression(m, unreal.MaterialExpressionVectorParameter, x, y)
+        e.set_editor_property("parameter_name", param)
+        e.set_editor_property("default_value", unreal.LinearColor(*default))
+        return e
+
+    def scalar(param, x, y, default):
+        e = mel.create_material_expression(m, unreal.MaterialExpressionScalarParameter, x, y)
+        e.set_editor_property("parameter_name", param)
+        e.set_editor_property("default_value", default)
+        return e
+
+    c = mel.create_material_expression(m, unreal.MaterialExpressionCustom, -400, 0)
+    c.set_editor_property("code", HLSL_HOLOGRAM)
+    c.set_editor_property("output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT3)
+    inputs = [("Color", vec("EmissiveColor", -900, -300, (0.33, 0.9, 0.95, 1.0))),
+              ("Strength", scalar("EmissiveStrength", -900, -150, 1.0)),
+              ("Rim", scalar("RimGlow", -900, -50, 3.0)),
+              ("Scan", scalar("ScanLinesPerCm", -900, 50, 0.45)),
+              ("ScanAmount", scalar("ScanAmount", -900, 150, 0.45)),
+              ("Motion", scalar("Motion", -900, 250, 1.0)),
+              ("P", mel.create_material_expression(m, unreal.MaterialExpressionWorldPosition, -900, 350)),
+              ("N", mel.create_material_expression(m, unreal.MaterialExpressionVertexNormalWS, -900, 450)),
+              ("V", mel.create_material_expression(m, unreal.MaterialExpressionCameraVectorWS, -900, 550)),
+              ("T", mel.create_material_expression(m, unreal.MaterialExpressionTime, -900, 650))]
+    pins = []
+    for k, _ in inputs:
+        pin = unreal.CustomInput()
+        pin.set_editor_property("input_name", k)
+        pins.append(pin)
+    c.set_editor_property("inputs", pins)
+    for k, src in inputs:
+        mel.connect_material_expressions(src, "", c, k)
+    mel.connect_material_property(c, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+    set_usage(m)
+    mel.recompile_material(m)
+    unreal.EditorAssetLibrary.save_loaded_asset(m)
+    return m
+
+
 def apply_texture_params(mi, spec, textures):
     mel.set_material_instance_texture_parameter_value(mi, "MaskTexture", textures["T_HV_%s_M" % spec["set"]])
     mel.set_material_instance_texture_parameter_value(mi, "NormalTexture", textures["T_HV_%s_N" % spec["set"]])
@@ -330,6 +399,14 @@ def instance(name, parent, values, textures=None):
             mel.set_material_instance_vector_parameter_value(mi, "EmissiveColor", unreal.LinearColor(cr, cg, cb, 1.0))
     if name in TEXTURED and textures:
         apply_texture_params(mi, TEXTURED[name], textures)
+    if name in HOLOGRAM:
+        strength, rim, scan, amount = HOLOGRAM[name]
+        er, eg, eb = srgb_to_linear(values.get("emission", values.get("color", "#55E6F2")))
+        mel.set_material_instance_vector_parameter_value(mi, "EmissiveColor", unreal.LinearColor(er, eg, eb, 1.0))
+        mel.set_material_instance_scalar_parameter_value(mi, "EmissiveStrength", strength)
+        mel.set_material_instance_scalar_parameter_value(mi, "RimGlow", rim)
+        mel.set_material_instance_scalar_parameter_value(mi, "ScanLinesPerCm", scan)
+        mel.set_material_instance_scalar_parameter_value(mi, "ScanAmount", amount)
     unreal.EditorAssetLibrary.save_loaded_asset(mi)
     REPORT["materials"].append({"name": mi_name, "parent": parent.get_name()})
     return mi
@@ -341,7 +418,8 @@ def main():
     opaque = master("M_HV_Master_Opaque", False)
     glass = master("M_HV_Master_Glass", True)
     textured = textured_master(textures)
-    instances = {name: instance(name, glass if name in GLASS else textured if name in TEXTURED else opaque, values, textures)
+    hologram = hologram_master()
+    instances = {name: instance(name, glass if name in GLASS else hologram if name in HOLOGRAM else textured if name in TEXTURED else opaque, values, textures)
                  for name, values in pal.items()}
     registry = unreal.AssetRegistryHelpers.get_asset_registry()
     duplicates = set()

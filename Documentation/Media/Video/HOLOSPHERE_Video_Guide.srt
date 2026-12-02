@@ -163,26 +163,30 @@ This is the optical bench. Your parts stand here at their real size.
 In the central chamber, your hologram of the dinosaur world floats inside a glass sphere.
 
 42
-00:02:48,103 --> 00:02:53,347
-Press C for the cinematic view. Its effects are only decoration. The data stay the same.
+00:02:48,103 --> 00:02:54,902
+Press C for the cinematic view: the dinosaur world appears as glowing 3D models, turning slowly in the sphere.
 
 43
-00:02:53,447 --> 00:02:59,556
-The easiest way to learn the lab is the guided tour. Press P, and a voice takes you to every station.
+00:02:55,002 --> 00:03:00,085
+This 3D view is an illustration of the picture. The calculated data stay the same.
 
 44
-00:02:59,656 --> 00:03:04,971
-Captions are always shown. Press P again to stop, and F2 to return to the desktop.
+00:03:00,185 --> 00:03:06,330
+The easiest way to learn the lab is the guided tour. Press P, and a voice takes you to every station.
 
 45
-00:03:05,071 --> 00:03:09,096
-Whenever you need help, click Help (F1) at the top right.
+00:03:06,430 --> 00:03:11,747
+Captions are always shown. Press P again to stop, and F2 to return to the desktop.
 
 46
-00:03:09,196 --> 00:03:15,919
-It opens this video, the illustrated guide, your first experiment, and the dinosaur hologram, each with one click.
+00:03:11,847 --> 00:03:15,816
+Whenever you need help, click Help (F1) at the top right.
 
 47
-00:03:16,019 --> 00:03:25,354
+00:03:15,916 --> 00:03:22,810
+It opens this video, the illustrated guide, your first experiment, and the 3D dinosaur world, each with one click.
+
+48
+00:03:22,910 --> 00:03:32,174
 Templates… to begin, Run (F5) to calculate, F2 for the lab, Ctrl+Z to undo, F1 for help. Enjoy exploring!
 

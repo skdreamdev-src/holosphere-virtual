@@ -222,7 +222,11 @@ void AHoloLabDirector::Build(FHoloUIContextRef InContext)
 		}
 	}
 	Chamber = W->SpawnActor<AHoloChamberDisplayActor>(Layout.ChamberLocation, FRotator(0, 180, 0));
-	if (Chamber) { Chamber->Configure(Ctx.ToSharedRef(), Layout.ChamberDisplayHeight); }
+	if (Chamber)
+	{
+		Chamber->Configure(Ctx.ToSharedRef(), Layout.ChamberDisplayHeight);
+		Chamber->ConfigureDiorama(Layout, Layout.ChamberDisplayHeight);
+	}
 	Rays = W->SpawnActor<AHoloRayOverlayActor>(FVector::ZeroVector, FRotator::ZeroRotator);
 	Ctx->Project->OnChanged.AddWeakLambda(this, [this](EHoloProjectChange) { SyncBench(); });
 	Ctx->Project->OnSelectionChanged.AddWeakLambda(this, [this](const FGuid&) { SyncBench(); });

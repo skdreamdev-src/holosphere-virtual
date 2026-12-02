@@ -24,6 +24,7 @@ ADR-001 to ADR-009 were proposed in the Milestone 00 audit (§8) and accepted on
 | 017 | In-app glTF 2.0 and binary FBX import with own readers | Accepted |
 | 018 | Bundled synthetic narration voice (Piper, CC0-trained voice) | Accepted |
 | 019 | Procedural world-aligned surface textures | Accepted |
+| 020 | Illustrative 3D hologram display of picture holograms | Accepted |
 
 ---
 
@@ -133,4 +134,15 @@ Decision:
 - **Usage flags:** all masters set the instanced-static-mesh usage explicitly, since walls and floors are instanced.
 
 Consequences: the textures are recorded in the asset registry (`texture` records). Glass and emissive materials stay flat. Triplanar mapping costs six texture samples per pixel; this was acceptable on the development iGPU at SM5.
+
+## ADR-020 Illustrative 3D hologram display of picture holograms
+Status: accepted 2026-12-01 (owner: "as hologram, display wild space including wild animals such as dinosaurs as 3D models").
+Context: picture holograms (ADR in the milestone report, `HoloCghScenes`) are flat 2D targets of a single-plane CGH. The owner asked to see the scene as 3D models. A physically correct 3D hologram of such a scene is out of the project's validated scope (the scalar CGH is single-plane; multi-plane CGH is a research demonstration).
+Decision:
+- **Models:** original real-size models (HV_FAUNA_001, Blender skin-modifier skeletons; 5 dinosaurs, elephant, giraffe, 3 plants, a 40 m floating island with a volcano) through the normal asset pipeline and gates.
+- **Material:** an additive, unlit hologram master (Fresnel rim, scan lines, flicker; `Motion` = 0 under reduced motion or low effects).
+- **Display rules:** the chamber shows the models only in the **cinematic** view and only when the newest hologram used a picture target, so the scientific view keeps the numerical reconstruction. The scene's models come from `lab_layout.json` `hologram_diorama`; each model lists the pictures it belongs to.
+- **Labelling:** the caption says the 3D view is illustrative and not computed light.
+
+Consequences: data and solvers are unchanged, and the separation of science and decoration (PROJECT_RULES) holds. The display is tested by `HoloSphere.Laboratory.HologramDiorama3D` (scientific vs cinematic, per-picture model sets, patterns without a scene). The models carry no rigs: the animation is a turntable plus an orbiting pterosaur.
 

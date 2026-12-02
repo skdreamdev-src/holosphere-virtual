@@ -51,6 +51,8 @@ struct HOLOUI_API FHoloUIContext
 	TFunction<bool()> IsVRMode;
 	/** True when a headset can be used now; otherwise false and the reason. */
 	TFunction<bool(FString& OutWhy)> CanEnterVR;
+	/** Opens the laboratory at the central chamber in the cinematic view (3D hologram display). Unset outside the game. */
+	TFunction<void()> ShowHologramChamber;
 
 	UHoloUserSettings* GetSettings() const { return SettingsSubsystem.IsValid() ? SettingsSubsystem->GetSettings() : nullptr; }
 	void SaveSettings() const { if (SettingsSubsystem.IsValid()) { SettingsSubsystem->SaveAndApply(); } }

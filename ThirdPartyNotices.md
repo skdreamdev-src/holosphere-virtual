@@ -25,6 +25,7 @@ The guided-demonstration narration (Art/Audio/Voice) is a synthetic voice genera
 | HV_ENV_001 | Modular Research Laboratory Kit | 3d_model | HOLOSPHERE VIRTUAL project (procedural Blender script) |
 | HV_ENV_002 | Central Holographic Chamber | 3d_model | HOLOSPHERE VIRTUAL project (procedural Blender script) |
 | HV_ENV_003 | Presentation Theatre | 3d_model | HOLOSPHERE VIRTUAL project (procedural Blender script) |
+| HV_FAUNA_001 | Holographic Wild World | 3d_model | HOLOSPHERE VIRTUAL project (procedural Blender script) |
 | HV_OPT_001 | Optical Bench Rail System | 3d_model | HOLOSPHERE VIRTUAL project (procedural Blender script) |
 | HV_OPT_002 | Coherent Laser Source Enclosure | 3d_model | HOLOSPHERE VIRTUAL project (procedural Blender script) |
 | HV_OPT_003 | Adjustable Lens Mount | 3d_model | HOLOSPHERE VIRTUAL project (procedural Blender script) |
@@ -48,6 +49,9 @@ The guided-demonstration narration (Art/Audio/Voice) is a synthetic voice genera
 | HV_MAT_FLOORRESIN | MI_HV_FloorResin | material | HOLOSPHERE VIRTUAL project (Unreal Python script) |
 | HV_MAT_GRAPHITEANODIZED | MI_HV_GraphiteAnodized | material | HOLOSPHERE VIRTUAL project (Unreal Python script) |
 | HV_MAT_GRATINGSURFACE | MI_HV_GratingSurface | material | HOLOSPHERE VIRTUAL project (Unreal Python script) |
+| HV_MAT_HOLOFAUNA | MI_HV_HoloFauna | material | HOLOSPHERE VIRTUAL project (Unreal Python script) |
+| HV_MAT_HOLOFLORA | MI_HV_HoloFlora | material | HOLOSPHERE VIRTUAL project (Unreal Python script) |
+| HV_MAT_HOLOTERRAIN | MI_HV_HoloTerrain | material | HOLOSPHERE VIRTUAL project (Unreal Python script) |
 | HV_MAT_HOLOVOLUME | MI_HV_HoloVolume | material | HOLOSPHERE VIRTUAL project (Unreal Python script) |
 | HV_MAT_INSTRUMENTGRAY | MI_HV_InstrumentGray | material | HOLOSPHERE VIRTUAL project (Unreal Python script) |
 | HV_MAT_MARKINGAMBER | MI_HV_MarkingAmber | material | HOLOSPHERE VIRTUAL project (Unreal Python script) |
@@ -64,6 +68,7 @@ The guided-demonstration narration (Art/Audio/Voice) is a synthetic voice genera
 | HV_MAT_SPLITTERCOATING | MI_HV_SplitterCoating | material | HOLOSPHERE VIRTUAL project (Unreal Python script) |
 | HV_MAT_WALLCOMPOSITE | MI_HV_WallComposite | material | HOLOSPHERE VIRTUAL project (Unreal Python script) |
 | HV_MAT_MASTER_GLASS_MASTER | M_HV_Master_Glass | material | HOLOSPHERE VIRTUAL project (Unreal Python script) |
+| HV_MAT_MASTER_HOLOGRAM_MASTER | M_HV_Master_Hologram | material | HOLOSPHERE VIRTUAL project (Unreal Python script) |
 | HV_MAT_MASTER_OPAQUE_MASTER | M_HV_Master_Opaque | material | HOLOSPHERE VIRTUAL project (Unreal Python script) |
 | HV_MAT_MASTER_TEXTURED_MASTER | M_HV_Master_Textured | material | HOLOSPHERE VIRTUAL project (Unreal Python script) |
 | HV_TEX_RESINFLOOR_M | T_HV_ResinFloor_M | texture | HOLOSPHERE VIRTUAL project (procedural, Python/numpy) |

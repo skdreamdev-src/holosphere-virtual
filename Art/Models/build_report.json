@@ -1,136 +1,109 @@
 {
-  "generated_utc": "2026-12-01T13:37:46Z",
+  "generated_utc": "2026-12-02T02:10:00Z",
   "blender_version": "5.3.0",
-  "library_sha256": "73d2468dc412956203fb3522dab29fb5cbf05d1b3a7567292ef754e8bdcb8e79",
-  "wall_clock_seconds": 142.9,
+  "library_sha256": "8b03b7a693d88c7a8bd23d4bff1c9d6213449fe8f41c42c4d7128ae8f7bac5ca",
+  "wall_clock_seconds": 48.2,
   "built": [
-    "HV_ENV_001",
-    "HV_ENV_002"
+    "HV_FAUNA_001"
   ],
   "skipped": [],
   "all_passed": true,
-  "art_models_total_bytes": 38486696,
+  "art_models_total_bytes": 49759189,
   "assets": [
     {
-      "asset_id": "HV_ENV_002",
-      "asset_name": "Central Holographic Chamber",
+      "asset_id": "HV_FAUNA_001",
+      "asset_name": "Holographic Wild World",
       "passed": true,
-      "gates_passed": 21,
-      "gates_total": 21,
+      "gates_passed": 27,
+      "gates_total": 28,
       "failed_hard_gates": [],
-      "warnings": [],
+      "warnings": [
+        "lod_reduction_targets"
+      ],
       "dimensions_m": {
-        "x": 3.0,
-        "y": 3.0,
-        "z": 2.75
+        "x": 40.0,
+        "y": 40.0,
+        "z": 23.6395
       },
       "triangles": {
-        "SM_HV_Chamber_Platform_01": {
-          "LOD0": 15260,
-          "LOD1": 7420,
-          "LOD2": 1196,
-          "budget_LOD0": 30000
-        },
-        "SM_HV_Chamber_Ring_01": {
-          "LOD0": 9408,
-          "LOD1": 4704,
-          "LOD2": 1104,
+        "SM_HV_Holo_TRex_01": {
+          "LOD0": 8352,
+          "LOD1": 4176,
+          "LOD2": 2504,
           "budget_LOD0": 20000
         },
-        "SM_HV_Chamber_VisVolume_01": {
-          "LOD0": 2496,
-          "LOD1": 672,
-          "LOD2": 192,
-          "budget_LOD0": 8000
-        },
-        "SM_HV_Chamber_ProjectionBase_01": {
-          "LOD0": 7168,
-          "LOD1": 3584,
-          "LOD2": 1536,
+        "SM_HV_Holo_Sauropod_01": {
+          "LOD0": 10000,
+          "LOD1": 5000,
+          "LOD2": 3000,
           "budget_LOD0": 20000
         },
-        "SM_HV_Chamber_Sphere_01": {
-          "LOD0": 7680,
-          "LOD1": 1920,
-          "LOD2": 480,
-          "budget_LOD0": 12000
+        "SM_HV_Holo_Triceratops_01": {
+          "LOD0": 3980,
+          "LOD1": 1784,
+          "LOD2": 1070,
+          "budget_LOD0": 20000
+        },
+        "SM_HV_Holo_Stegosaurus_01": {
+          "LOD0": 8632,
+          "LOD1": 2738,
+          "LOD2": 1642,
+          "budget_LOD0": 20000
+        },
+        "SM_HV_Holo_Pterosaur_01": {
+          "LOD0": 2068,
+          "LOD1": 1042,
+          "LOD2": 640,
+          "budget_LOD0": 20000
+        },
+        "SM_HV_Holo_Elephant_01": {
+          "LOD0": 4648,
+          "LOD1": 1960,
+          "LOD2": 1176,
+          "budget_LOD0": 20000
+        },
+        "SM_HV_Holo_Giraffe_01": {
+          "LOD0": 9720,
+          "LOD1": 4836,
+          "LOD2": 2900,
+          "budget_LOD0": 20000
+        },
+        "SM_HV_Holo_Palm_01": {
+          "LOD0": 3480,
+          "LOD1": 1522,
+          "LOD2": 1028,
+          "budget_LOD0": 20000
+        },
+        "SM_HV_Holo_Fern_01": {
+          "LOD0": 1196,
+          "LOD1": 374,
+          "LOD2": 354,
+          "budget_LOD0": 20000
+        },
+        "SM_HV_Holo_Acacia_01": {
+          "LOD0": 7880,
+          "LOD1": 3430,
+          "LOD2": 2058,
+          "budget_LOD0": 20000
+        },
+        "SM_HV_Holo_Terrain_01": {
+          "LOD0": 13112,
+          "LOD1": 1698,
+          "LOD2": 538,
+          "budget_LOD0": 20000
         }
       },
-      "collision_hulls": 21,
-      "bytes": 6704487,
-      "build_seconds": 79.5,
-      "generated_utc": "2026-12-01T13:36:46Z",
-      "build_inputs_sha256": "cfe5093cbe01382ec1ac54c8f2693b6d22c54d2fe996d84cc4bc9144afc2dcdd",
+      "collision_hulls": 0,
+      "bytes": 11201343,
+      "build_seconds": 45.1,
+      "generated_utc": "2026-12-02T02:09:59Z",
+      "build_inputs_sha256": "2758481a49ad30a17ce9d881171a9f065a0561cf2598f5f3d84d5ce0861e001c",
       "built_this_run": true,
       "run": {
-        "asset_id": "HV_ENV_002",
+        "asset_id": "HV_FAUNA_001",
         "exit_code": 0,
-        "seconds": 82.7,
-        "log": "HV_ENV_002.log"
-      }
-    },
-    {
-      "asset_id": "HV_ENV_001",
-      "asset_name": "Modular Research Laboratory Kit",
-      "passed": true,
-      "gates_passed": 30,
-      "gates_total": 30,
-      "failed_hard_gates": [],
-      "warnings": [],
-      "dimensions_m": {
-        "x": 4.0,
-        "y": 4.0,
-        "z": 4.05
-      },
-      "triangles": {
-        "SM_HV_Env_FloorTile4x4_01": {
-          "LOD0": 1740,
-          "LOD1": 716,
-          "LOD2": 12,
-          "budget_LOD0": 10000
-        },
-        "SM_HV_Env_WallPanel4x4_01": {
-          "LOD0": 900,
-          "LOD1": 388,
-          "LOD2": 48,
-          "budget_LOD0": 10000
-        },
-        "SM_HV_Env_WallPanelDoor4x4_01": {
-          "LOD0": 916,
-          "LOD1": 420,
-          "LOD2": 80,
-          "budget_LOD0": 10000
-        },
-        "SM_HV_Env_DoorFrame_01": {
-          "LOD0": 468,
-          "LOD1": 340,
-          "LOD2": 52,
-          "budget_LOD0": 10000
-        },
-        "SM_HV_Env_CeilingPanel4x4_01": {
-          "LOD0": 552,
-          "LOD1": 232,
-          "LOD2": 72,
-          "budget_LOD0": 10000
-        },
-        "SM_HV_Env_Trim4m_01": {
-          "LOD0": 244,
-          "LOD1": 176,
-          "LOD2": 28,
-          "budget_LOD0": 10000
-        }
-      },
-      "collision_hulls": 9,
-      "bytes": 2392378,
-      "build_seconds": 55.0,
-      "generated_utc": "2026-12-01T13:37:46Z",
-      "build_inputs_sha256": "5e68d68a14a4e585b3172e617e99ee3f491e232018017b16ee60e43f927c45d6",
-      "built_this_run": true,
-      "run": {
-        "asset_id": "HV_ENV_001",
-        "exit_code": 0,
-        "seconds": 60.2,
-        "log": "HV_ENV_001.log"
+        "seconds": 48.2,
+        "log": "HV_FAUNA_001.log"
       }
     }
   ],

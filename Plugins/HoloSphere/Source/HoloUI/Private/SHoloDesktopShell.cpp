@@ -373,7 +373,12 @@ void SHoloDesktopShell::RebuildDialog()
 		Row(TEXT("Watch the video guide (3 min, with voice and captions)"), TEXT("Opens the video in your video player"), [Open]() { Open(TEXT("video/holosphere_video_guide_720p.mp4")); });
 		Row(TEXT("Read the illustrated beginner's guide"), TEXT("Opens the guide with screenshots in your web browser"), [Open]() { Open(TEXT("index.html")); });
 		Row(TEXT("Start my first experiment (double slit)"), TEXT("Loads the double-slit template and runs it"), [this, Close]() { CreateFromTemplate(TEXT("exp_double_slit")); Close(); SHoloSimulationPanel::StartRun(Ctx); });
-		Row(TEXT("Show me the dinosaur hologram"), TEXT("Computes a hologram of a wild world with dinosaurs; press F2 to see it in the lab's glass sphere"), [this, Close]() { Close(); ShowDinosaurHologram(); });
+		Row(TEXT("Show me the 3D dinosaur world"), TEXT("Computes a hologram of a wild world with dinosaurs and shows it as 3D models in the laboratory's glass sphere"), [this, Close]()
+		{
+			Close();
+			ShowDinosaurHologram();
+			if (Ctx->ShowHologramChamber) { Ctx->ShowHologramChamber(); }
+		});
 		if (!bWelcome)
 		{
 			DialogContent->AddSlot().AutoHeight().Padding(0, 8, 0, 2)[HoloUI::Label(T(TEXT("Keys: F5 run, Esc cancel, Ctrl+Z / Ctrl+Y undo / redo, Ctrl+S save, F2 laboratory, F1 this help. In the lab: W A S D walk, mouse look, E use, Space jump, P guided tour, C cinematic view, F2 back.\nThe full user guide and troubleshooting table are USER_GUIDE.md and TROUBLESHOOTING.md in the program folder.")), true, 9)];

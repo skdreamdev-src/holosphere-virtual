@@ -1,0 +1,1594 @@
+{
+  "asset_id": "HV_FAUNA_001",
+  "generated_utc": "2026-12-02T02:09:59Z",
+  "passed": true,
+  "blender_version": "5.3.0",
+  "library_version": "1.0.0",
+  "gates": [
+    {
+      "id": "environment",
+      "hard": true,
+      "passed": true,
+      "details": "Blender 5.3.0"
+    },
+    {
+      "id": "names",
+      "hard": true,
+      "passed": true,
+      "details": "all names follow conventions"
+    },
+    {
+      "id": "transforms_applied",
+      "hard": true,
+      "passed": true,
+      "details": "rotation 0, scale 1, origin at declared pivot"
+    },
+    {
+      "id": "normals_outward_consistent",
+      "hard": true,
+      "passed": true,
+      "details": "all closed islands outward, windings consistent"
+    },
+    {
+      "id": "manifold_closed_parts",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "SM_HV_Holo_TRex_01": 0,
+        "SM_HV_Holo_Sauropod_01": 0,
+        "SM_HV_Holo_Triceratops_01": 0,
+        "SM_HV_Holo_Stegosaurus_01": 0,
+        "SM_HV_Holo_Pterosaur_01": 0,
+        "SM_HV_Holo_Elephant_01": 0,
+        "SM_HV_Holo_Giraffe_01": 0,
+        "SM_HV_Holo_Palm_01": 0,
+        "SM_HV_Holo_Fern_01": 0,
+        "SM_HV_Holo_Acacia_01": 0,
+        "SM_HV_Holo_Terrain_01": 0,
+        "SM_HV_Holo_TRex_01_LOD1": 0,
+        "SM_HV_Holo_Sauropod_01_LOD1": 0,
+        "SM_HV_Holo_Triceratops_01_LOD1": 0,
+        "SM_HV_Holo_Stegosaurus_01_LOD1": 0,
+        "SM_HV_Holo_Pterosaur_01_LOD1": 0,
+        "SM_HV_Holo_Elephant_01_LOD1": 0,
+        "SM_HV_Holo_Giraffe_01_LOD1": 0,
+        "SM_HV_Holo_Palm_01_LOD1": 0,
+        "SM_HV_Holo_Fern_01_LOD1": 0,
+        "SM_HV_Holo_Acacia_01_LOD1": 0,
+        "SM_HV_Holo_Terrain_01_LOD1": 0,
+        "SM_HV_Holo_TRex_01_LOD2": 0,
+        "SM_HV_Holo_Sauropod_01_LOD2": 0,
+        "SM_HV_Holo_Triceratops_01_LOD2": 0,
+        "SM_HV_Holo_Stegosaurus_01_LOD2": 0,
+        "SM_HV_Holo_Pterosaur_01_LOD2": 0,
+        "SM_HV_Holo_Elephant_01_LOD2": 0,
+        "SM_HV_Holo_Giraffe_01_LOD2": 0,
+        "SM_HV_Holo_Palm_01_LOD2": 0,
+        "SM_HV_Holo_Fern_01_LOD2": 0,
+        "SM_HV_Holo_Acacia_01_LOD2": 0,
+        "SM_HV_Holo_Terrain_01_LOD2": 0
+      }
+    },
+    {
+      "id": "degenerate_faces",
+      "hard": false,
+      "passed": true,
+      "details": "none"
+    },
+    {
+      "id": "uvs",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "uv0": "present on all render meshes",
+        "screen_faces_0_1": "n/a"
+      }
+    },
+    {
+      "id": "material_slots",
+      "hard": true,
+      "passed": true,
+      "details": "every slot assigned and used"
+    },
+    {
+      "id": "triangle_budget",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "SM_HV_Holo_TRex_01": {
+          "LOD0": 8352,
+          "LOD1": 4176,
+          "LOD2": 2504,
+          "budget_LOD0": 20000
+        },
+        "SM_HV_Holo_Sauropod_01": {
+          "LOD0": 10000,
+          "LOD1": 5000,
+          "LOD2": 3000,
+          "budget_LOD0": 20000
+        },
+        "SM_HV_Holo_Triceratops_01": {
+          "LOD0": 3980,
+          "LOD1": 1784,
+          "LOD2": 1070,
+          "budget_LOD0": 20000
+        },
+        "SM_HV_Holo_Stegosaurus_01": {
+          "LOD0": 8632,
+          "LOD1": 2738,
+          "LOD2": 1642,
+          "budget_LOD0": 20000
+        },
+        "SM_HV_Holo_Pterosaur_01": {
+          "LOD0": 2068,
+          "LOD1": 1042,
+          "LOD2": 640,
+          "budget_LOD0": 20000
+        },
+        "SM_HV_Holo_Elephant_01": {
+          "LOD0": 4648,
+          "LOD1": 1960,
+          "LOD2": 1176,
+          "budget_LOD0": 20000
+        },
+        "SM_HV_Holo_Giraffe_01": {
+          "LOD0": 9720,
+          "LOD1": 4836,
+          "LOD2": 2900,
+          "budget_LOD0": 20000
+        },
+        "SM_HV_Holo_Palm_01": {
+          "LOD0": 3480,
+          "LOD1": 1522,
+          "LOD2": 1028,
+          "budget_LOD0": 20000
+        },
+        "SM_HV_Holo_Fern_01": {
+          "LOD0": 1196,
+          "LOD1": 374,
+          "LOD2": 354,
+          "budget_LOD0": 20000
+        },
+        "SM_HV_Holo_Acacia_01": {
+          "LOD0": 7880,
+          "LOD1": 3430,
+          "LOD2": 2058,
+          "budget_LOD0": 20000
+        },
+        "SM_HV_Holo_Terrain_01": {
+          "LOD0": 13112,
+          "LOD1": 1698,
+          "LOD2": 538,
+          "budget_LOD0": 20000
+        }
+      }
+    },
+    {
+      "id": "lod_reduction_targets",
+      "hard": false,
+      "passed": false,
+      "details": {
+        "SM_HV_Holo_Pterosaur_01": {
+          "LOD0": 2068,
+          "LOD1": 1042,
+          "LOD2": 640,
+          "budget_LOD0": 20000
+        },
+        "SM_HV_Holo_Palm_01": {
+          "LOD0": 3480,
+          "LOD1": 1522,
+          "LOD2": 1028,
+          "budget_LOD0": 20000
+        },
+        "SM_HV_Holo_Fern_01": {
+          "LOD0": 1196,
+          "LOD1": 374,
+          "LOD2": 354,
+          "budget_LOD0": 20000
+        }
+      }
+    },
+    {
+      "id": "dimensions",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "x": {
+          "measured": 40.0,
+          "range": [
+            39.0,
+            41.0
+          ],
+          "ok": true
+        },
+        "y": {
+          "measured": 40.0,
+          "range": [
+            39.0,
+            41.0
+          ],
+          "ok": true
+        },
+        "z": {
+          "measured": 23.6395,
+          "range": [
+            18.0,
+            30.0
+          ],
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "pivot.min_z.SM_HV_Holo_TRex_01",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "measured": 0.0,
+        "expected": 0.0,
+        "tol": 0.0005
+      }
+    },
+    {
+      "id": "pivot.min_z.SM_HV_Holo_Sauropod_01",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "measured": 0.0,
+        "expected": 0.0,
+        "tol": 0.0005
+      }
+    },
+    {
+      "id": "pivot.min_z.SM_HV_Holo_Triceratops_01",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "measured": 0.0,
+        "expected": 0.0,
+        "tol": 0.0005
+      }
+    },
+    {
+      "id": "pivot.min_z.SM_HV_Holo_Stegosaurus_01",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "measured": 0.0,
+        "expected": 0.0,
+        "tol": 0.0005
+      }
+    },
+    {
+      "id": "pivot.min_z.SM_HV_Holo_Elephant_01",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "measured": 0.0,
+        "expected": 0.0,
+        "tol": 0.0005
+      }
+    },
+    {
+      "id": "pivot.min_z.SM_HV_Holo_Giraffe_01",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "measured": 0.0,
+        "expected": 0.0,
+        "tol": 0.0005
+      }
+    },
+    {
+      "id": "pivot.min_z.SM_HV_Holo_Palm_01",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "measured": 0.0,
+        "expected": 0.0,
+        "tol": 0.0005
+      }
+    },
+    {
+      "id": "pivot.min_z.SM_HV_Holo_Fern_01",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "measured": 0.0,
+        "expected": 0.0,
+        "tol": 0.0005
+      }
+    },
+    {
+      "id": "pivot.min_z.SM_HV_Holo_Acacia_01",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "measured": 0.0,
+        "expected": 0.0,
+        "tol": 0.0005
+      }
+    },
+    {
+      "id": "pivot.footprint_center.SM_HV_Holo_Terrain_01",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "footprint_center": [
+          0.0,
+          0.0
+        ],
+        "expected": [
+          0.0,
+          0.0
+        ],
+        "tol": 0.0005,
+        "footprint_size": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "lod_bounds_match",
+      "hard": true,
+      "passed": true,
+      "details": "LOD1/LOD2 bounds within max(2 mm, 1%) of LOD0"
+    },
+    {
+      "id": "collision",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "SM_HV_Holo_TRex_01": {
+          "count": 0,
+          "convex": [],
+          "inside_render_bounds": []
+        },
+        "SM_HV_Holo_Sauropod_01": {
+          "count": 0,
+          "convex": [],
+          "inside_render_bounds": []
+        },
+        "SM_HV_Holo_Triceratops_01": {
+          "count": 0,
+          "convex": [],
+          "inside_render_bounds": []
+        },
+        "SM_HV_Holo_Stegosaurus_01": {
+          "count": 0,
+          "convex": [],
+          "inside_render_bounds": []
+        },
+        "SM_HV_Holo_Pterosaur_01": {
+          "count": 0,
+          "convex": [],
+          "inside_render_bounds": []
+        },
+        "SM_HV_Holo_Elephant_01": {
+          "count": 0,
+          "convex": [],
+          "inside_render_bounds": []
+        },
+        "SM_HV_Holo_Giraffe_01": {
+          "count": 0,
+          "convex": [],
+          "inside_render_bounds": []
+        },
+        "SM_HV_Holo_Palm_01": {
+          "count": 0,
+          "convex": [],
+          "inside_render_bounds": []
+        },
+        "SM_HV_Holo_Fern_01": {
+          "count": 0,
+          "convex": [],
+          "inside_render_bounds": []
+        },
+        "SM_HV_Holo_Acacia_01": {
+          "count": 0,
+          "convex": [],
+          "inside_render_bounds": []
+        },
+        "SM_HV_Holo_Terrain_01": {
+          "count": 0,
+          "convex": [],
+          "inside_render_bounds": []
+        }
+      }
+    },
+    {
+      "id": "previews",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "front": {
+          "file": "Art/Models/HV_FAUNA_001/previews/HV_FAUNA_001_front.png",
+          "seconds": 7.0
+        },
+        "side": {
+          "file": "Art/Models/HV_FAUNA_001/previews/HV_FAUNA_001_side.png",
+          "seconds": 6.5
+        },
+        "top": {
+          "file": "Art/Models/HV_FAUNA_001/previews/HV_FAUNA_001_top.png",
+          "seconds": 9.4
+        },
+        "three_quarter": {
+          "file": "Art/Models/HV_FAUNA_001/previews/HV_FAUNA_001_three_quarter.png",
+          "seconds": 8.0
+        },
+        "sheet": {
+          "file": "Art/Models/HV_FAUNA_001/previews/HV_FAUNA_001_sheet.png"
+        }
+      }
+    },
+    {
+      "id": "exports_exist",
+      "hard": true,
+      "passed": true,
+      "details": "all FBX/GLB/.blend files written"
+    },
+    {
+      "id": "reimport_clean",
+      "hard": true,
+      "passed": true,
+      "details": {
+        "Art/Models/HV_FAUNA_001/SM_HV_Holo_TRex_01.fbx": {
+          "SM_HV_Holo_TRex_01": 0.0002
+        },
+        "Art/Models/HV_FAUNA_001/SM_HV_Holo_TRex_01_LOD1.fbx": {
+          "SM_HV_Holo_TRex_01_LOD1": 0.0002
+        },
+        "Art/Models/HV_FAUNA_001/SM_HV_Holo_TRex_01_LOD2.fbx": {
+          "SM_HV_Holo_TRex_01_LOD2": 0.0002
+        },
+        "Art/Models/HV_FAUNA_001/SM_HV_Holo_Sauropod_01.fbx": {
+          "SM_HV_Holo_Sauropod_01": 0.001
+        },
+        "Art/Models/HV_FAUNA_001/SM_HV_Holo_Sauropod_01_LOD1.fbx": {
+          "SM_HV_Holo_Sauropod_01_LOD1": 0.0002
+        },
+        "Art/Models/HV_FAUNA_001/SM_HV_Holo_Sauropod_01_LOD2.fbx": {
+          "SM_HV_Holo_Sauropod_01_LOD2": 0.001
+        },
+        "Art/Models/HV_FAUNA_001/SM_HV_Holo_Triceratops_01.fbx": {
+          "SM_HV_Holo_Triceratops_01": 0.0002
+        },
+        "Art/Models/HV_FAUNA_001/SM_HV_Holo_Triceratops_01_LOD1.fbx": {
+          "SM_HV_Holo_Triceratops_01_LOD1": 0.0001
+        },
+        "Art/Models/HV_FAUNA_001/SM_HV_Holo_Triceratops_01_LOD2.fbx": {
+          "SM_HV_Holo_Triceratops_01_LOD2": 0.0004
+        },
+        "Art/Models/HV_FAUNA_001/SM_HV_Holo_Stegosaurus_01.fbx": {
+          "SM_HV_Holo_Stegosaurus_01": 0.0001
+        },
+        "Art/Models/HV_FAUNA_001/SM_HV_Holo_Stegosaurus_01_LOD1.fbx": {
+          "SM_HV_Holo_Stegosaurus_01_LOD1": 0.0002
+        },
+        "Art/Models/HV_FAUNA_001/SM_HV_Holo_Stegosaurus_01_LOD2.fbx": {
+          "SM_HV_Holo_Stegosaurus_01_LOD2": 0.0001
+        },
+        "Art/Models/HV_FAUNA_001/SM_HV_Holo_Pterosaur_01.fbx": {
+          "SM_HV_Holo_Pterosaur_01": 0.0
+        },
+        "Art/Models/HV_FAUNA_001/SM_HV_Holo_Pterosaur_01_LOD1.fbx": {
+          "SM_HV_Holo_Pterosaur_01_LOD1": 0.0
+        },
+        "Art/Models/HV_FAUNA_001/SM_HV_Holo_Pterosaur_01_LOD2.fbx": {
+          "SM_HV_Holo_Pterosaur_01_LOD2": 0.0
+        },
+        "Art/Models/HV_FAUNA_001/SM_HV_Holo_Elephant_01.fbx": {
+          "SM_HV_Holo_Elephant_01": 0.0004
+        },
+        "Art/Models/HV_FAUNA_001/SM_HV_Holo_Elephant_01_LOD1.fbx": {
+          "SM_HV_Holo_Elephant_01_LOD1": 0.0002
+        },
+        "Art/Models/HV_FAUNA_001/SM_HV_Holo_Elephant_01_LOD2.fbx": {
+          "SM_HV_Holo_Elephant_01_LOD2": 0.0002
+        },
+        "Art/Models/HV_FAUNA_001/SM_HV_Holo_Giraffe_01.fbx": {
+          "SM_HV_Holo_Giraffe_01": 0.0002
+        },
+        "Art/Models/HV_FAUNA_001/SM_HV_Holo_Giraffe_01_LOD1.fbx": {
+          "SM_HV_Holo_Giraffe_01_LOD1": 0.0005
+        },
+        "Art/Models/HV_FAUNA_001/SM_HV_Holo_Giraffe_01_LOD2.fbx": {
+          "SM_HV_Holo_Giraffe_01_LOD2": 0.0005
+        },
+        "Art/Models/HV_FAUNA_001/SM_HV_Holo_Palm_01.fbx": {
+          "SM_HV_Holo_Palm_01": 0.0007
+        },
+        "Art/Models/HV_FAUNA_001/SM_HV_Holo_Palm_01_LOD1.fbx": {
+          "SM_HV_Holo_Palm_01_LOD1": 0.001
+        },
+        "Art/Models/HV_FAUNA_001/SM_HV_Holo_Palm_01_LOD2.fbx": {
+          "SM_HV_Holo_Palm_01_LOD2": 0.001
+        },
+        "Art/Models/HV_FAUNA_001/SM_HV_Holo_Fern_01.fbx": {
+          "SM_HV_Holo_Fern_01": 0.0001
+        },
+        "Art/Models/HV_FAUNA_001/SM_HV_Holo_Fern_01_LOD1.fbx": {
+          "SM_HV_Holo_Fern_01_LOD1": 0.0001
+        },
+        "Art/Models/HV_FAUNA_001/SM_HV_Holo_Fern_01_LOD2.fbx": {
+          "SM_HV_Holo_Fern_01_LOD2": 0.0001
+        },
+        "Art/Models/HV_FAUNA_001/SM_HV_Holo_Acacia_01.fbx": {
+          "SM_HV_Holo_Acacia_01": 0.0007
+        },
+        "Art/Models/HV_FAUNA_001/SM_HV_Holo_Acacia_01_LOD1.fbx": {
+          "SM_HV_Holo_Acacia_01_LOD1": 0.0005
+        },
+        "Art/Models/HV_FAUNA_001/SM_HV_Holo_Acacia_01_LOD2.fbx": {
+          "SM_HV_Holo_Acacia_01_LOD2": 0.0005
+        },
+        "Art/Models/HV_FAUNA_001/SM_HV_Holo_Terrain_01.fbx": {
+          "SM_HV_Holo_Terrain_01": 0.0
+        },
+        "Art/Models/HV_FAUNA_001/SM_HV_Holo_Terrain_01_LOD1.fbx": {
+          "SM_HV_Holo_Terrain_01_LOD1": 0.0
+        },
+        "Art/Models/HV_FAUNA_001/SM_HV_Holo_Terrain_01_LOD2.fbx": {
+          "SM_HV_Holo_Terrain_01_LOD2": 0.0019
+        },
+        "Art/Models/HV_FAUNA_001/HV_FAUNA_001.glb": 0.0
+      }
+    },
+    {
+      "id": "fbx_units_centimetres",
+      "hard": true,
+      "passed": true,
+      "details": "FBX geometry stored in cm (Blender re-import applies 0.01 to reach metres)"
+    },
+    {
+      "id": "no_local_paths_in_outputs",
+      "hard": true,
+      "passed": true,
+      "details": "no absolute repository path embedded in outputs"
+    }
+  ],
+  "errors": [],
+  "objects": {
+    "SM_HV_Holo_TRex_01": {
+      "triangles": 8352,
+      "vertices": 4178,
+      "faces": 4176,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 11.363479109,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_HoloFauna"
+      ]
+    },
+    "SM_HV_Holo_Sauropod_01": {
+      "triangles": 10000,
+      "vertices": 5002,
+      "faces": 10000,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 73.936143732,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_HoloFauna"
+      ]
+    },
+    "SM_HV_Holo_Triceratops_01": {
+      "triangles": 3980,
+      "vertices": 2000,
+      "faces": 1986,
+      "islands": 5,
+      "closed_islands": 5,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 12.7866007,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_HoloFauna"
+      ]
+    },
+    "SM_HV_Holo_Stegosaurus_01": {
+      "triangles": 8632,
+      "vertices": 4344,
+      "faces": 4464,
+      "islands": 14,
+      "closed_islands": 14,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 7.806995217,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_HoloFauna"
+      ]
+    },
+    "SM_HV_Holo_Pterosaur_01": {
+      "triangles": 2068,
+      "vertices": 1042,
+      "faces": 1022,
+      "islands": 4,
+      "closed_islands": 4,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.21403201,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_HoloFauna"
+      ]
+    },
+    "SM_HV_Holo_Elephant_01": {
+      "triangles": 4648,
+      "vertices": 2332,
+      "faces": 2348,
+      "islands": 5,
+      "closed_islands": 5,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 15.21540518,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_HoloFauna"
+      ]
+    },
+    "SM_HV_Holo_Giraffe_01": {
+      "triangles": 9720,
+      "vertices": 4866,
+      "faces": 4844,
+      "islands": 3,
+      "closed_islands": 3,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 1.786269979,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_HoloFauna"
+      ]
+    },
+    "SM_HV_Holo_Palm_01": {
+      "triangles": 3480,
+      "vertices": 1760,
+      "faces": 1760,
+      "islands": 10,
+      "closed_islands": 10,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 2.51725672,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_HoloFlora"
+      ]
+    },
+    "SM_HV_Holo_Fern_01": {
+      "triangles": 1196,
+      "vertices": 618,
+      "faces": 618,
+      "islands": 10,
+      "closed_islands": 10,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.06723069,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_HoloFlora"
+      ]
+    },
+    "SM_HV_Holo_Acacia_01": {
+      "triangles": 7880,
+      "vertices": 3948,
+      "faces": 4000,
+      "islands": 4,
+      "closed_islands": 4,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 34.225059579,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_HoloFlora"
+      ]
+    },
+    "SM_HV_Holo_Terrain_01": {
+      "triangles": 13112,
+      "vertices": 6576,
+      "faces": 6840,
+      "islands": 10,
+      "closed_islands": 10,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 4098.03647435,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_HoloTerrain"
+      ]
+    },
+    "SM_HV_Holo_TRex_01_LOD1": {
+      "triangles": 4176,
+      "vertices": 2090,
+      "faces": 4176,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 11.357156576,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_HoloFauna"
+      ]
+    },
+    "SM_HV_Holo_Sauropod_01_LOD1": {
+      "triangles": 5000,
+      "vertices": 2502,
+      "faces": 5000,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 73.866458979,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_HoloFauna"
+      ]
+    },
+    "SM_HV_Holo_Triceratops_01_LOD1": {
+      "triangles": 1784,
+      "vertices": 902,
+      "faces": 1784,
+      "islands": 5,
+      "closed_islands": 5,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 12.52985758,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_HoloFauna"
+      ]
+    },
+    "SM_HV_Holo_Stegosaurus_01_LOD1": {
+      "triangles": 2738,
+      "vertices": 1397,
+      "faces": 2738,
+      "islands": 14,
+      "closed_islands": 14,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 7.767507329,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_HoloFauna"
+      ]
+    },
+    "SM_HV_Holo_Pterosaur_01_LOD1": {
+      "triangles": 1042,
+      "vertices": 529,
+      "faces": 1018,
+      "islands": 4,
+      "closed_islands": 4,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.212885253,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_HoloFauna"
+      ]
+    },
+    "SM_HV_Holo_Elephant_01_LOD1": {
+      "triangles": 1960,
+      "vertices": 988,
+      "faces": 1960,
+      "islands": 5,
+      "closed_islands": 5,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 15.078256747,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_HoloFauna"
+      ]
+    },
+    "SM_HV_Holo_Giraffe_01_LOD1": {
+      "triangles": 4836,
+      "vertices": 2424,
+      "faces": 4836,
+      "islands": 3,
+      "closed_islands": 3,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 1.785346561,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_HoloFauna"
+      ]
+    },
+    "SM_HV_Holo_Palm_01_LOD1": {
+      "triangles": 1522,
+      "vertices": 781,
+      "faces": 1378,
+      "islands": 10,
+      "closed_islands": 10,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 2.464742707,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_HoloFlora"
+      ]
+    },
+    "SM_HV_Holo_Fern_01_LOD1": {
+      "triangles": 374,
+      "vertices": 207,
+      "faces": 212,
+      "islands": 10,
+      "closed_islands": 10,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.061022905,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_HoloFlora"
+      ]
+    },
+    "SM_HV_Holo_Acacia_01_LOD1": {
+      "triangles": 3430,
+      "vertices": 1723,
+      "faces": 3430,
+      "islands": 4,
+      "closed_islands": 4,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 29.295917655,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_HoloFlora"
+      ]
+    },
+    "SM_HV_Holo_Terrain_01_LOD1": {
+      "triangles": 1698,
+      "vertices": 869,
+      "faces": 1698,
+      "islands": 10,
+      "closed_islands": 10,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 4071.135175159,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_HoloTerrain"
+      ]
+    },
+    "SM_HV_Holo_TRex_01_LOD2": {
+      "triangles": 2504,
+      "vertices": 1254,
+      "faces": 2504,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 11.342188875,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_HoloFauna"
+      ]
+    },
+    "SM_HV_Holo_Sauropod_01_LOD2": {
+      "triangles": 3000,
+      "vertices": 1502,
+      "faces": 3000,
+      "islands": 1,
+      "closed_islands": 1,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 73.737003736,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_HoloFauna"
+      ]
+    },
+    "SM_HV_Holo_Triceratops_01_LOD2": {
+      "triangles": 1070,
+      "vertices": 545,
+      "faces": 1070,
+      "islands": 5,
+      "closed_islands": 5,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 12.382680985,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_HoloFauna"
+      ]
+    },
+    "SM_HV_Holo_Stegosaurus_01_LOD2": {
+      "triangles": 1642,
+      "vertices": 849,
+      "faces": 1642,
+      "islands": 14,
+      "closed_islands": 14,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 7.722034432,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_HoloFauna"
+      ]
+    },
+    "SM_HV_Holo_Pterosaur_01_LOD2": {
+      "triangles": 640,
+      "vertices": 328,
+      "faces": 616,
+      "islands": 4,
+      "closed_islands": 4,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.21187256,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_HoloFauna"
+      ]
+    },
+    "SM_HV_Holo_Elephant_01_LOD2": {
+      "triangles": 1176,
+      "vertices": 596,
+      "faces": 1176,
+      "islands": 5,
+      "closed_islands": 5,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 14.966479948,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_HoloFauna"
+      ]
+    },
+    "SM_HV_Holo_Giraffe_01_LOD2": {
+      "triangles": 2900,
+      "vertices": 1456,
+      "faces": 2900,
+      "islands": 3,
+      "closed_islands": 3,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 1.784096686,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_HoloFauna"
+      ]
+    },
+    "SM_HV_Holo_Palm_01_LOD2": {
+      "triangles": 1028,
+      "vertices": 534,
+      "faces": 884,
+      "islands": 10,
+      "closed_islands": 10,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 2.445121255,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_HoloFlora"
+      ]
+    },
+    "SM_HV_Holo_Fern_01_LOD2": {
+      "triangles": 354,
+      "vertices": 197,
+      "faces": 192,
+      "islands": 10,
+      "closed_islands": 10,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 0.058925787,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_HoloFlora"
+      ]
+    },
+    "SM_HV_Holo_Acacia_01_LOD2": {
+      "triangles": 2058,
+      "vertices": 1037,
+      "faces": 2058,
+      "islands": 4,
+      "closed_islands": 4,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 26.343784178,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_HoloFlora"
+      ]
+    },
+    "SM_HV_Holo_Terrain_01_LOD2": {
+      "triangles": 538,
+      "vertices": 289,
+      "faces": 538,
+      "islands": 10,
+      "closed_islands": 10,
+      "open_islands": 0,
+      "non_manifold_edges": 0,
+      "wire_edges": 0,
+      "loose_vertices": 0,
+      "inconsistent_normal_edges": 0,
+      "inward_islands": 0,
+      "degenerate_faces": 0,
+      "volume_m3": 4009.135598095,
+      "uv_layer": true,
+      "uv_zero_area_faces": 0,
+      "materials": [
+        "M_HV_HoloTerrain"
+      ]
+    }
+  },
+  "reimport": [
+    {
+      "file": "Art/Models/HV_FAUNA_001/SM_HV_Holo_TRex_01.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Holo_TRex_01": 0.0002
+      },
+      "object_scale": {
+        "SM_HV_Holo_TRex_01": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_FAUNA_001/SM_HV_Holo_TRex_01_LOD1.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Holo_TRex_01_LOD1": 0.0002
+      },
+      "object_scale": {
+        "SM_HV_Holo_TRex_01_LOD1": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_FAUNA_001/SM_HV_Holo_TRex_01_LOD2.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Holo_TRex_01_LOD2": 0.0002
+      },
+      "object_scale": {
+        "SM_HV_Holo_TRex_01_LOD2": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_FAUNA_001/SM_HV_Holo_Sauropod_01.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Holo_Sauropod_01": 0.001
+      },
+      "object_scale": {
+        "SM_HV_Holo_Sauropod_01": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_FAUNA_001/SM_HV_Holo_Sauropod_01_LOD1.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Holo_Sauropod_01_LOD1": 0.0002
+      },
+      "object_scale": {
+        "SM_HV_Holo_Sauropod_01_LOD1": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_FAUNA_001/SM_HV_Holo_Sauropod_01_LOD2.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Holo_Sauropod_01_LOD2": 0.001
+      },
+      "object_scale": {
+        "SM_HV_Holo_Sauropod_01_LOD2": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_FAUNA_001/SM_HV_Holo_Triceratops_01.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Holo_Triceratops_01": 0.0002
+      },
+      "object_scale": {
+        "SM_HV_Holo_Triceratops_01": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_FAUNA_001/SM_HV_Holo_Triceratops_01_LOD1.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Holo_Triceratops_01_LOD1": 0.0001
+      },
+      "object_scale": {
+        "SM_HV_Holo_Triceratops_01_LOD1": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_FAUNA_001/SM_HV_Holo_Triceratops_01_LOD2.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Holo_Triceratops_01_LOD2": 0.0004
+      },
+      "object_scale": {
+        "SM_HV_Holo_Triceratops_01_LOD2": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_FAUNA_001/SM_HV_Holo_Stegosaurus_01.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Holo_Stegosaurus_01": 0.0001
+      },
+      "object_scale": {
+        "SM_HV_Holo_Stegosaurus_01": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_FAUNA_001/SM_HV_Holo_Stegosaurus_01_LOD1.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Holo_Stegosaurus_01_LOD1": 0.0002
+      },
+      "object_scale": {
+        "SM_HV_Holo_Stegosaurus_01_LOD1": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_FAUNA_001/SM_HV_Holo_Stegosaurus_01_LOD2.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Holo_Stegosaurus_01_LOD2": 0.0001
+      },
+      "object_scale": {
+        "SM_HV_Holo_Stegosaurus_01_LOD2": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_FAUNA_001/SM_HV_Holo_Pterosaur_01.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Holo_Pterosaur_01": 0.0
+      },
+      "object_scale": {
+        "SM_HV_Holo_Pterosaur_01": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_FAUNA_001/SM_HV_Holo_Pterosaur_01_LOD1.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Holo_Pterosaur_01_LOD1": 0.0
+      },
+      "object_scale": {
+        "SM_HV_Holo_Pterosaur_01_LOD1": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_FAUNA_001/SM_HV_Holo_Pterosaur_01_LOD2.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Holo_Pterosaur_01_LOD2": 0.0
+      },
+      "object_scale": {
+        "SM_HV_Holo_Pterosaur_01_LOD2": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_FAUNA_001/SM_HV_Holo_Elephant_01.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Holo_Elephant_01": 0.0004
+      },
+      "object_scale": {
+        "SM_HV_Holo_Elephant_01": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_FAUNA_001/SM_HV_Holo_Elephant_01_LOD1.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Holo_Elephant_01_LOD1": 0.0002
+      },
+      "object_scale": {
+        "SM_HV_Holo_Elephant_01_LOD1": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_FAUNA_001/SM_HV_Holo_Elephant_01_LOD2.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Holo_Elephant_01_LOD2": 0.0002
+      },
+      "object_scale": {
+        "SM_HV_Holo_Elephant_01_LOD2": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_FAUNA_001/SM_HV_Holo_Giraffe_01.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Holo_Giraffe_01": 0.0002
+      },
+      "object_scale": {
+        "SM_HV_Holo_Giraffe_01": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_FAUNA_001/SM_HV_Holo_Giraffe_01_LOD1.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Holo_Giraffe_01_LOD1": 0.0005
+      },
+      "object_scale": {
+        "SM_HV_Holo_Giraffe_01_LOD1": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_FAUNA_001/SM_HV_Holo_Giraffe_01_LOD2.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Holo_Giraffe_01_LOD2": 0.0005
+      },
+      "object_scale": {
+        "SM_HV_Holo_Giraffe_01_LOD2": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_FAUNA_001/SM_HV_Holo_Palm_01.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Holo_Palm_01": 0.0007
+      },
+      "object_scale": {
+        "SM_HV_Holo_Palm_01": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_FAUNA_001/SM_HV_Holo_Palm_01_LOD1.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Holo_Palm_01_LOD1": 0.001
+      },
+      "object_scale": {
+        "SM_HV_Holo_Palm_01_LOD1": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_FAUNA_001/SM_HV_Holo_Palm_01_LOD2.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Holo_Palm_01_LOD2": 0.001
+      },
+      "object_scale": {
+        "SM_HV_Holo_Palm_01_LOD2": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_FAUNA_001/SM_HV_Holo_Fern_01.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Holo_Fern_01": 0.0001
+      },
+      "object_scale": {
+        "SM_HV_Holo_Fern_01": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_FAUNA_001/SM_HV_Holo_Fern_01_LOD1.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Holo_Fern_01_LOD1": 0.0001
+      },
+      "object_scale": {
+        "SM_HV_Holo_Fern_01_LOD1": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_FAUNA_001/SM_HV_Holo_Fern_01_LOD2.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Holo_Fern_01_LOD2": 0.0001
+      },
+      "object_scale": {
+        "SM_HV_Holo_Fern_01_LOD2": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_FAUNA_001/SM_HV_Holo_Acacia_01.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Holo_Acacia_01": 0.0007
+      },
+      "object_scale": {
+        "SM_HV_Holo_Acacia_01": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_FAUNA_001/SM_HV_Holo_Acacia_01_LOD1.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Holo_Acacia_01_LOD1": 0.0005
+      },
+      "object_scale": {
+        "SM_HV_Holo_Acacia_01_LOD1": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_FAUNA_001/SM_HV_Holo_Acacia_01_LOD2.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Holo_Acacia_01_LOD2": 0.0005
+      },
+      "object_scale": {
+        "SM_HV_Holo_Acacia_01_LOD2": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_FAUNA_001/SM_HV_Holo_Terrain_01.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Holo_Terrain_01": 0.0
+      },
+      "object_scale": {
+        "SM_HV_Holo_Terrain_01": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_FAUNA_001/SM_HV_Holo_Terrain_01_LOD1.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Holo_Terrain_01_LOD1": 0.0
+      },
+      "object_scale": {
+        "SM_HV_Holo_Terrain_01_LOD1": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_FAUNA_001/SM_HV_Holo_Terrain_01_LOD2.fbx",
+      "problems": [],
+      "bbox_delta_mm": {
+        "SM_HV_Holo_Terrain_01_LOD2": 0.0019
+      },
+      "object_scale": {
+        "SM_HV_Holo_Terrain_01_LOD2": 0.01
+      },
+      "passed": true
+    },
+    {
+      "file": "Art/Models/HV_FAUNA_001/HV_FAUNA_001.glb",
+      "problems": [],
+      "bbox_delta_mm": 0.0,
+      "triangles": 73068,
+      "passed": true
+    }
+  ],
+  "timings_s": {
+    "build_s": 4.2,
+    "export_s": 2.5,
+    "previews_s": 31.5,
+    "reimport_s": 4.7,
+    "total_s": 45.1
+  }
+}

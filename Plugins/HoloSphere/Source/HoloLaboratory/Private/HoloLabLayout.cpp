@@ -73,6 +73,45 @@ bool FHoloLabLayout::LoadFromJson(const FString& Json, holo::ValidationReport& R
 			for (const TSharedPtr<FJsonValue>& V : *Extra) { if (V.IsValid() && !V->AsString().IsEmpty()) { ChamberExtraMeshes.Add(V->AsString()); } }
 		}
 	}
+	const TSharedPtr<FJsonObject>* Dio = nullptr;
+	if (Root->TryGetObjectField(TEXT("hologram_diorama"), Dio))
+	{
+		(*Dio)->TryGetNumberField(TEXT("scale"), DioramaScale);
+		(*Dio)->TryGetNumberField(TEXT("island_offset_cm"), DioramaIslandOffsetCm);
+		(*Dio)->TryGetNumberField(TEXT("spin_deg_per_s"), DioramaSpinDegPerSecond);
+		(*Dio)->TryGetNumberField(TEXT("orbit_deg_per_s"), DioramaOrbitDegPerSecond);
+		if (!(DioramaScale > 0.0f && DioramaScale <= 1.0f))
+		{
+			R.Warn("lab.diorama", holo::Format("hologram_diorama.scale %.4f outside (0, 1]; 0.03 used.", DioramaScale));
+			DioramaScale = 0.03f;
+		}
+		const TArray<TSharedPtr<FJsonValue>>* Models = nullptr;
+		if ((*Dio)->TryGetArrayField(TEXT("models"), Models))
+		{
+			DioramaModels.Reset();
+			for (const TSharedPtr<FJsonValue>& V : *Models)
+			{
+				const TSharedPtr<FJsonObject> O = V.IsValid() ? V->AsObject() : nullptr;
+				if (!O.IsValid()) { continue; }
+				FDioramaModel M;
+				O->TryGetStringField(TEXT("mesh"), M.Mesh);
+				Vec(O, TEXT("location_m"), M.LocationM);
+				O->TryGetNumberField(TEXT("yaw_deg"), M.YawDeg);
+				O->TryGetBoolField(TEXT("orbit"), M.bOrbit);
+				const TArray<TSharedPtr<FJsonValue>>* Scenes = nullptr;
+				if (O->TryGetArrayField(TEXT("scenes"), Scenes))
+				{
+					for (const TSharedPtr<FJsonValue>& S : *Scenes) { if (S.IsValid() && !S->AsString().IsEmpty()) { M.Scenes.Add(S->AsString()); } }
+				}
+				if (M.Mesh.IsEmpty() || M.Scenes.Num() == 0)
+				{
+					R.Warn("lab.diorama", "A hologram_diorama model needs a mesh and at least one scene; skipped.");
+					continue;
+				}
+				DioramaModels.Add(M);
+			}
+		}
+	}
 	const TSharedPtr<FJsonObject>* Atmosphere = nullptr;
 	if (Root->TryGetObjectField(TEXT("atmosphere"), Atmosphere))
 	{

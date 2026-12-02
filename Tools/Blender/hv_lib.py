@@ -93,6 +93,12 @@ MATERIALS: dict[str, dict] = {
     "M_HV_FloorResin": dict(color="#1C242C", metallic=0.0, roughness=0.45, note="Dark resin floor."),
     "M_HV_Breadboard": dict(color="#8C969E", metallic=1.0, roughness=0.38,
                             note="Stainless optical breadboard top (laboratory table, spawned in C++; texture adds the M6 hole grid)."),
+    "M_HV_HoloFauna": dict(color="#55E6F2", metallic=0.0, roughness=0.4, emission="#55E6F2", strength=1.5,
+                           note="Hologram display, animals (HV_FAUNA_001; rendered with the hologram master in UE)."),
+    "M_HV_HoloFlora": dict(color="#62F0A6", metallic=0.0, roughness=0.5, emission="#62F0A6", strength=1.2,
+                           note="Hologram display, plants."),
+    "M_HV_HoloTerrain": dict(color="#3D8BFF", metallic=0.0, roughness=0.6, emission="#3D8BFF", strength=0.8,
+                             note="Hologram display, terrain island and volcano."),
     "M_HV_WallComposite": dict(color="#1D2836", metallic=0.0, roughness=0.55,
                                note="Matte architectural composite, deep navy (art direction from the master concept "
                                     "board, 2026-12-01; was cool grey #C9D3D9)."),

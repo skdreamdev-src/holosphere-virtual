@@ -10,11 +10,11 @@ Environment for every result below: UE 5.8.3 launcher build, MSVC 14.44.35229, W
 |---|---|---|
 | Standalone science tests | `Tools/Build/run_standalone_tests.ps1` | **90 tests, 0 failed, 8,932 checks, 4.3 s** (includes real Blender exports in `Tests/Fixtures/Models` and the picture holograms) |
 | Editor build | `Tools/Build/build_and_test.ps1` (UBT HoloSphereVirtualEditor Win64 Development) | **Succeeded** |
-| UE automation, headless | `-nullrhi`, filter `HoloSphere` | **122 passed, 0 failed** (the GPU test reports SKIPPED without an RHI) |
+| UE automation, headless | `-nullrhi`, filter `HoloSphere` | **123 passed, 0 failed** (the GPU test reports SKIPPED without an RHI) |
 | UE automation, real GPU | `-RenderOffscreen`, filter `HoloSphere.GPU+HoloSphere.Lab+HoloSphere.Laboratory` | **3 passed** (GPU vs CPU angular spectrum; desktop/lab parity; VR rig, input and fallback) |
-| Shipping package | `Tools/Build/package.ps1 -Config Shipping` (with `-prereqs`; waits for other UBT/UAT instances on this shared PC) | **Succeeded**, 418 MB (offline guide and video guide included) |
+| Shipping package | `Tools/Build/package.ps1 -Config Shipping` (with `-prereqs`; waits for other UBT/UAT instances on this shared PC) | **Succeeded**, 421 MB (offline guide, video guide and the 3D hologram models included) |
 | Dependency audit | `Tools/Build/audit_package.ps1 -Config Shipping` | **PASS**: 18 binaries (including the OpenXR loader), 129 imports (119 Windows, 6 packaged, 4 VC++ runtime); `vc_redist.x64.exe` staged (`Documentation/Release/DEPENDENCY_AUDIT_SHIPPING.txt`) |
-| Installer round trip | `Tools/Build/make_installer.ps1` → `Install HOLOSPHERE VIRTUAL.cmd -Quiet -NoLaunch` | **PASS**: per-user install (program, guide, voice, uninstaller), Desktop + 4 Start-menu shortcuts, Settings › Apps entry; installed copy ran `-HoloScreenshotTour` (exit 0, 10 screenshots, dinosaur hologram in the chamber); uninstall removed files, shortcuts and entry and kept the projects; reinstall OK. Download ZIP 280 MB |
+| Installer round trip | `Tools/Build/make_installer.ps1` → `Install HOLOSPHERE VIRTUAL.cmd -Quiet -NoLaunch` | **PASS**: per-user install (program, guide, voice, uninstaller), Desktop + 4 Start-menu shortcuts, Settings › Apps entry; installed copy ran `-HoloScreenshotTour` (exit 0, 10 screenshots, dinosaur hologram in the chamber); uninstall removed files, shortcuts and entry and kept the projects; reinstall OK. Download ZIP 284 MB; installed copy shows the 3D dinosaur world in the chamber (06b) |
 | Screenshot tour (editor, `-game -RenderOffscreen`) | `UnrealEditor.exe … -game -HoloScreenshotTour` | 10 screenshots in `Documentation/Media/Screenshots`; the log shows the bundled voice `Art/Audio/Voice/tour_step_1.wav` playing (6.23 s) and step 1 lasting 7.00 s |
 
 Test reports are written to `Saved/TestReports/<timestamp>/` (build log, automation log, JSON summary).
@@ -242,4 +242,27 @@ In-app model import (added 2026-12-01): the inspector's "Custom 3D model" sectio
 - A genuinely clean PC is still untested (Windows Sandbox needs administrator rights and a reboot; `Tools/Build/sandbox_install_test.ps1` is ready).
 - VR is not verified in a headset.
 - The voice is English only and has had no human listening pass.
+
+---
+## 3D hologram display: dinosaurs as 3D models (2026-12-01, owner request)
+**Objective:** "as hologram, display wild space including wild animals such as dinosaurs as 3D models".
+
+**Delivered (ADR-020):**
+- **HV_FAUNA_001:** 11 original real-size models.
+  - T. rex, sauropod, triceratops, stegosaurus, pterosaur, elephant, giraffe, palm, fern, acacia, and a 40 m floating island with a smoking volcano and rocks.
+  - Built from Blender skin-modifier skeletons, with a voxel-remesh fallback that closes junction holes.
+  - All hard gates pass.
+- **Hologram material:** `M_HV_Master_Hologram` (additive, unlit, Fresnel rim, scan lines, flicker; `Motion` parameter) with MI_HV_HoloFauna, HoloFlora and HoloTerrain.
+- **Chamber display:** in the cinematic view after a picture hologram, the glass sphere shows the picture's models from `lab_layout.json` `hologram_diorama` (scale 0.042, so the island is 1.7 m across).
+  - The scene turns slowly and the pterosaur circles; both stop under reduced motion or low effects.
+  - The T. rex picture shows one large T. rex; the savanna picture shows the animals and plants without dinosaurs.
+- **Shortcuts:** "View in 3D (laboratory)" in Hologram Studio and "Show me the 3D dinosaur world" in Help / Welcome.
+- **Video guide:** gains the 3D view (3 min 32 s).
+
+**Tests / evidence:**
+- `HoloSphere.Laboratory.HologramDiorama3D`, plus all 123 automation tests, pass.
+- Screenshot `06b_lab_chamber_cinematic` shows the 3D models in the sphere.
+- The asset registry has 103 records.
+
+**Known issues:** the models are stylised (no textures, eyes or rigs), and the 3D view is an illustration, not a reconstruction of the computed hologram.
 

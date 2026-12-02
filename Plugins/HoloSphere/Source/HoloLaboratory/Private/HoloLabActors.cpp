@@ -10,6 +10,11 @@
 #include "HoloUIStyle.h"
 #include "HoloWidgets.h"
 #include "Materials/MaterialInstanceDynamic.h"
+#include "Dom/JsonObject.h"
+#include "Serialization/JsonReader.h"
+#include "Serialization/JsonSerializer.h"
+#include "HoloCoreModule.h"
+#include "HoloResults.h"
 #include "UObject/ConstructorHelpers.h"
 #include "Widgets/Layout/SBorder.h"
 #include "Widgets/SBoxPanel.h"
@@ -216,6 +221,83 @@ AHoloChamberDisplayActor::AHoloChamberDisplayActor()
 		W->SetRelativeScale3D(FVector(1.0, 0.25, 0.25));
 		Slices.Add(W);
 	}
+	Diorama = CreateDefaultSubobject<USceneComponent>(TEXT("Diorama"));
+	Diorama->SetupAttachment(Pivot);
+	Diorama->SetVisibility(false, true);
+}
+
+void AHoloChamberDisplayActor::ConfigureDiorama(const FHoloLabLayout& L, float DisplayHeightCm)
+{
+	DioramaScale = L.DioramaScale;
+	DioramaSpin = L.DioramaSpinDegPerSecond;
+	DioramaOrbitSpeed = L.DioramaOrbitDegPerSecond;
+	Diorama->SetRelativeLocation(FVector(0, 0, DisplayHeightCm + L.DioramaIslandOffsetCm));
+	for (const FHoloLabLayout::FDioramaModel& M : L.DioramaModels)
+	{
+		UStaticMesh* Mesh = HoloLab::LoadMesh(M.Mesh);
+		if (!Mesh)
+		{
+			UE_LOG(LogHoloCore, Warning, TEXT("Hologram display: model %s not found (run the content import)."), *M.Mesh);
+			continue;
+		}
+		UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this);
+		C->SetStaticMesh(Mesh);
+		C->SetMobility(EComponentMobility::Movable);
+		C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		C->SetCastShadow(false);
+		C->SetupAttachment(Diorama);
+		C->RegisterComponent();
+		C->SetVisibility(false);
+		DioramaMeshes.Add(C);
+		DioramaModels.Add(M);
+	}
+	Refresh();
+}
+
+int32 AHoloChamberDisplayActor::GetNumVisibleDioramaModels() const
+{
+	int32 N = 0;
+	for (const TObjectPtr<UStaticMeshComponent>& C : DioramaMeshes) { N += (C && C->IsVisible() && bDioramaVisible) ? 1 : 0; }
+	return N;
+}
+
+FString AHoloChamberDisplayActor::PictureTarget(const FHoloRunResult& R)
+{
+	if (R.Kind != EHoloRunKind::CghGeneration || R.Record.SettingsJson.IsEmpty()) { return FString(); }
+	TSharedPtr<FJsonObject> O;
+	const TSharedRef<TJsonReader<>> Reader = TJsonReaderFactory<>::Create(R.Record.SettingsJson);
+	FString Target;
+	if (FJsonSerializer::Deserialize(Reader, O) && O.IsValid()) { O->TryGetStringField(TEXT("cgh_target"), Target); }
+	return Target;
+}
+
+void AHoloChamberDisplayActor::UpdateDiorama()
+{
+	Diorama->SetVisibility(bDioramaVisible, false);
+	TArray<int32> Shown;
+	for (int32 I = 0; I < DioramaMeshes.Num(); ++I)
+	{
+		const bool bShow = bDioramaVisible && DioramaModels[I].Scenes.Contains(DioramaScene);
+		DioramaMeshes[I]->SetVisibility(bShow);
+		if (bShow) { Shown.Add(I); }
+	}
+	// A single-model scene (the T. rex) is centred and shown larger.
+	const float S = Shown.Num() == 1 ? DioramaScale * 2.2f : DioramaScale;
+	for (int32 I : Shown)
+	{
+		const FHoloLabLayout::FDioramaModel& M = DioramaModels[I];
+		UStaticMeshComponent* C = DioramaMeshes[I];
+		C->SetRelativeLocation(Shown.Num() == 1 ? FVector::ZeroVector : M.LocationM * 100.0f * S);
+		C->SetRelativeRotation(FRotator(0, M.YawDeg, 0));
+		C->SetRelativeScale3D(FVector(S));
+		for (int32 K = 0; K < C->GetNumMaterials(); ++K)
+		{
+			UMaterialInstanceDynamic* Mid = Cast<UMaterialInstanceDynamic>(C->GetMaterial(K));
+			if (!Mid) { Mid = C->CreateDynamicMaterialInstance(K); }
+			if (Mid) { Mid->SetScalarParameterValue(TEXT("Motion"), bAnimateDiorama ? 1.0f : 0.0f); } // scan lines and flicker
+		}
+	}
+	if (!bAnimateDiorama) { Diorama->SetRelativeRotation(FRotator::ZeroRotator); }
 }
 
 void AHoloChamberDisplayActor::Configure(FHoloUIContextRef Context, float DisplayHeightCm)
@@ -256,15 +338,24 @@ void AHoloChamberDisplayActor::Refresh()
 	const FHoloImageProduct* P = R.IsValid() ? (R->FindImage(TEXT("reconstruction")) ? R->FindImage(TEXT("reconstruction")) : (R->Images.Num() > 0 ? &R->Images[0] : nullptr)) : nullptr;
 	const UHoloUserSettings* S = Ctx->GetSettings();
 	const bool bCinematic = Ctx->Presentation->Mode == EHoloPresentation::Cinematic && !(S && S->bLowEffects);
-	bAnimate = bCinematic && !(S && S->bReducedMotion);
+	// Picture holograms (wild world, T. rex, savanna) are shown as 3D models in the cinematic view; low effects keeps
+	// the models but stops their motion. The scientific view always shows the numerical reconstruction.
+	DioramaScene = R.IsValid() ? PictureTarget(*R) : FString();
+	const bool bHasScene = DioramaModels.ContainsByPredicate([this](const FHoloLabLayout::FDioramaModel& M) { return M.Scenes.Contains(DioramaScene); });
+	bDioramaVisible = Ctx->Presentation->Mode == EHoloPresentation::Cinematic && !DioramaScene.IsEmpty() && bHasScene;
+	bAnimateDiorama = bDioramaVisible && !(S && (S->bReducedMotion || S->bLowEffects));
+	bAnimate = bCinematic && !bDioramaVisible && !(S && S->bReducedMotion);
+	UpdateDiorama();
 	for (int32 I = 0; I < Slices.Num(); ++I)
 	{
-		const bool bVisible = I == 0 || bCinematic;
+		const bool bVisible = !bDioramaVisible && (I == 0 || bCinematic);
 		Slices[I]->SetVisibility(bVisible);
 		if (bVisible) { Views[I]->SetProduct(P, Ctx->GetColormap(), holo::viz::EScale::Linear); }
 	}
-	if (!bCinematic) { Pivot->SetRelativeRotation(BaseRotation); }
-	Caption->SetText(FText::FromString(bCinematic
+	if (!bAnimate) { Pivot->SetRelativeRotation(BaseRotation); }
+	Caption->SetText(FText::FromString(bDioramaVisible
+		? TEXT("3D models of the picture (cinematic): an illustrative hologram display, not computed light. Data unchanged.")
+		: bCinematic
 		? TEXT("Illustrative view of the numerical result (cinematic). Not a physical hologram; data unchanged.")
 		: (P ? FString::Printf(TEXT("%s - scientific view"), *P->Title) : FString(TEXT("Run a simulation to display its result here")))));
 }
@@ -275,5 +366,19 @@ void AHoloChamberDisplayActor::Tick(float DeltaSeconds)
 	if (bAnimate)
 	{
 		Pivot->AddRelativeRotation(FRotator(0, 8.0f * DeltaSeconds, 0));
+	}
+	if (bAnimateDiorama)
+	{
+		Diorama->AddRelativeRotation(FRotator(0, DioramaSpin * DeltaSeconds, 0));
+		OrbitAngle = FMath::Fmod(OrbitAngle + DioramaOrbitSpeed * DeltaSeconds, 360.0f);
+		for (int32 I = 0; I < DioramaMeshes.Num(); ++I)
+		{
+			const FHoloLabLayout::FDioramaModel& M = DioramaModels[I];
+			if (!M.bOrbit || !DioramaMeshes[I]->IsVisible()) { continue; }
+			const float Radius = FMath::Max(6.0f, FVector2D(M.LocationM.X, M.LocationM.Y).Size());
+			const float A = FMath::DegreesToRadians(OrbitAngle);
+			DioramaMeshes[I]->SetRelativeLocation(FVector(Radius * FMath::Cos(A), Radius * FMath::Sin(A), M.LocationM.Z) * 100.0f * DioramaScale);
+			DioramaMeshes[I]->SetRelativeRotation(FRotator(0, OrbitAngle + 90.0f, 0)); // flies along its circle
+		}
 	}
 }

@@ -38,6 +38,23 @@ struct HOLOLABORATORY_API FHoloLabLayout
 	/** Further chamber meshes sharing the platform pivot (halo ring, projection base, glass sphere). */
 	TArray<FString> ChamberExtraMeshes;
 	float ChamberDisplayHeight = 150.0f;
+	/**
+	 * Illustrative 3D hologram display inside the chamber sphere (cinematic view, after a picture hologram):
+	 * real-size models (metres) placed on an island and scaled down. Scenes = picture targets that show the model.
+	 */
+	struct FDioramaModel
+	{
+		FString Mesh;
+		FVector LocationM = FVector::ZeroVector;
+		float YawDeg = 0.0f;
+		bool bOrbit = false;
+		TArray<FString> Scenes;
+	};
+	float DioramaScale = 0.03f;            // display size per model size (0.03: a 40 m island is 1.2 m across)
+	float DioramaIslandOffsetCm = -30.0f;  // island top relative to the display height (sphere centre)
+	float DioramaSpinDegPerSecond = 5.0f;
+	float DioramaOrbitDegPerSecond = 25.0f;
+	TArray<FDioramaModel> DioramaModels;
 	/** Exponential height fog (atmosphere); 0 density disables it. */
 	float FogDensity = 0.0f;
 	float FogHeightFalloff = 0.2f;

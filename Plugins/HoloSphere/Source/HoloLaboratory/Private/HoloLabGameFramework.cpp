@@ -167,6 +167,14 @@ void AHoloLabPlayerController::BeginPlay()
 	Ctx->SetVRMode = [Weak](bool bVR, FString& OutError) { return Weak.IsValid() && Weak->SetVRMode(bVR, OutError); };
 	Ctx->IsVRMode = [Weak]() { return Weak.IsValid() && Weak->IsVRMode(); };
 	Ctx->CanEnterVR = [](FString& OutWhy) { return AHoloLabPlayerController::IsVRAvailable(&OutWhy); };
+	Ctx->ShowHologramChamber = [Weak]()
+	{
+		if (!Weak.IsValid()) { return; }
+		Weak->SetLabMode(true);
+		Weak->Ctx->Presentation->Set(EHoloPresentation::Cinematic);
+		Weak->MoveViewTo(EHoloStation::Chamber, 1.0f);
+		Weak->Ctx->ShowCaption(TEXT("Central chamber, cinematic view: picture holograms appear here as 3D models (illustrative). C switches back to the numerical result."));
+	};
 	Shell = SNew(SHoloDesktopShell, Ctx.ToSharedRef());
 	Hud = SNew(SHoloLabHud, Ctx.ToSharedRef());
 	Ctx->ShowCaption = [Weak](const FString& Text)

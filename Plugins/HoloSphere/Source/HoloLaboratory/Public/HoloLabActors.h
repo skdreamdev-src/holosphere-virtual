@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "HoloLabLayout.h"
 #include "HoloUIContext.h"
 #include "SHoloLab.h"
 
@@ -84,7 +85,17 @@ public:
 
 	int32 GetNumVisibleSlices() const;
 
+	/** Builds the 3D models of the illustrative hologram display (cinematic view, picture holograms). */
+	void ConfigureDiorama(const FHoloLabLayout& Layout, float DisplayHeightCm);
+	bool IsDioramaVisible() const { return bDioramaVisible; }
+	int32 GetNumVisibleDioramaModels() const;
+	int32 GetNumDioramaModels() const { return DioramaMeshes.Num(); }
+	const FString& GetDioramaScene() const { return DioramaScene; }
+	/** The picture target of a hologram run (e.g. "wild_world"), read from its settings; empty for other runs. */
+	static FString PictureTarget(const FHoloRunResult& Result);
+
 private:
+	void UpdateDiorama();
 	TSharedPtr<FHoloUIContext> Ctx;
 	UPROPERTY() TArray<TObjectPtr<UWidgetComponent>> Slices;
 	UPROPERTY() TObjectPtr<UTextRenderComponent> Caption;
@@ -92,4 +103,15 @@ private:
 	TArray<TSharedPtr<class SHoloImageView>> Views;
 	bool bAnimate = false;
 	FRotator BaseRotation = FRotator::ZeroRotator; // facing set by the director (Pivot is the root component)
+
+	UPROPERTY() TObjectPtr<USceneComponent> Diorama;
+	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> DioramaMeshes;
+	TArray<FHoloLabLayout::FDioramaModel> DioramaModels; // parallel to DioramaMeshes
+	float DioramaScale = 0.03f;
+	float DioramaSpin = 5.0f;
+	float DioramaOrbitSpeed = 25.0f;
+	float OrbitAngle = 0.0f;
+	bool bDioramaVisible = false;
+	bool bAnimateDiorama = false;
+	FString DioramaScene;
 };
