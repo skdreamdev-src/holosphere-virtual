@@ -154,6 +154,7 @@ private:
 
 	int32 ShotStep = -1;
 	bool bGuideCapture = false; // -HoloGuideCapture: frames for the video guide (Tools/Video/make_video_guide.py)
+	bool bDioramaCapture = false; // -HoloDioramaCapture: frame sequence of the turning 3D hologram (README animation)
 	float ShotTime = 0.0f;
 	FString ShotDir;
 };

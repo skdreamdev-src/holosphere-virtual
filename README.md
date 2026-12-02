@@ -8,9 +8,39 @@ A fully virtual holography engineering, creation and research platform built in 
 
 presented through a professional desktop interface and an immersive first-person research laboratory that share one project and one service layer. Scientific results and cinematic presentation are kept strictly separate; every run records its solver, settings, seed, hashes and validation state.
 
-![Desktop results](Documentation/Media/Screenshots/01_desktop_results_double_slit.png)
-![Hologram studio](Documentation/Media/Screenshots/02_desktop_hologram_studio.png)
-![Laboratory chamber](Documentation/Media/Screenshots/06a_lab_chamber_scientific.png)
+## See it
+
+<p align="center">
+  <img src="Documentation/Media/Showcase/dinosaur_hologram_3d.gif" width="640" alt="Glowing 3D models of dinosaurs, an elephant, a giraffe, plants and a smoking volcano on a floating island, turning inside the laboratory's glass sphere">
+  <br><em>The 3D hologram display: a picture hologram of a wild world shown as glowing 3D models in the central chamber (cinematic view, illustrative). Recorded in the program.</em>
+</p>
+
+<p align="center">
+  <a href="Documentation/Media/Video/HOLOSPHERE_Video_Guide.mp4"><img src="Documentation/Media/Showcase/video_thumbnail.jpg" width="640" alt="Video guide: click to open the 3½-minute narrated video"></a>
+  <br><strong><a href="Documentation/Media/Video/HOLOSPHERE_Video_Guide.mp4">Video guide (MP4, 3½ min, narrated)</a></strong>: on the file page, choose <em>View raw</em> or the download button to play it. <a href="Documentation/Media/Video/HOLOSPHERE_Video_Guide.srt">Subtitles (SRT)</a>.
+</p>
+
+| | |
+|---|---|
+| ![Dinosaurs as 3D models in the chamber](Documentation/Media/Screenshots/06b_lab_chamber_cinematic.png) <br>**3D hologram display.** Picture holograms appear as 3D models in the glass sphere (cinematic view). | ![Hologram Studio with the dinosaur picture](Documentation/Media/Screenshots/02_desktop_hologram_studio.png) <br>**Hologram Studio.** A phase-only hologram (left) and its numerical reconstruction (right) of the "Wild world (dinosaurs)" picture. |
+| ![Reconstruction in the chamber](Documentation/Media/Screenshots/06a_lab_chamber_scientific.png) <br>**Scientific view.** The chamber shows the computed reconstruction with its colour bar and units. | ![Double-slit result](Documentation/Media/Screenshots/01_desktop_results_double_slit.png) <br>**Results.** Double-slit interference, validated against the textbook (Fraunhofer) formula. |
+| ![Optical bench](Documentation/Media/Screenshots/05_lab_optical_bench.png) <br>**Optical bench.** The open project's parts at true size on a breadboard table. | ![Ray tracing through a lens](Documentation/Media/Screenshots/03_desktop_layout_rays.png) <br>**Optical Layout.** Rays through a 100 mm lens meeting at the sensor. |
+| ![Welcome panel](Documentation/Media/Screenshots/11_desktop_welcome.png) <br>**First start.** Video guide, illustrated guide, first experiment, 3D dinosaur world. | ![Help panel](Documentation/Media/Screenshots/10_desktop_help.png) <br>**Help (F1).** The same one-click starters at any time. |
+
+More screens: [`Documentation/Media/Screenshots`](Documentation/Media/Screenshots), including the [installed release build](Documentation/Media/Screenshots/PackagedShipping).
+
+### Evidence
+
+| What | Where |
+|---|---|
+| Video guide and subtitles | [`Documentation/Media/Video`](Documentation/Media/Video) |
+| Screenshots (editor run and installed release build) | [`Documentation/Media/Screenshots`](Documentation/Media/Screenshots) · [`PackagedShipping`](Documentation/Media/Screenshots/PackagedShipping) |
+| Test and build results (90 standalone, 123 Unreal automation tests, package, installer round trip) | [Verification summary](Documentation/Milestones/MILESTONE_REPORTS.md#verification-summary-final-run) · [QA status](Documentation/Milestones/QA_STATUS.md) |
+| Dependency audit of the release package | [`DEPENDENCY_AUDIT_SHIPPING.txt`](Documentation/Release/DEPENDENCY_AUDIT_SHIPPING.txt) |
+| Asset licences and provenance (103 records) | [`asset_registry.json`](Plugins/HoloSphere/Resources/Data/asset_registry.json) · [`ThirdPartyNotices.md`](ThirdPartyNotices.md) |
+| 3D models, with previews and validation | [`Art/Models/HV_FAUNA_001`](Art/Models/HV_FAUNA_001) (dinosaurs and animals) · [`Art/Models`](Art/Models) |
+| Decisions and limitations | [`ADR.md`](Documentation/Architecture/ADR.md) · [`LIMITATIONS_REGISTER.md`](Documentation/Science/LIMITATIONS_REGISTER.md) |
+| Illustrated beginner's guide (offline copy) | [`Documentation/User/Guide`](Documentation/User/Guide/index.html) |
 
 ## Status
 Milestones M00–M11 are implemented: see [`Documentation/Milestones/MILESTONE_REPORTS.md`](Documentation/Milestones/MILESTONE_REPORTS.md) and the [QA checklist status](Documentation/Milestones/QA_STATUS.md). Final verification: 90 standalone science tests, 123 Unreal automation tests (headless) plus the GPU-vs-CPU, lab-parity and VR-rig tests on a real GPU, Shipping package built with prerequisites, dependency audit passed, packaged tour run from a separate folder. Known limitations: [`LIMITATIONS_REGISTER.md`](Documentation/Science/LIMITATIONS_REGISTER.md). Also included: model import in the application (OBJ, glTF 2.0, binary FBX), a bundled synthetic narration voice, picture holograms with a 3D dinosaur-world display, procedural world-aligned surface textures and an OpenXR VR mode (not yet verified on a headset).

@@ -197,6 +197,13 @@ void AHoloLabPlayerController::BeginPlay()
 		ShotDir = FPaths::ConvertRelativePathToFull(FPaths::Combine(FPaths::ProjectSavedDir(), TEXT("HoloSphere"), TEXT("Screenshots")));
 		IFileManager::Get().MakeDirectory(*ShotDir, true);
 	}
+	else if (FParse::Param(FCommandLine::Get(), TEXT("HoloDioramaCapture")))
+	{
+		ShotStep = 0;
+		bDioramaCapture = true;
+		ShotDir = FPaths::ConvertRelativePathToFull(FPaths::Combine(FPaths::ProjectSavedDir(), TEXT("HoloSphere"), TEXT("DioramaFrames")));
+		IFileManager::Get().MakeDirectory(*ShotDir, true);
+	}
 	else if (FParse::Param(FCommandLine::Get(), TEXT("HoloGuideCapture")))
 	{
 		ShotStep = 0;
@@ -585,9 +592,21 @@ void AHoloLabPlayerController::TickScreenshotTour(float DeltaTime)
 			{ 63.5f, [this]() { Shell->OpenDialog(SHoloDesktopShell::EDialog::None); } },
 			{ 64.0f, []() { FPlatformMisc::RequestExit(false, TEXT("HoloGuideCapture finished")); } } };
 	}
+	static TArray<FStep> DioramaSteps;
+	if (bDioramaCapture && DioramaSteps.Num() == 0)
+	{
+		// The 3D hologram display turning in the chamber: 100 frames, 0.2 s apart (20 s, 100 degrees of turntable).
+		DioramaSteps.Add({ 2.0f, [this, Run]() { holo::ValidationReport R; Ctx->Project->NewFromTemplate(TEXT("exp_double_slit"), R); FHoloRunRequest& Q = Ctx->Experiments->EditRequest(); Q.CghTarget = TEXT("wild_world"); Q.CghIterations = 30; Q.GridN = 512; Q.PitchM = 8e-6; Run(EHoloRunKind::CghGeneration); } });
+		DioramaSteps.Add({ 4.0f, [this]() { SetLabMode(true); Ctx->Presentation->Set(EHoloPresentation::Cinematic); MoveViewTo(EHoloStation::Chamber, 0.0f); } });
+		for (int32 I = 0; I < 100; ++I)
+		{
+			DioramaSteps.Add({ 9.0f + 0.2f * I, [Shot, I]() { Shot(*FString::Printf(TEXT("d%03d"), I)); } });
+		}
+		DioramaSteps.Add({ 30.0f, []() { FPlatformMisc::RequestExit(false, TEXT("HoloDioramaCapture finished")); } });
+	}
 	static TArray<FStep> TourSteps;
-	TArray<FStep>& Steps = bGuideCapture ? GuideSteps : TourSteps;
-	if (!bGuideCapture && Steps.Num() == 0)
+	TArray<FStep>& Steps = bGuideCapture ? GuideSteps : bDioramaCapture ? DioramaSteps : TourSteps;
+	if (!bGuideCapture && !bDioramaCapture && Steps.Num() == 0)
 	{
 		Steps = {
 			{ 2.0f, [this, Run]() { holo::ValidationReport R; Ctx->Project->NewFromTemplate(TEXT("exp_double_slit"), R); FHoloRunRequest& Q = Ctx->Experiments->EditRequest(); Q.WaveMethod = TEXT("fresnel_single_fft"); Q.GridN = 1024; Q.PitchM = 5e-6; Run(EHoloRunKind::WavePropagation); } },
